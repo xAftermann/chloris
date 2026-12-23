@@ -33,6 +33,8 @@ import woldan.chloris.core.BiteStyle;
 import woldan.chloris.core.ChlorisConfig;
 import woldan.chloris.core.Crop;
 import woldan.chloris.core.Dish;
+import woldan.chloris.core.MealCurve;
+import woldan.chloris.core.Serving;
 import woldan.chloris.platform.ChlorisVersionBridge;
 import woldan.chloris.platform.client.UseLook;
 import woldan.chloris.platform.client.Wisp;
@@ -79,6 +81,17 @@ public final class EatingEngine {
             }
             return new Look(null, BiteStyle.guess(path, false), BiteStyle.warm(path), JUICE.getOrDefault(path, PLAIN));
         });
+    }
+
+    /** The two colors of a food, for its drops and for what lies in a bowl or a glass. */
+    static int[] colors(ItemStack stack) {
+        return look(stack).colors;
+    }
+
+    /** Whether the picture of a dish of Chloris shows a bowl around it. */
+    static boolean inBowl(ItemStack stack) {
+        Dish dish = UseLook.namespace(stack).equals(Chloris.ID) ? Dish.of(UseLook.path(stack)) : null;
+        return dish != null && dish.vessel == Dish.Vessel.BOWL;
     }
 
     /** How this item is eaten or drunk, null when it is neither or when the player switched the animation off. */
@@ -132,10 +145,17 @@ public final class EatingEngine {
                 // A new item of the same kind starts from the beginning again
                 before = now < before ? 0.0 : before;
                 LAST.put(player, now);
-                for (int i = 0; i < style.bites(); i++) {
-                    if (before < style.moment(i) && now >= style.moment(i)) {
+                Serving serving = player == game.player ? MealTable.serving(player.getUseItem(), style) : null;
+                int bites = serving == null ? style.bites() : serving.bites(style);
+                for (int i = 0; i < bites; i++) {
+                    double moment = serving == null ? style.moment(i) : serving.moment(style, i);
+                    if (before < moment && now >= moment) {
                         bite(game, player, player.getUseItem(), style, i);
                     }
+                }
+                if (serving != null && serving.tool() && serving != Serving.BREAD && MealCurve.move(serving, style, now).bites() > MealCurve.move(serving, style, before).bites()) {
+                    // Steel on glaze when the fork or the spoon reaches the food
+                    play(game, player, ChlorisSounds.CLINK.get(), 0.16F, 1.25F + player.getRandom().nextFloat() * 0.25F);
                 }
             }
             steam(game, player);

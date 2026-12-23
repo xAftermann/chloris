@@ -78,7 +78,7 @@ class Registered:
         self.tags |= {f"item/eating/{name.lower()}" for name in re.findall(r"^    ([A-Z_]+)\([\d., ]+\)", source("core/BiteStyle.java"), re.M)}
         # A texture of an entity is named after its insect or stands as a word in the code that draws it
         words = set(re.findall(r'"([a-z_]+)"', "".join(p.read_text(encoding="utf-8") for f in ("client", "platform/client") for p in (JAVA / f).glob("*.java"))))
-        self.entity_textures = set(self.insects) | (words & {"earthworm", "worm_soil"})
+        self.entity_textures = set(self.insects) | (words & {"earthworm", "worm_soil", "table"})
 
 
 def picture(data):

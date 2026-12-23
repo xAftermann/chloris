@@ -92,6 +92,8 @@ public final class ChlorisConfig {
         public static final ConfigFile.Flag JUICY_FRUIT = CLIENT.flag("eating.juicyFruit", true);
         public static final ConfigFile.Flag HOT_DRINK_TEA = CLIENT.flag("eating.hotDrinkTea", true);
         public static final ConfigFile.Flag SOUP_BOWL = CLIENT.flag("eating.soupBowl", true);
+        /** Plate, bowl, fork, spoon, bread and tea glass in front of the own player. Off gives the plain hand back. */
+        public static final ConfigFile.Flag TABLE = CLIENT.flag("eating.turkishTable", true);
         public static final ConfigFile.Flag THIRD_PERSON = CLIENT.flag("eating.thirdPerson", true);
         /** 0 is off. The motion options of the game turn it off too. */
         public static final ConfigFile.Number CAMERA_NUDGE = CLIENT.number("eating.cameraNudge", 0.5, 0.0, 1.0);

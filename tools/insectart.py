@@ -320,6 +320,8 @@ def pictures(insects):
         yield f"block/jar_{path}", [spread(path, open_) for open_ in beat], 2 if path == "fly" else 3
     yield "entity/earthworm", [rings()], 0
     yield "entity/worm_soil", [soil()], 0
+    # Plate, fork and food are colored by the code that draws them
+    yield "entity/table", [[[b"\xff\xff\xff\xff"] * 16 for _ in range(16)]], 0
     yield "item/earthworm", [worm(phase) for phase in range(4)], 5
     yield "item/bug_net", [paint(NET, NETCOLORS)], 0
     yield "item/garden_truffle", [paint(TRUFFLE, TRUFFLECOLORS)], 0

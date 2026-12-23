@@ -155,13 +155,22 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 - Kural "Fabric API var mı" değil, "ilgili parçası var mı": Sodium 0.8.15 yalnızca `fabric-resource-loader-v0` taşır, o zaman dosyaları o yükler, kaydı biz yaparız.
 - Sekme `-1` sütunundadır, pencerenin solunda çizilir. Oyunun 14 yeri dolu, sağ taraf dizi sınırını aşar. Fabric API varsa onu kendi sayfasına taşır.
 - Çok oyunculuda numaralar eşitlenmez: iki tarafta aynı Chloris ve aynı içerik modları olmalı. Fabric API iki tarafta da varsa eşitlemeyi o yapar.
+- 0.1.1 gönderildi: GitHub, Modrinth ve CurseForge (16'şar dosya). CurseForge kısa sürede yaklaşık 9 dosyadan sonra 429 verir, 10 dakika beklemek yetti.
 - Günlükteki dört `No data fixer registered for chloris:...` satırı zararsızdır, oyun bunu her modun canlısı için yazar.
+
+## 2026-12-23, Türk sofrası (0.2.0)
+
+- Kullanıcı başka bir modun ekran görüntüsünü örnek verdi, istediği: önde büyük 3 boyutlu yemek, ama çatal ve kaşıkla, Türk usulü. Yalnızca fikir alındı, o modun koduna ve modellerine bakılmadı.
+- Yiyeceğin modeli yok, 16x16 resmi okunup şişirilir. Bu yüzden her modun yiyeceği kendi renginde çıkar. Resimdeki kâse, oyunun boş kâsesinin renkleriyle ayıklanır.
+- Kol, oyunun kendi `renderPlayerArm` yöntemidir. Yerleştirme adımları `HandScene.arm` içinde tersine çevrilir.
+- `HandTableMixin` önceliği 900: Iris hangi geçişte olduğuna önce kendisi karar vermelidir.
+- `buildmod.py --help` eskiden bütün hedefleri derleyip `dist` üzerine yazıyordu. Artık bilinmeyen seçenek derleme başlatmaz.
 
 ## Soğuk başlangıç
 
 1. `CHLORIS_STATE.md` ve bu dosya okunur, sonra `common/src/main/java/woldan/chloris/registry/ChlorisRegistry.java` ve `platform/ChlorisVersionBridge.java`.
 2. Araçlar: Python 3.10+, JDK 25 ve 17, internet. `gradlew test`, `python tools/buildmod.py fabric-1.21.11`, `python tools/smoke.py fabric-1.21.11`.
 3. Yeni sürüm farkı önce `ChlorisVersionBridge` içine girer. Her değişiklikten sonra `python tools/buildmod.py --check`.
-4. Altı aşama da bitti. 0.1.0 gönderildi, mağaza onayı bekleniyor. Yeni sürüm `CHLORIS_STATE.md` içindeki Yayın adımlarıyla, kullanıcının isteğiyle çıkar. İstekteki "Planter Box" hiçbir yerde tanımlanmadığı için yapılmadı. Neptune Shader eşlemesi `tools/shadercompat.py` ile eklenmeyi bekler.
+4. Altı aşama da bitti. 0.1.0 ve 0.1.1 gönderildi, mağaza onayı bekleniyor, 0.2.0 mağazalara yükleniyor. Yeni sürüm `CHLORIS_STATE.md` içindeki Yayın adımlarıyla, kullanıcının isteğiyle çıkar. İstekteki "Planter Box" hiçbir yerde tanımlanmadığı için yapılmadı. Neptune Shader eşlemesi `tools/shadercompat.py` ile eklenmeyi bekler.
 5. Her sürümden önce bütün hedefler derlenir, `validate_chloris_assets.py`, `checkmod.py`, `smoke.py` ve `smoke.py --probe` çalışır, iki dosya güncellenir.
 6. Commit ve push yalnızca kullanıcı isteyince, yalnızca xAftermann adıyla, başka bir ad veya imza eklenmeden.

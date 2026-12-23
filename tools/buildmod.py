@@ -615,6 +615,9 @@ def choose(args):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    # A wrong word must never start a build, it would write over the jars in dist
+    if {a for a in sys.argv[1:] if a.startswith("--")} - {"--groups", "--check", "--daemon"}:
+        sys.exit("buildmod.py [hedef ...] [--check | --groups] [--daemon]")
     if "--groups" in sys.argv:
         print(json.dumps(groups()))
         return

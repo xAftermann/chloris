@@ -4,6 +4,22 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 
 Bir sürümün bölümü olduğu gibi GitHub, Modrinth ve CurseForge sürüm notu olur. Önce İngilizce, altında Türkçe yazılır.
 
+## 0.2.0
+
+- Eating is set like a Turkish table: a big solid dish stands in front of you, both arms are there, and it gets smaller with every bite
+- Meat, fish, pies and cakes come on a tile patterned plate with a fork and a piece of bread, soups and stews in a deep bowl with a spoon. Bread, fruit and cookies are eaten by hand
+- Hot tea comes in the slim waisted glass on its saucer
+- Works with the food of the game and of other mods, the shapes and colors come from the picture of each food
+- `eating.turkishTable` in `chloris_client.json` turns it off
+
+**Türkçe**
+
+- Yeme artık Türk sofrası gibi: önünde büyük, 3 boyutlu bir tabak durur, iki kolun da görünür ve yemek her lokmada eksilir
+- Et, balık, börek ve pasta çini desenli tabakta, çatal ve bir parça ekmekle gelir, çorba ve güveç derin kâsede kaşıkla. Ekmek, meyve ve kurabiye elle yenir
+- Sıcak çay, tabağıyla ince belli bardakta gelir
+- Oyunun ve başka modların yiyecekleriyle de çalışır, biçim ve renk her yiyeceğin kendi resminden çıkar
+- `chloris_client.json` içindeki `eating.turkishTable` bunu kapatır
+
 ## 0.1.1
 
 - Fabric and Quilt no longer need Fabric API. It can stay installed, for example for other mods

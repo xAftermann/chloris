@@ -4,7 +4,7 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 
 Bu dosya şu anki gerçeği anlatır. Neden böyle olduğu ve nasıl devam edileceği `HANDOFF_LOG.md` içindedir.
 
-- **Sürüm:** kaynak ve `dist` 0.1.1 (Fabric API gerekmez), henüz gönderilmedi. 0.1.0, 2026-12-23'te GitHub, Modrinth ve CurseForge'a gönderildi. İki mağazada da 31 / 31 dosya var, sayfalar moderatör onayı bekliyor
+- **Sürüm:** kaynak 0.2.0 (Türk sofrası), GitHub'da, mağazalara yükleniyor. 0.1.1 (Fabric API gerekmez) 2026-12-23'te GitHub'a, 16 Fabric ve Quilt dosyasıyla Modrinth ve CurseForge'a gitti. İki mağazada 47'şer dosya var, sayfalar moderatör onayı bekliyor
 - **Biten aşama:** 6 / 6, plan tamamlandı
 - **Sıradaki:** onay sonuçları, sonra yeni sürüm (Yayın bölümü), kullanıcının kararını bekler
 
@@ -23,14 +23,14 @@ Bu dosya şu anki gerçeği anlatır. Neden böyle olduğu ve nasıl devam edile
 
 | Yer | Görev |
 |---|---|
-| `common/src/main/java/woldan/chloris/core` | oyunu bilmeyen saf mantık: `Flora` (bitki tablosu), `WildFlora` (nerede, ne sıklıkta), `TrapPhase`, `PlantRules`, `Insect` (böcek tablosu), `Pollination`, `WormRules`, `WormLedger`, `SoilCode`, `Crop` (ekin tablosu), `Dish` (yiyecek tablosu), `Comfort` (etkiler), `BiteStyle` ve `EatingCurve` (yeme eğrileri), `ChlorisUpdateChecker`, ayarlar |
+| `common/src/main/java/woldan/chloris/core` | oyunu bilmeyen saf mantık: `Flora` (bitki tablosu), `WildFlora` (nerede, ne sıklıkta), `TrapPhase`, `PlantRules`, `Insect` (böcek tablosu), `Pollination`, `WormRules`, `WormLedger`, `SoilCode`, `Crop` (ekin tablosu), `Dish` (yiyecek tablosu), `Comfort` (etkiler), `BiteStyle` ve `EatingCurve` (yeme eğrileri), `Serving` (hangi yiyecek çatal, kaşık, ekmek, el, çay bardağı), `MealCurve` (çatalın yolu), `Lump` (yiyeceğin 3 boyutlu gövdesi), `ChlorisUpdateChecker`, ayarlar |
 | `common/src/main/java/woldan/chloris/block` | bitki sınıfları ve ortak efektleri |
 | `common/src/main/java/woldan/chloris/world` | `WildFloraFeature` (yabani bitkiler), `WormSoil`, `PollinationWork`, `InsectLife`, hepsini `ChlorisWorld.tick` çalıştırır. `Brewing` demleme standının tarifleri |
 | `common/src/main/java/woldan/chloris/entity`, `item` | böcekler, solucan, toprak işareti; ağ, böcek ve solucan eşyaları |
-| `common/src/main/java/woldan/chloris/mixin` | oyuna 8 küçük kanca: dünya tiki, tarla nemi, blok kırma, çapa, kompost, düşen eşya, arı, demleme. `mixin/client` 5 kanca: el, model, bakış, kırıntı, istemci tiki |
+| `common/src/main/java/woldan/chloris/mixin` | oyuna 8 küçük kanca: dünya tiki, tarla nemi, blok kırma, çapa, kompost, düşen eşya, arı, demleme. `mixin/client` 6 kanca: el, sofra, model, bakış, kırıntı, istemci tiki |
 | `common/src/main/java/woldan/chloris/platform` | `ChlorisPlatform` (yükleyici farkı), `ChlorisVersionBridge`, `PlantBlock`, `InsectBase`, `WormStore`, `WorldRules` (sürüm farkı), `client/Pen` ve `client/SmallRenderer` (çizim farkı), `client/ChatLine` (sohbet satırı) |
 | `common/src/main/java/woldan/chloris/registry` | kayıt çekirdeği, bloklar, eşyalar, sesler, etiketler, sekme |
-| `common/src/main/java/woldan/chloris/client` | yalnızca istemci: `EatingEngine` (ısırık anı, kırıntı, su, buhar, ses), `EatingHand` (el, kol ve bakış), `UpdateNotice` (yeni sürüm satırı) |
+| `common/src/main/java/woldan/chloris/client` | yalnızca istemci: `EatingEngine` (ısırık anı, kırıntı, su, buhar, ses), `EatingHand` (el, kol ve bakış), `MealTable` (birinci şahısta sofra), `UpdateNotice` (yeni sürüm satırı) |
 | `common/src/main/java/woldan/chloris/compat` | `Neighbors`: NeptuneAudio ve NeptuneWater var mı |
 | `common/src/main/resources` | `generate_chloris_assets.py` üretir, elle değiştirilmez |
 | `fabric`, `neoforge`, `forge` | giriş sınıfı, platform sınıfı, yükleyicinin bilgi dosyası. `fabric` ayrıca `FabricPack` (jar'daki dosyalar), `FabricBiomes` (yabani bitkiler) ve 9 mixin |
@@ -147,6 +147,8 @@ Fabric ve Quilt sütunu, yan yana denenen Fabric API sürümüdür, jar onu iste
 
 ## Yeme ve içme animasyonu
 
+- **Sofra (0.2.0):** birinci şahısta `HandTableMixin` oyunun eli yerine `MealTable` çizer. Tabak ya da kâse, yiyeceğin resminden şişirilen gövde (`Lump`), çatal, kaşık, ekmek, ince belli bardak ve oyuncunun iki kolu. Yalnızca görüntü, sunucu bilmez. Üçüncü şahıs eskisi gibi. `eating.turkishTable` kapatır
+- **Kural:** `Serving` yalnızca addan karar verir, son bilinen sözcük kazanır. Şişe, iksir ve süt eski görünümünde kalır
 - **Seçim:** Chloris yiyeceği tablodan, diğerleri `chloris:eating/<biçim>` etiketinden, etiket yoksa adından (`BiteStyle.guess`). Sunucuda Chloris olmasa da çalışır
 - **Beş biçim:** `CRUNCHY_SOLID` 4 ısırık, `SOFT_PASTRY` 3, `JUICY_FRUIT` 5, `HOT_DRINK_TEA` 3 yudum, `SOUP_BOWL` 3 kaşık
 - **Eğri:** kol sönümlü yay, ısırık kısa geri çekilme ve hızla sönen itiş. Yer ve hız sıçramaz, testi var
@@ -210,6 +212,13 @@ Fabric ve Quilt sütunu, yan yana denenen Fabric API sürümüdür, jar onu iste
 17. Yiyecek tarifi yemekten sonra kalan kadar fincan, şişe ve kâse ister, üretici bunu denetler
 
 ## Doğrulama
+
+2026-12-23, 0.2.0 (Türk sofrası):
+
+- 31 / 31 jar, `checkmod.py` 54 / 54, birim testleri (`MealTest` yeni) ve varlık denetçisi temiz
+- `smoke.py fabric quilt` 16 / 16
+- Gerçek istemci: Fabric 1.21.11 ve 1.21.1, Quilt 1.20.1 (solak), 1.21.1'de Iris, Sodium, NeptuneAudio, NeptuneWater ve Neptune Shader ile
+- Denenmedi: NeoForge ve Forge'da sofranın gerçek istemcide görünüşü, ince kollu görünüm, ikinci elle yeme, başka modların yemekleri
 
 2026-12-23, 0.1.1 (Fabric API çıkarıldı):
 
