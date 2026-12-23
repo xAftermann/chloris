@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "chloris:block/sunburst_heliconia_bottom"
+    },
+    "half=upper": {
+      "model": "chloris:block/sunburst_heliconia_top"
+    }
+  }
+}

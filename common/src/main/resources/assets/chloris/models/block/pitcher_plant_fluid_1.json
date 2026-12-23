@@ -1,0 +1,109 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "fluid": "chloris:block/pitcher_plant_fluid",
+    "particle": "chloris:block/pitcher_plant_fluid"
+  },
+  "elements": [
+    {
+      "from": [
+        1.904,
+        7.73,
+        7.004
+      ],
+      "to": [
+        5.296,
+        7.73,
+        10.396
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#fluid"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            8,
+            0
+          ],
+          "texture": "#fluid"
+        }
+      }
+    },
+    {
+      "from": [
+        10.148,
+        4.964,
+        3.248
+      ],
+      "to": [
+        13.852,
+        4.964,
+        6.952
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#fluid"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            8,
+            0
+          ],
+          "texture": "#fluid"
+        }
+      }
+    },
+    {
+      "from": [
+        8.138,
+        8.84,
+        11.838
+      ],
+      "to": [
+        11.062,
+        8.84,
+        14.762
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#fluid"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            8,
+            0
+          ],
+          "texture": "#fluid"
+        }
+      }
+    }
+  ]
+}

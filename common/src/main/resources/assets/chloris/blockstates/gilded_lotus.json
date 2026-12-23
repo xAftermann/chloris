@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "chloris:block/gilded_lotus"
+      },
+      {
+        "model": "chloris:block/gilded_lotus",
+        "y": 90
+      },
+      {
+        "model": "chloris:block/gilded_lotus",
+        "y": 180
+      },
+      {
+        "model": "chloris:block/gilded_lotus",
+        "y": 270
+      }
+    ]
+  }
+}

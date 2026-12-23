@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "chloris:block/lavender_0"
+    },
+    "age=1": {
+      "model": "chloris:block/lavender_1"
+    }
+  }
+}

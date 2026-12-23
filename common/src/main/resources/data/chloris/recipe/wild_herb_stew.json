@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom",
+    "chloris:fern_blossom",
+    "minecraft:baked_potato",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chloris:wild_herb_stew"
+  }
+}

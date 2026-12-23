@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:river",
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    {
+      "id": "#c:is_swamp",
+      "required": false
+    },
+    {
+      "id": "#forge:is_swamp",
+      "required": false
+    }
+  ]
+}

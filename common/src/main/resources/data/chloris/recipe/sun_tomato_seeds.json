@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:sun_tomato"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chloris:sun_tomato_seeds"
+  }
+}

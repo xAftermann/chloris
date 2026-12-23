@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:glass_bottle",
+    "minecraft:milk_bucket",
+    "chloris:strawberry",
+    "chloris:blueberry",
+    "chloris:blackberry"
+  ],
+  "result": {
+    "count": 2,
+    "id": "chloris:berry_smoothie"
+  }
+}

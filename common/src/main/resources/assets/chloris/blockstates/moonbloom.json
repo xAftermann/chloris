@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=true": {
+      "model": "chloris:block/moonbloom_open"
+    },
+    "open=false": {
+      "model": "chloris:block/moonbloom_closed"
+    }
+  }
+}

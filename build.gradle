@@ -1,0 +1,17 @@
+// Chloris
+// woldan wno91x xafterman xaeonn
+// Copyright 2026. All rights reserved.
+//
+// gradlew test                                  unit tests of common/**/core, no game needed
+// gradlew jars                                  every jar of version.properties into dist
+// gradlew jars -Ptargets=fabric-1.21.11,forge   only targets whose name starts like this
+// INVARIANT: versions and targets live in version.properties, never here.
+
+def python = System.getProperty('os.name').startsWith('Windows') ? 'python' : 'python3'
+
+tasks.register('jars', Exec) {
+    group = 'build'
+    description = 'Builds the mod for every loader and Minecraft version'
+    def chosen = (findProperty('targets') ?: '').toString().split(',').findAll { it }
+    commandLine([python, 'tools/buildmod.py'] + chosen)
+}

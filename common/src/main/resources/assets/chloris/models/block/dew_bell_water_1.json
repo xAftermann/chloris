@@ -1,0 +1,214 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "dew": "chloris:block/dew_bell_cup",
+    "particle": "chloris:block/dew_bell_cup"
+  },
+  "elements": [
+    {
+      "from": [
+        1.9,
+        6.9,
+        9.0
+      ],
+      "to": [
+        2.7,
+        7.7,
+        9.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            9,
+            5,
+            13
+          ],
+          "texture": "#dew"
+        },
+        "south": {
+          "uv": [
+            1,
+            9,
+            5,
+            13
+          ],
+          "texture": "#dew"
+        },
+        "west": {
+          "uv": [
+            1,
+            9,
+            5,
+            13
+          ],
+          "texture": "#dew"
+        },
+        "east": {
+          "uv": [
+            1,
+            9,
+            5,
+            13
+          ],
+          "texture": "#dew"
+        },
+        "up": {
+          "uv": [
+            1,
+            9,
+            5,
+            13
+          ],
+          "texture": "#dew"
+        },
+        "down": {
+          "uv": [
+            1,
+            9,
+            5,
+            13
+          ],
+          "texture": "#dew"
+        }
+      }
+    },
+    {
+      "from": [
+        4.7,
+        6.9,
+        9.6
+      ],
+      "to": [
+        5.5,
+        7.7,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            9,
+            5,
+            13
+          ],
+          "texture": "#dew"
+        },
+        "south": {
+          "uv": [
+            1,
+            9,
+            5,
+            13
+          ],
+          "texture": "#dew"
+        },
+        "west": {
+          "uv": [
+            1,
+            9,
+            5,
+            13
+          ],
+          "texture": "#dew"
+        },
+        "east": {
+          "uv": [
+            1,
+            9,
+            5,
+            13
+          ],
+          "texture": "#dew"
+        },
+        "up": {
+          "uv": [
+            1,
+            9,
+            5,
+            13
+          ],
+          "texture": "#dew"
+        },
+        "down": {
+          "uv": [
+            1,
+            9,
+            5,
+            13
+          ],
+          "texture": "#dew"
+        }
+      }
+    },
+    {
+      "from": [
+        13.1,
+        6.9,
+        6.0
+      ],
+      "to": [
+        13.9,
+        7.7,
+        6.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            9,
+            5,
+            13
+          ],
+          "texture": "#dew"
+        },
+        "south": {
+          "uv": [
+            1,
+            9,
+            5,
+            13
+          ],
+          "texture": "#dew"
+        },
+        "west": {
+          "uv": [
+            1,
+            9,
+            5,
+            13
+          ],
+          "texture": "#dew"
+        },
+        "east": {
+          "uv": [
+            1,
+            9,
+            5,
+            13
+          ],
+          "texture": "#dew"
+        },
+        "up": {
+          "uv": [
+            1,
+            9,
+            5,
+            13
+          ],
+          "texture": "#dew"
+        },
+        "down": {
+          "uv": [
+            1,
+            9,
+            5,
+            13
+          ],
+          "texture": "#dew"
+        }
+      }
+    }
+  ]
+}

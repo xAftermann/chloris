@@ -1,0 +1,29 @@
+# Changelog
+
+Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
+
+Bir sürümün bölümü olduğu gibi GitHub, Modrinth ve CurseForge sürüm notu olur. Önce İngilizce, altında Türkçe yazılır.
+
+## 0.1.0
+
+First release for Fabric, Quilt, NeoForge and Forge, Minecraft 1.20 to 1.21.11.
+
+- 56 plants that grow wild in their own biomes, four of them only by cross-breeding
+- Carnivorous plants: Venus flytrap, hanging pitcher plant, sundew and the giant snap bloom catch insects and give something back
+- Flies, nine butterflies, three moths, a bug net and a glass jar that glows
+- Earthworms: find them, put them into the soil, and crops grow faster and give more
+- 9 crops, 31 dishes and drinks, 5 gentle effects, two drinks from the brewing stand
+- Eating and drinking with bites, crumbs, steam and sounds of their own, also on servers without Chloris
+- Two settings files, `chloris_common.json` and `chloris_client.json`
+
+**Türkçe**
+
+Fabric, Quilt, NeoForge ve Forge için ilk sürüm, Minecraft 1.20 - 1.21.11.
+
+- Kendi biyomlarında yetişen 56 bitki, dördü yalnızca melezleme ile çıkar
+- Etobur bitkiler: sinek kapan, asılı ibrik otu, güneş gülü ve dev kapan çiçeği böcek yakalar, karşılığında bir şey verir
+- Sinekler, dokuz kelebek, üç güve, böcek ağı ve ışık veren cam kavanoz
+- Solucanlar: bul, toprağa bırak, ekinler hızlı büyür ve fazla ürün verir
+- 9 ekin, 31 yiyecek ve içecek, 5 hafif etki, demleme standından iki içecek
+- Isırıklı, kırıntılı, buharlı ve sesli yeme ve içme, Chloris olmayan sunucularda da çalışır
+- İki ayar dosyası, `chloris_common.json` ve `chloris_client.json`

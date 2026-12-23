@@ -1,0 +1,23 @@
+# Chloris
+# woldan wno91x xafterman xaeonn
+# Copyright 2026. All rights reserved.
+# tools/buildmod.py fills in the values and names the file mods.toml for Minecraft 1.20.4
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All-Rights-Reserved"
+${mixins}
+[[mods]]
+modId = "${id}"
+version = "${version}"
+displayName = "${name}"
+authors = "woldan, wno91x, xafterman, xaeonn"
+description = "${description}"
+logoFile = "chloris.png"
+logoBlur = false
+
+[[dependencies.${id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${low},${high}]"
+ordering = "NONE"
+side = "BOTH"

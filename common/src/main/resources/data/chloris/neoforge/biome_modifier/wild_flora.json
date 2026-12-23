@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#chloris:has_wild_flora",
+  "features": "chloris:wild_flora",
+  "step": "vegetal_decoration"
+}

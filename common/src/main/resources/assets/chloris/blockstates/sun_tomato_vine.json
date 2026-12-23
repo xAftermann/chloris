@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "chloris:block/sun_tomato_vine_0"
+    },
+    "age=1": {
+      "model": "chloris:block/sun_tomato_vine_1"
+    },
+    "age=2": {
+      "model": "chloris:block/sun_tomato_vine_2"
+    },
+    "age=3": {
+      "model": "chloris:block/sun_tomato_vine_3"
+    }
+  }
+}

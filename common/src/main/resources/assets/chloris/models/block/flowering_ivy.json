@@ -1,0 +1,7 @@
+{
+  "parent": "chloris:block/shape/climber",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "chloris:block/flowering_ivy"
+  }
+}

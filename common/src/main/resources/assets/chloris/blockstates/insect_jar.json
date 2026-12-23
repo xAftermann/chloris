@@ -1,0 +1,46 @@
+{
+  "variants": {
+    "insect=0": {
+      "model": "chloris:block/insect_jar"
+    },
+    "insect=1": {
+      "model": "chloris:block/insect_jar_fly"
+    },
+    "insect=2": {
+      "model": "chloris:block/insect_jar_monarch_butterfly"
+    },
+    "insect=3": {
+      "model": "chloris:block/insect_jar_blue_morpho"
+    },
+    "insect=4": {
+      "model": "chloris:block/insect_jar_swallowtail"
+    },
+    "insect=5": {
+      "model": "chloris:block/insect_jar_cabbage_white"
+    },
+    "insect=6": {
+      "model": "chloris:block/insect_jar_brimstone_butterfly"
+    },
+    "insect=7": {
+      "model": "chloris:block/insect_jar_peacock_butterfly"
+    },
+    "insect=8": {
+      "model": "chloris:block/insect_jar_red_admiral"
+    },
+    "insect=9": {
+      "model": "chloris:block/insect_jar_malachite_butterfly"
+    },
+    "insect=10": {
+      "model": "chloris:block/insect_jar_sunset_butterfly"
+    },
+    "insect=11": {
+      "model": "chloris:block/insect_jar_luna_moth"
+    },
+    "insect=12": {
+      "model": "chloris:block/insect_jar_ember_moth"
+    },
+    "insect=13": {
+      "model": "chloris:block/insect_jar_starry_moth"
+    }
+  }
+}

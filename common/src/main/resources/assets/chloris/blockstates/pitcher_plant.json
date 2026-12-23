@@ -1,0 +1,33 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "chloris:block/pitcher_plant"
+      }
+    },
+    {
+      "when": {
+        "fluid": "1"
+      },
+      "apply": {
+        "model": "chloris:block/pitcher_plant_fluid_1"
+      }
+    },
+    {
+      "when": {
+        "fluid": "2"
+      },
+      "apply": {
+        "model": "chloris:block/pitcher_plant_fluid_2"
+      }
+    },
+    {
+      "when": {
+        "fluid": "3"
+      },
+      "apply": {
+        "model": "chloris:block/pitcher_plant_fluid_3"
+      }
+    }
+  ]
+}

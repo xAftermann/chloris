@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:black_rose",
+    "chloris:black_rose"
+  ],
+  "result": {
+    "count": 3,
+    "id": "chloris:rose_petals"
+  }
+}

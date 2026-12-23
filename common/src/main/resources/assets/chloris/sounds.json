@@ -1,0 +1,372 @@
+{
+  "plant.flytrap.snap": {
+    "subtitle": "subtitles.chloris.plant.flytrap.snap",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fox.bite",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block.big_dripleaf.tilt_down",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "plant.flytrap.open": {
+    "subtitle": "subtitles.chloris.plant.flytrap.open",
+    "sounds": [
+      {
+        "name": "minecraft:block.big_dripleaf.tilt_up",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "plant.rustle": {
+    "subtitle": "subtitles.chloris.plant.rustle",
+    "sounds": [
+      {
+        "name": "minecraft:block.azalea_leaves.step",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:block.moss_carpet.step",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "plant.pitcher.drip": {
+    "subtitle": "subtitles.chloris.plant.pitcher.drip",
+    "sounds": [
+      {
+        "name": "minecraft:block.pointed_dripstone.drip_water",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "plant.sundew.squelch": {
+    "subtitle": "subtitles.chloris.plant.sundew.squelch",
+    "sounds": [
+      {
+        "name": "minecraft:block.honey_block.step",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block.slime_block.step",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "plant.snap_bloom.feast": {
+    "subtitle": "subtitles.chloris.plant.snap_bloom.feast",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.eat",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "plant.snap_bloom.bloom": {
+    "subtitle": "subtitles.chloris.plant.snap_bloom.bloom",
+    "sounds": [
+      {
+        "name": "minecraft:block.flowering_azalea.place",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:block.big_dripleaf.tilt_up",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.6
+      }
+    ]
+  },
+  "plant.mimosa.fold": {
+    "subtitle": "subtitles.chloris.plant.mimosa.fold",
+    "sounds": [
+      {
+        "name": "minecraft:block.big_dripleaf.tilt_down",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.6
+      }
+    ]
+  },
+  "plant.puff.burst": {
+    "subtitle": "subtitles.chloris.plant.puff.burst",
+    "sounds": [
+      {
+        "name": "minecraft:block.wool.break",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:block.moss.break",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.5
+      }
+    ]
+  },
+  "plant.hybrid.bloom": {
+    "subtitle": "subtitles.chloris.plant.hybrid.bloom",
+    "sounds": [
+      {
+        "name": "minecraft:block.flowering_azalea.place",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "insect.fly.buzz": {
+    "subtitle": "subtitles.chloris.insect.fly.buzz",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bee.loop",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 1.7
+      }
+    ]
+  },
+  "item.net.swing": {
+    "subtitle": "subtitles.chloris.item.net.swing",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 1.5
+      }
+    ]
+  },
+  "item.net.catch": {
+    "subtitle": "subtitles.chloris.item.net.catch",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bat.takeoff",
+        "type": "event",
+        "volume": 0.3,
+        "pitch": 1.9
+      }
+    ]
+  },
+  "item.jar.close": {
+    "subtitle": "subtitles.chloris.item.jar.close",
+    "sounds": [
+      {
+        "name": "minecraft:block.glass.place",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "item.jar.open": {
+    "subtitle": "subtitles.chloris.item.jar.open",
+    "sounds": [
+      {
+        "name": "minecraft:item.bottle.empty",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "worm.burrow": {
+    "subtitle": "subtitles.chloris.worm.burrow",
+    "sounds": [
+      {
+        "name": "minecraft:block.rooted_dirt.place",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:block.mud.step",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "worm.pick": {
+    "subtitle": "subtitles.chloris.worm.pick",
+    "sounds": [
+      {
+        "name": "minecraft:block.mud.hit",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.5
+      }
+    ]
+  },
+  "worm.throw": {
+    "subtitle": "subtitles.chloris.worm.throw",
+    "sounds": [
+      {
+        "name": "minecraft:entity.egg.throw",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "plant.bell.chime": {
+    "subtitle": "subtitles.chloris.plant.bell.chime",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "minecraft:block.amethyst_cluster.step",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "food.crunchy_solid": {
+    "subtitle": "subtitles.chloris.food.crunchy_solid",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.eat",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.05
+      },
+      {
+        "name": "minecraft:block.sweet_berry_bush.break",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "food.soft_pastry": {
+    "subtitle": "subtitles.chloris.food.soft_pastry",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.eat",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block.wool.step",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "food.juicy_fruit": {
+    "subtitle": "subtitles.chloris.food.juicy_fruit",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.eat",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.25
+      },
+      {
+        "name": "minecraft:block.honey_block.step",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 1.6
+      }
+    ]
+  },
+  "food.hot_drink_tea": {
+    "subtitle": "subtitles.chloris.food.hot_drink_tea",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.drink",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.95
+      },
+      {
+        "name": "minecraft:entity.generic.drink",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "food.soup_bowl": {
+    "subtitle": "subtitles.chloris.food.soup_bowl",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.drink",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:item.honey_bottle.drink",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "food.clink": {
+    "subtitle": "subtitles.chloris.food.clink",
+    "sounds": [
+      {
+        "name": "minecraft:block.decorated_pot.step",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.7
+      },
+      {
+        "name": "minecraft:block.glass.hit",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 1.8
+      }
+    ]
+  },
+  "food.swallow": {
+    "subtitle": "subtitles.chloris.food.swallow",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.drink",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 0.6
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+# Every text file ends its lines the same way on every computer
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jar binary
+*.ogg binary

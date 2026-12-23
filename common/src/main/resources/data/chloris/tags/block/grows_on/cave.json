@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#minecraft:dirt",
+    "minecraft:farmland",
+    "minecraft:clay",
+    "minecraft:stone",
+    "minecraft:deepslate",
+    "minecraft:tuff",
+    "minecraft:sculk"
+  ]
+}

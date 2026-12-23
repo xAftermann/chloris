@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:woodland_violet",
+    "chloris:woodland_violet"
+  ],
+  "result": {
+    "count": 3,
+    "id": "chloris:violet_petals"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "ringing": "false"
+      },
+      "apply": {
+        "model": "chloris:block/dew_bell"
+      }
+    },
+    {
+      "when": {
+        "ringing": "true"
+      },
+      "apply": {
+        "model": "chloris:block/dew_bell_ringing"
+      }
+    },
+    {
+      "when": {
+        "water": "1"
+      },
+      "apply": {
+        "model": "chloris:block/dew_bell_water_1"
+      }
+    },
+    {
+      "when": {
+        "water": "2"
+      },
+      "apply": {
+        "model": "chloris:block/dew_bell_water_2"
+      }
+    }
+  ]
+}

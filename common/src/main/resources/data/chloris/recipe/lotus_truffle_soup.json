@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:lotus_root",
+    "chloris:lotus_root",
+    "chloris:garden_truffle",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chloris:lotus_truffle_soup"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "loaded=true": {
+      "model": "chloris:block/pollen_puff"
+    },
+    "loaded=false": {
+      "model": "chloris:block/pollen_puff_empty"
+    }
+  }
+}

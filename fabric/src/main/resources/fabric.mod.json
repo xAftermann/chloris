@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "${description}",
+  "authors": ["woldan", "wno91x", "xafterman", "xaeonn"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/chloris/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["woldan.chloris.fabric.ChlorisFabric"],
+    "client": ["woldan.chloris.fabric.ChlorisFabricClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "fabric-api": "*",
+    "minecraft": ">=${low} <=${high}",
+    "java": ">=${java}"
+  },
+  "suggests": {
+    "neptuneaudio": "*",
+    "neptunewater": "*"
+  }
+}

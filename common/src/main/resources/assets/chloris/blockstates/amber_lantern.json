@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "chloris:block/amber_lantern"
+    },
+    "tip=true": {
+      "model": "chloris:block/amber_lantern_tip"
+    }
+  }
+}

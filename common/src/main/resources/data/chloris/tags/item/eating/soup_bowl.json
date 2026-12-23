@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:mushroom_stew",
+    "minecraft:rabbit_stew",
+    "minecraft:beetroot_soup",
+    "minecraft:suspicious_stew",
+    "chloris:lotus_truffle_soup",
+    "chloris:botanical_garden_salad",
+    "chloris:wild_herb_stew",
+    "chloris:sun_tomato_soup",
+    {
+      "id": "#c:foods/soup",
+      "required": false
+    }
+  ]
+}

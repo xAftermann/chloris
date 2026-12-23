@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "folded=false": {
+      "model": "chloris:block/touch_me_not"
+    },
+    "folded=true": {
+      "model": "chloris:block/touch_me_not_folded"
+    }
+  }
+}

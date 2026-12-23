@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "chloris:block/foxglove_bottom"
+    },
+    "half=upper": {
+      "model": "chloris:block/foxglove_top"
+    }
+  }
+}

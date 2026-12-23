@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:sweet_fig"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chloris:sweet_fig_seeds"
+  }
+}

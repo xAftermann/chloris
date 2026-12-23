@@ -1,0 +1,20 @@
+{
+  "values": [
+    "#chloris:habitat/meadow",
+    "#chloris:habitat/forest",
+    "#chloris:habitat/taiga",
+    "#chloris:habitat/dark_forest",
+    "#chloris:habitat/alpine",
+    "#chloris:habitat/desert",
+    "#chloris:habitat/savanna",
+    "#chloris:habitat/wetland",
+    "#chloris:habitat/swamp",
+    "#chloris:habitat/beach",
+    "#chloris:habitat/jungle",
+    "#chloris:habitat/canopy",
+    "#chloris:habitat/lush_caves",
+    "#chloris:habitat/deep_dark",
+    "#chloris:habitat/nether_forest",
+    "#chloris:habitat/end"
+  ]
+}

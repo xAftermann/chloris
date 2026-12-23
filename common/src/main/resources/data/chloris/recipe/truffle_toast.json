@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:garden_truffle",
+    "minecraft:bread",
+    "chloris:wild_chamomile"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chloris:truffle_toast"
+  }
+}

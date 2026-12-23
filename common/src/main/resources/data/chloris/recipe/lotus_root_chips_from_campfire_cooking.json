@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.35,
+  "ingredient": "chloris:lotus_root",
+  "result": {
+    "id": "chloris:lotus_root_chips"
+  }
+}

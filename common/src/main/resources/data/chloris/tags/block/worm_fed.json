@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#minecraft:crops",
+    "#minecraft:saplings",
+    "#chloris:pollinated",
+    "minecraft:sugar_cane",
+    "minecraft:cactus",
+    "minecraft:nether_wart",
+    "minecraft:cocoa"
+  ]
+}

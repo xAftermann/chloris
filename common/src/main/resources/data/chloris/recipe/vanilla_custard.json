@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:vanilla_pod",
+    "minecraft:milk_bucket",
+    "minecraft:egg",
+    "minecraft:sugar",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chloris:vanilla_custard"
+  }
+}

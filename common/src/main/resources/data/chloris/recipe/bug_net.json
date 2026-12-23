@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "W": "minecraft:string",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " WW",
+    " WW",
+    "S  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "chloris:bug_net"
+  }
+}

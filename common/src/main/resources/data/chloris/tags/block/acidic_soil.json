@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:podzol",
+    "minecraft:mycelium",
+    "minecraft:coarse_dirt",
+    "#minecraft:logs",
+    "minecraft:moss_block",
+    "minecraft:mud"
+  ]
+}

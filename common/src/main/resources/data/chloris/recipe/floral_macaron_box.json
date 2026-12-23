@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:rose_petals",
+    "chloris:lavender_petals",
+    "chloris:violet_petals",
+    "minecraft:egg",
+    "minecraft:sugar",
+    "minecraft:paper"
+  ],
+  "result": {
+    "count": 2,
+    "id": "chloris:floral_macaron_box"
+  }
+}

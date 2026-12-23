@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:rose_petals",
+    "chloris:rose_petals",
+    "minecraft:sugar",
+    "minecraft:bread"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chloris:rose_petal_jam_toast"
+  }
+}

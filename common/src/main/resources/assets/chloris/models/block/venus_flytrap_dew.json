@@ -1,0 +1,282 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "dew": "chloris:block/venus_flytrap_jaw",
+    "particle": "chloris:block/venus_flytrap_jaw"
+  },
+  "elements": [
+    {
+      "from": [
+        7.65,
+        6.1,
+        7.25
+      ],
+      "to": [
+        8.75,
+        7.2,
+        8.35
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "south": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "west": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "east": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "up": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "down": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        }
+      }
+    },
+    {
+      "from": [
+        3.05,
+        3.3,
+        3.65
+      ],
+      "to": [
+        4.15,
+        4.4,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "south": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "west": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "east": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "up": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "down": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        }
+      }
+    },
+    {
+      "from": [
+        11.65,
+        3.9,
+        11.65
+      ],
+      "to": [
+        12.75,
+        5.0,
+        12.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "south": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "west": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "east": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "up": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "down": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        }
+      }
+    },
+    {
+      "from": [
+        6.05,
+        6.6,
+        6.45
+      ],
+      "to": [
+        7.15,
+        7.7,
+        7.55
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "south": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "west": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "east": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "up": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        },
+        "down": {
+          "uv": [
+            7,
+            11,
+            10,
+            14
+          ],
+          "texture": "#dew"
+        }
+      }
+    }
+  ]
+}

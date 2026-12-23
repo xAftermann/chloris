@@ -1,0 +1,29 @@
+{
+  "values": [
+    "minecraft:melon_slice",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "minecraft:chorus_fruit",
+    "chloris:lavender_petals",
+    "chloris:rose_petals",
+    "chloris:violet_petals",
+    "chloris:honey_glazed_figs",
+    "chloris:stuffed_fig_platter",
+    "chloris:strawberry",
+    "chloris:blueberry",
+    "chloris:blackberry",
+    "chloris:sweet_fig",
+    "chloris:sun_tomato",
+    "chloris:lotus_root",
+    "chloris:dragonfruit",
+    "chloris:starfruit",
+    {
+      "id": "#c:foods/berry",
+      "required": false
+    },
+    {
+      "id": "#c:foods/fruit",
+      "required": false
+    }
+  ]
+}

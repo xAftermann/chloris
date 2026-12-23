@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:sweet_fig",
+    "chloris:sweet_fig",
+    "minecraft:honey_bottle",
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:egg"
+  ],
+  "result": {
+    "count": 2,
+    "id": "chloris:honeyed_fig_cake"
+  }
+}

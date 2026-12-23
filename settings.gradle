@@ -1,0 +1,8 @@
+// Chloris
+// woldan wno91x xafterman xaeonn
+// Copyright 2026. All rights reserved.
+//
+// The build a person or an IDE opens. common holds the unit tests, the jars come from tools/buildmod.py, which writes
+// one Gradle build per loader family below build/targets, because the plugins of the four loaders do not mix.
+rootProject.name = 'Chloris'
+include 'common'

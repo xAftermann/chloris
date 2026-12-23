@@ -1,0 +1,46 @@
+// Chloris
+// woldan wno91x xafterman xaeonn
+// Copyright 2026. All rights reserved.
+//
+// Runs the unit tests of the classes that need no game.
+// INVARIANT: only **/core/** is compiled here, so a class in core that imports the game breaks this build at once.
+plugins {
+    id 'java'
+}
+
+layout.buildDirectory = rootProject.file('build/tests')
+
+repositories {
+    mavenCentral()
+}
+
+sourceSets {
+    main {
+        java {
+            include '**/core/**'
+        }
+        resources {
+            exclude '**'
+        }
+    }
+}
+
+dependencies {
+    // The gson that Minecraft 1.20.1 brings along, the oldest one the mod meets
+    implementation 'com.google.code.gson:gson:2.10'
+    testImplementation platform('org.junit:junit-bom:5.13.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+    }
+}

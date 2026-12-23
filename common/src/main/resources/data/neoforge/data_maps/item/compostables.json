@@ -1,0 +1,265 @@
+{
+  "values": {
+    "chloris:lavender": {
+      "chance": 0.65
+    },
+    "chloris:bluebell": {
+      "chance": 0.65
+    },
+    "chloris:bleeding_heart": {
+      "chance": 0.65
+    },
+    "chloris:blue_hydrangea": {
+      "chance": 0.65
+    },
+    "chloris:pink_hydrangea": {
+      "chance": 0.65
+    },
+    "chloris:white_hydrangea": {
+      "chance": 0.65
+    },
+    "chloris:hibiscus": {
+      "chance": 0.65
+    },
+    "chloris:foxglove": {
+      "chance": 0.65
+    },
+    "chloris:camellia": {
+      "chance": 0.65
+    },
+    "chloris:crimson_dahlia": {
+      "chance": 0.65
+    },
+    "chloris:golden_dahlia": {
+      "chance": 0.65
+    },
+    "chloris:marigold": {
+      "chance": 0.65
+    },
+    "chloris:wild_chamomile": {
+      "chance": 0.65
+    },
+    "chloris:four_leaf_clover": {
+      "chance": 0.65
+    },
+    "chloris:jasmine": {
+      "chance": 0.65
+    },
+    "chloris:lily_of_the_shadow": {
+      "chance": 0.65
+    },
+    "chloris:black_rose": {
+      "chance": 0.65
+    },
+    "chloris:woodland_violet": {
+      "chance": 0.65
+    },
+    "chloris:autumn_heather": {
+      "chance": 0.65
+    },
+    "chloris:fern_blossom": {
+      "chance": 0.65
+    },
+    "chloris:edelweiss": {
+      "chance": 0.65
+    },
+    "chloris:alpine_gentian": {
+      "chance": 0.65
+    },
+    "chloris:snowdrop": {
+      "chance": 0.65
+    },
+    "chloris:prickly_pear": {
+      "chance": 0.65
+    },
+    "chloris:desert_rose": {
+      "chance": 0.65
+    },
+    "chloris:sun_marigold": {
+      "chance": 0.65
+    },
+    "chloris:savanna_flame_lily": {
+      "chance": 0.65
+    },
+    "chloris:golden_lotus": {
+      "chance": 0.65
+    },
+    "chloris:pink_water_lily": {
+      "chance": 0.65
+    },
+    "chloris:cattail": {
+      "chance": 0.65
+    },
+    "chloris:marsh_iris": {
+      "chance": 0.65
+    },
+    "chloris:sea_thrift": {
+      "chance": 0.65
+    },
+    "chloris:purple_wisteria": {
+      "chance": 0.65
+    },
+    "chloris:white_wisteria": {
+      "chance": 0.65
+    },
+    "chloris:pink_wisteria": {
+      "chance": 0.65
+    },
+    "chloris:flowering_ivy": {
+      "chance": 0.65
+    },
+    "chloris:moonbloom": {
+      "chance": 0.65
+    },
+    "chloris:ghost_orchid": {
+      "chance": 0.65
+    },
+    "chloris:sunburst_heliconia": {
+      "chance": 0.65
+    },
+    "chloris:amber_lantern": {
+      "chance": 0.65
+    },
+    "chloris:frost_petal": {
+      "chance": 0.65
+    },
+    "chloris:starlight_dewdrop": {
+      "chance": 0.65
+    },
+    "chloris:abyssal_blossom": {
+      "chance": 0.65
+    },
+    "chloris:void_orchid": {
+      "chance": 0.65
+    },
+    "chloris:cinder_bloom": {
+      "chance": 0.65
+    },
+    "chloris:royal_indigo_rose": {
+      "chance": 0.65
+    },
+    "chloris:solaris_orchid": {
+      "chance": 0.65
+    },
+    "chloris:prism_hydrangea": {
+      "chance": 0.65
+    },
+    "chloris:gilded_lotus": {
+      "chance": 0.65
+    },
+    "chloris:venus_flytrap": {
+      "chance": 0.65
+    },
+    "chloris:pitcher_plant": {
+      "chance": 0.65
+    },
+    "chloris:sundew": {
+      "chance": 0.65
+    },
+    "chloris:giant_snap_bloom": {
+      "chance": 0.65
+    },
+    "chloris:touch_me_not": {
+      "chance": 0.65
+    },
+    "chloris:pollen_puff": {
+      "chance": 0.65
+    },
+    "chloris:dew_bell": {
+      "chance": 0.65
+    },
+    "chloris:lavender_petals": {
+      "chance": 0.3
+    },
+    "chloris:rose_petals": {
+      "chance": 0.3
+    },
+    "chloris:violet_petals": {
+      "chance": 0.3
+    },
+    "chloris:strawberry_cream_tart": {
+      "chance": 0.85
+    },
+    "chloris:blueberry_pancake_stack": {
+      "chance": 0.85
+    },
+    "chloris:rose_petal_jam_toast": {
+      "chance": 0.85
+    },
+    "chloris:candied_violets": {
+      "chance": 0.85
+    },
+    "chloris:floral_macaron_box": {
+      "chance": 0.85
+    },
+    "chloris:vanilla_bean_brioche": {
+      "chance": 0.85
+    },
+    "chloris:honeyed_fig_cake": {
+      "chance": 0.85
+    },
+    "chloris:sun_tomato_bruschetta": {
+      "chance": 0.85
+    },
+    "chloris:starfruit_tartlet": {
+      "chance": 0.85
+    },
+    "chloris:blackberry_crumble": {
+      "chance": 0.85
+    },
+    "chloris:honey_glazed_figs": {
+      "chance": 0.85
+    },
+    "chloris:violet_shortbread": {
+      "chance": 0.85
+    },
+    "chloris:nectar_glazed_roast": {
+      "chance": 0.85
+    },
+    "chloris:lotus_root_chips": {
+      "chance": 0.85
+    },
+    "chloris:truffle_toast": {
+      "chance": 0.85
+    },
+    "chloris:strawberry": {
+      "chance": 0.65
+    },
+    "chloris:blueberry": {
+      "chance": 0.65
+    },
+    "chloris:blackberry": {
+      "chance": 0.65
+    },
+    "chloris:sweet_fig": {
+      "chance": 0.65
+    },
+    "chloris:sun_tomato": {
+      "chance": 0.65
+    },
+    "chloris:lotus_root": {
+      "chance": 0.65
+    },
+    "chloris:vanilla_pod": {
+      "chance": 0.65
+    },
+    "chloris:dragonfruit": {
+      "chance": 0.65
+    },
+    "chloris:starfruit": {
+      "chance": 0.65
+    },
+    "chloris:sweet_fig_seeds": {
+      "chance": 0.3
+    },
+    "chloris:sun_tomato_seeds": {
+      "chance": 0.3
+    },
+    "chloris:dragonfruit_seeds": {
+      "chance": 0.3
+    },
+    "chloris:starfruit_seeds": {
+      "chance": 0.3
+    }
+  }
+}

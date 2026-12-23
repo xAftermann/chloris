@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:pumpkin_pie",
+    "chloris:blueberry_pancake_stack",
+    "chloris:floral_macaron_box",
+    "chloris:vanilla_bean_brioche",
+    "chloris:honeyed_fig_cake",
+    "chloris:dragonfruit_sorbet",
+    "chloris:blackberry_crumble",
+    "chloris:vanilla_custard",
+    {
+      "id": "#c:foods/pie",
+      "required": false
+    }
+  ]
+}

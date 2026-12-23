@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "render_type": "minecraft:tripwire",
+  "textures": {
+    "cross": "chloris:block/ghost_orchid"
+  }
+}

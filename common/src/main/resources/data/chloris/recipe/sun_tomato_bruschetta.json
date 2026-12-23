@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:sun_tomato",
+    "chloris:sun_tomato",
+    "minecraft:bread"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chloris:sun_tomato_bruschetta"
+  }
+}

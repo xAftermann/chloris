@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "chloris:block/four_leaf_clover"
+      },
+      {
+        "model": "chloris:block/four_leaf_clover",
+        "y": 90
+      },
+      {
+        "model": "chloris:block/four_leaf_clover",
+        "y": 180
+      },
+      {
+        "model": "chloris:block/four_leaf_clover",
+        "y": 270
+      }
+    ]
+  }
+}

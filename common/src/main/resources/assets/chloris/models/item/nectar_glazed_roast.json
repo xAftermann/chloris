@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "chloris:item/nectar_glazed_roast"
+  }
+}

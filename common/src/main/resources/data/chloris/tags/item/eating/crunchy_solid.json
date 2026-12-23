@@ -1,0 +1,27 @@
+{
+  "values": [
+    "minecraft:bread",
+    "minecraft:apple",
+    "minecraft:golden_apple",
+    "minecraft:carrot",
+    "minecraft:cookie",
+    "minecraft:cooked_beef",
+    "chloris:strawberry_cream_tart",
+    "chloris:rose_petal_jam_toast",
+    "chloris:candied_violets",
+    "chloris:sun_tomato_bruschetta",
+    "chloris:starfruit_tartlet",
+    "chloris:violet_shortbread",
+    "chloris:nectar_glazed_roast",
+    "chloris:lotus_root_chips",
+    "chloris:truffle_toast",
+    {
+      "id": "#c:foods/bread",
+      "required": false
+    },
+    {
+      "id": "#c:foods/cookie",
+      "required": false
+    }
+  ]
+}

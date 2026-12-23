@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:sun_tomato",
+    "chloris:rose_petals",
+    "chloris:violet_petals",
+    "minecraft:carrot",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chloris:botanical_garden_salad"
+  }
+}

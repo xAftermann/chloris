@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "chloris:lotus_root",
+  "result": {
+    "id": "chloris:lotus_root_chips"
+  }
+}

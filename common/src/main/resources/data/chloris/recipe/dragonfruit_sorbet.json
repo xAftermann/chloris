@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:dragonfruit",
+    "minecraft:snowball",
+    "minecraft:snowball",
+    "minecraft:sugar",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chloris:dragonfruit_sorbet"
+  }
+}

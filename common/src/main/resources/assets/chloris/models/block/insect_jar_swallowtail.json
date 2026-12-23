@@ -1,0 +1,411 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "chloris:block/insect_jar",
+    "glass": "chloris:block/insect_jar",
+    "inside": "chloris:block/insect_jar_inside",
+    "insect": "chloris:block/jar_swallowtail"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        11,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            4,
+            13,
+            16
+          ],
+          "texture": "#glass"
+        },
+        "south": {
+          "uv": [
+            3,
+            4,
+            13,
+            16
+          ],
+          "texture": "#glass"
+        },
+        "west": {
+          "uv": [
+            3,
+            4,
+            13,
+            16
+          ],
+          "texture": "#glass"
+        },
+        "east": {
+          "uv": [
+            3,
+            4,
+            13,
+            16
+          ],
+          "texture": "#glass"
+        },
+        "up": {
+          "uv": [
+            3,
+            4,
+            13,
+            14
+          ],
+          "texture": "#glass"
+        },
+        "down": {
+          "uv": [
+            3,
+            4,
+            13,
+            14
+          ],
+          "texture": "#glass"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        11,
+        5
+      ],
+      "to": [
+        11,
+        13,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ],
+          "texture": "#glass"
+        },
+        "south": {
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ],
+          "texture": "#glass"
+        },
+        "west": {
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ],
+          "texture": "#glass"
+        },
+        "east": {
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ],
+          "texture": "#glass"
+        },
+        "up": {
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ],
+          "texture": "#glass"
+        },
+        "down": {
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ],
+          "texture": "#glass"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        12,
+        5.5
+      ],
+      "to": [
+        10.5,
+        15,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            6,
+            4
+          ],
+          "texture": "#inside"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            6,
+            4
+          ],
+          "texture": "#inside"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            6,
+            4
+          ],
+          "texture": "#inside"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            6,
+            4
+          ],
+          "texture": "#inside"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#inside"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#inside"
+        }
+      }
+    },
+    {
+      "from": [
+        3.2,
+        0.2,
+        3.2
+      ],
+      "to": [
+        12.8,
+        2.2,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            10,
+            10
+          ],
+          "texture": "#inside"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            10,
+            10
+          ],
+          "texture": "#inside"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            10,
+            10
+          ],
+          "texture": "#inside"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            10,
+            10
+          ],
+          "texture": "#inside"
+        },
+        "up": {
+          "uv": [
+            0,
+            10,
+            10,
+            16
+          ],
+          "texture": "#inside"
+        },
+        "down": {
+          "uv": [
+            0,
+            10,
+            10,
+            16
+          ],
+          "texture": "#inside"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        2.2,
+        10.5
+      ],
+      "to": [
+        13,
+        7.2,
+        10.5
+      ],
+      "rotation": {
+        "origin": [
+          10.5,
+          2.2,
+          10.5
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            2,
+            15,
+            8
+          ],
+          "texture": "#inside"
+        },
+        "south": {
+          "uv": [
+            9,
+            2,
+            15,
+            8
+          ],
+          "texture": "#inside"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        2.2,
+        10.5
+      ],
+      "to": [
+        13,
+        7.2,
+        10.5
+      ],
+      "rotation": {
+        "origin": [
+          10.5,
+          2.2,
+          10.5
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            2,
+            15,
+            8
+          ],
+          "texture": "#inside"
+        },
+        "south": {
+          "uv": [
+            9,
+            2,
+            15,
+            8
+          ],
+          "texture": "#inside"
+        }
+      }
+    },
+    {
+      "from": [
+        4.3,
+        3.2,
+        7.6
+      ],
+      "to": [
+        11.7,
+        10.6,
+        7.6
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          3.2,
+          7.6
+        ],
+        "axis": "x",
+        "angle": -22.5
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#insect"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#insect"
+        }
+      }
+    }
+  ]
+}

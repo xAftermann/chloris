@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "quilt_loader": {
+    "group": "woldan.chloris",
+    "id": "${id}",
+    "version": "${version}",
+    "metadata": {
+      "name": "${name}",
+      "description": "${description}",
+      "contributors": {
+        "woldan": "Owner",
+        "wno91x": "Owner",
+        "xafterman": "Owner",
+        "xaeonn": "Owner"
+      },
+      "license": {
+        "id": "All-Rights-Reserved",
+        "name": "All Rights Reserved",
+        "url": "https://github.com/${repository}"
+      },
+      "icon": "assets/chloris/icon.png"
+    },
+    "intermediate_mappings": "net.fabricmc:intermediary",
+    "entrypoints": {
+      "main": "woldan.chloris.fabric.ChlorisFabric",
+      "client": "woldan.chloris.fabric.ChlorisFabricClient"
+    },
+    "depends": [
+      { "id": "quilt_loader", "versions": ">=0.20.0" },
+      { "id": "fabric-api", "versions": "*" },
+      { "id": "minecraft", "versions": { "all": [">=${low}", "<=${high}"] } },
+      { "id": "java", "versions": ">=${java}" }
+    ]
+  },
+  "minecraft": {
+    "environment": "*"
+  }
+}

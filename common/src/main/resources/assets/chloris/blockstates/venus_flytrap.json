@@ -1,0 +1,44 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "phase": "0|8"
+      },
+      "apply": {
+        "model": "chloris:block/venus_flytrap_0"
+      }
+    },
+    {
+      "when": {
+        "phase": "1|7|9"
+      },
+      "apply": {
+        "model": "chloris:block/venus_flytrap_1"
+      }
+    },
+    {
+      "when": {
+        "phase": "2|4|6|10"
+      },
+      "apply": {
+        "model": "chloris:block/venus_flytrap_2"
+      }
+    },
+    {
+      "when": {
+        "phase": "3|5"
+      },
+      "apply": {
+        "model": "chloris:block/venus_flytrap_3"
+      }
+    },
+    {
+      "when": {
+        "dew": "true"
+      },
+      "apply": {
+        "model": "chloris:block/venus_flytrap_dew"
+      }
+    }
+  ]
+}

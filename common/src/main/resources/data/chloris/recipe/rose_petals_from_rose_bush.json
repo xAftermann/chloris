@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "rose_petals",
+  "ingredients": [
+    "minecraft:rose_bush",
+    "minecraft:rose_bush"
+  ],
+  "result": {
+    "count": 4,
+    "id": "chloris:rose_petals"
+  }
+}

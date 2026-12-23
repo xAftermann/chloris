@@ -1,0 +1,204 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "chloris:blocks/insect_jar",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "chloris:insect_jar"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "chloris:fly",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "chloris:insect_jar",
+                  "properties": {
+                    "insect": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "chloris:monarch_butterfly",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "chloris:insect_jar",
+                  "properties": {
+                    "insect": "2"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "chloris:blue_morpho",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "chloris:insect_jar",
+                  "properties": {
+                    "insect": "3"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "chloris:swallowtail",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "chloris:insect_jar",
+                  "properties": {
+                    "insect": "4"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "chloris:cabbage_white",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "chloris:insect_jar",
+                  "properties": {
+                    "insect": "5"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "chloris:brimstone_butterfly",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "chloris:insect_jar",
+                  "properties": {
+                    "insect": "6"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "chloris:peacock_butterfly",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "chloris:insect_jar",
+                  "properties": {
+                    "insect": "7"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "chloris:red_admiral",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "chloris:insect_jar",
+                  "properties": {
+                    "insect": "8"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "chloris:malachite_butterfly",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "chloris:insect_jar",
+                  "properties": {
+                    "insect": "9"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "chloris:sunset_butterfly",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "chloris:insect_jar",
+                  "properties": {
+                    "insect": "10"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "chloris:luna_moth",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "chloris:insect_jar",
+                  "properties": {
+                    "insect": "11"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "chloris:ember_moth",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "chloris:insect_jar",
+                  "properties": {
+                    "insect": "12"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "chloris:starry_moth",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "chloris:insect_jar",
+                  "properties": {
+                    "insect": "13"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

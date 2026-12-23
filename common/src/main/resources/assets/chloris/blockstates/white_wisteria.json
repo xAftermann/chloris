@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "chloris:block/white_wisteria"
+    },
+    "tip=true": {
+      "model": "chloris:block/white_wisteria_tip"
+    }
+  }
+}

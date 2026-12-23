@@ -1,0 +1,15 @@
+{
+  "values": [
+    "minecraft:lantern",
+    "minecraft:soul_lantern",
+    "minecraft:jack_o_lantern",
+    "minecraft:campfire",
+    "minecraft:soul_campfire",
+    "chloris:moonbloom",
+    "chloris:amber_lantern",
+    {
+      "id": "#minecraft:lanterns",
+      "required": false
+    }
+  ]
+}

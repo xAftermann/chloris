@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:cooked_beef",
+    "chloris:pitcher_nectar",
+    "chloris:sticky_dew_resin",
+    "chloris:wild_chamomile"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chloris:nectar_glazed_roast"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "chloris:block/pink_water_lily"
+      },
+      {
+        "model": "chloris:block/pink_water_lily",
+        "y": 90
+      },
+      {
+        "model": "chloris:block/pink_water_lily",
+        "y": 180
+      },
+      {
+        "model": "chloris:block/pink_water_lily",
+        "y": 270
+      }
+    ]
+  }
+}

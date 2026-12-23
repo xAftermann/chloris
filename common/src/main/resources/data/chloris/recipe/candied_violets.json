@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:violet_petals",
+    "chloris:violet_petals",
+    "chloris:violet_petals",
+    "chloris:sticky_dew_resin",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "count": 3,
+    "id": "chloris:candied_violets"
+  }
+}

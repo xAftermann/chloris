@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "resin=0": {
+      "model": "chloris:block/sundew_0"
+    },
+    "resin=1": {
+      "model": "chloris:block/sundew_1"
+    },
+    "resin=2": {
+      "model": "chloris:block/sundew_2"
+    },
+    "resin=3": {
+      "model": "chloris:block/sundew_3"
+    }
+  }
+}

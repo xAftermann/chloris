@@ -1,0 +1,7 @@
+{
+  "parent": "chloris:block/shape/carpet",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "chloris:block/four_leaf_clover"
+  }
+}

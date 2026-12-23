@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "chloris:block/giant_snap_bloom_0"
+    },
+    "stage=1": {
+      "model": "chloris:block/giant_snap_bloom_1"
+    },
+    "stage=2": {
+      "model": "chloris:block/giant_snap_bloom_2"
+    },
+    "stage=3": {
+      "model": "chloris:block/giant_snap_bloom_3"
+    },
+    "stage=4": {
+      "model": "chloris:block/giant_snap_bloom_4"
+    }
+  }
+}

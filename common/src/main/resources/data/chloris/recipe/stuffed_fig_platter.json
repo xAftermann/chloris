@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:sweet_fig",
+    "chloris:sweet_fig",
+    "chloris:strawberry",
+    "chloris:blueberry",
+    "chloris:blackberry",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chloris:stuffed_fig_platter"
+  }
+}
