@@ -4,8 +4,8 @@
 """Starts a dedicated server with Chloris for each target and reads its log.
 
 In: the Gradle builds in build/targets and, for Quilt, the finished jar in dist. Out: one line per target, build/smoke/*.log.
-Fabric, NeoForge and Forge run from Gradle. Quilt has no build of its own, so the real jar runs on the real Quilt Loader
-together with the Fabric API jar.
+Fabric, NeoForge and Forge run from Gradle. Quilt has no build of its own, so the real jar runs on the real Quilt Loader,
+with --api together with Fabric API, which Chloris can live with but does not need.
 INVARIANT: eula.txt is never written. Most loaders load their mods and then stop at the missing agreement by themselves.
 Forge asks before it loads any mod, so there the game test server runs, which needs no agreement.
 NeoForge skips that question in its development runs and opens a real server, so every server only listens on
@@ -14,6 +14,7 @@ INVARIANT: a target only passes with all three signs: Chloris started, on the ri
 
     python tools/smoke.py                       every target
     python tools/smoke.py quilt fabric-1.21.11  only targets whose name starts like this
+    python tools/smoke.py --api quilt           the same next to Fabric API
     python tools/smoke.py --probe [neoforge-..] also runs tools/probe/Probe.java, NeoForge and Forge
     python tools/smoke.py --wild [neoforge-..]  the same with new chunks in every habitat, takes longer
 """
@@ -64,8 +65,9 @@ def quilt(target, urls):
     (folder / "mods").mkdir(parents=True)
     mc = target[2]
     shutil.copy2(ROOT / "dist" / f"{buildmod.NAME}-{buildmod.version(target)}.jar", folder / "mods")
-    api = f"{buildmod.FABRICAPI[mc]}+{mc}"
-    shutil.copy2(maven("https://maven.fabricmc.net", f"net.fabricmc.fabric-api:fabric-api:{api}"), folder / "mods")
+    if "--api" in sys.argv:
+        api = f"{buildmod.FABRICAPI[mc]}+{mc}"
+        shutil.copy2(maven("https://maven.fabricmc.net", f"net.fabricmc.fabric-api:fabric-api:{api}"), folder / "mods")
     loader = maven("https://maven.quiltmc.org/repository/release", f"org.quiltmc:quilt-loader:{QUILT}")
     with zipfile.ZipFile(loader) as z:
         needed = json.loads(z.read("quilt_installer.json"))["libraries"]
@@ -162,7 +164,7 @@ def smoke(target, urls, probing=None):
             return f"{target[0]}: BAŞARISIZ, " + (f"{result[2]} hata" if result else "deneme bitmedi")
         return f"{target[0]}: temiz, {result[1]} deneme"
     # Forge 1.21 to 1.21.4 reports its missing tests as a failed start, only this one message is no failure
-    # Minecraft up to 1.21.1 says this about the entity of every mod, only its own entities have a data fixer
+    # The game says this about the entity of every mod, only its own entities have a data fixer
     text = re.sub(r".*No data fixer registered for chloris:.*", "", text)
     bad = BAD.search(re.sub(r"Failed to start the minecraft server\s+\S*IllegalArgumentException: No test functions were given", "", text))
     return f"{target[0]}: BAŞARISIZ, {bad[0]}" if bad else f"{target[0]}: temiz, {started[1]} kayıt"

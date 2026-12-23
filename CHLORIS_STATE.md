@@ -4,7 +4,7 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 
 Bu dosya şu anki gerçeği anlatır. Neden böyle olduğu ve nasıl devam edileceği `HANDOFF_LOG.md` içindedir.
 
-- **Sürüm:** 0.1.0, 2026-12-23'te GitHub, Modrinth ve CurseForge'a gönderildi. İki mağazada da 31 / 31 dosya var, sayfalar moderatör onayı bekliyor
+- **Sürüm:** kaynak ve `dist` 0.1.1 (Fabric API gerekmez), henüz gönderilmedi. 0.1.0, 2026-12-23'te GitHub, Modrinth ve CurseForge'a gönderildi. İki mağazada da 31 / 31 dosya var, sayfalar moderatör onayı bekliyor
 - **Biten aşama:** 6 / 6, plan tamamlandı
 - **Sıradaki:** onay sonuçları, sonra yeni sürüm (Yayın bölümü), kullanıcının kararını bekler
 
@@ -33,7 +33,7 @@ Bu dosya şu anki gerçeği anlatır. Neden böyle olduğu ve nasıl devam edile
 | `common/src/main/java/woldan/chloris/client` | yalnızca istemci: `EatingEngine` (ısırık anı, kırıntı, su, buhar, ses), `EatingHand` (el, kol ve bakış), `UpdateNotice` (yeni sürüm satırı) |
 | `common/src/main/java/woldan/chloris/compat` | `Neighbors`: NeptuneAudio ve NeptuneWater var mı |
 | `common/src/main/resources` | `generate_chloris_assets.py` üretir, elle değiştirilmez |
-| `fabric`, `neoforge`, `forge` | giriş sınıfı, platform sınıfı, yükleyicinin bilgi dosyası |
+| `fabric`, `neoforge`, `forge` | giriş sınıfı, platform sınıfı, yükleyicinin bilgi dosyası. `fabric` ayrıca `FabricPack` (jar'daki dosyalar), `FabricBiomes` (yabani bitkiler) ve 9 mixin |
 | `quilt` | yalnızca `quilt.mod.json`, kod Fabric'inkidir |
 | `compat/neptune_shader` | bitkilerin shader numaraları, üretilir |
 | `tools` | aşağıdaki tablo |
@@ -71,7 +71,7 @@ Her satırda aynı kaynak derlenir. `target.` satırları `version.properties` i
 | 1.20.3 - 1.20.4 | 0.97.3 | aynı | 20.4.253 | 49.2.13 | 17 |
 | 1.20 - 1.20.1 | 0.92.13 | aynı | yok, Forge jar'ı | 47.4.32 | 17 |
 
-Fabric ve Quilt sütunu Fabric API sürümüdür. Fabric Loader 0.20.1, denemede Quilt Loader 0.30.2. 1.21.2 - 1.21.3, 1.20.2 ve 1.20.5 - 1.20.6 istenmedi, 26.x de istenmedi.
+Fabric ve Quilt sütunu, yan yana denenen Fabric API sürümüdür, jar onu istemez. Fabric Loader 0.20.1, denemede Quilt Loader 0.30.2. 1.21.2 - 1.21.3, 1.20.2 ve 1.20.5 - 1.20.6 istenmedi, 26.x de istenmedi.
 
 ## Kayıtlar
 
@@ -197,7 +197,7 @@ Fabric ve Quilt sütunu Fabric API sürümüdür. Fabric Loader 0.20.1, denemede
 4. Oyunu etkileyen her şeye sunucu karar verir ve `COMMON` yalnızca sunucuda okunur. `CLIENT` paket yollamaz
 5. İstemci sınıfları yalnızca `client` klasöründe, adları yalnızca istemci girişinde geçer. Mixin'de istemci olanlar `mixin/client` altına girer
 6. Bloklar ve eşyalar `flush` içinde kurulur, daha önce kurulursa Forge ve NeoForge çöker
-7. Fabric klasöründe yalnızca Fabric API kullanılır, çünkü aynı kod Quilt'te de çalışır
+7. Fabric klasöründe yalnızca Fabric Loader kullanılır, Fabric API ve QSL kullanılmaz. Aynı kod Quilt'te de çalışır. Fabric API'nin yaptığı işler `fabric/.../mixin` içindedir ve onun ilgili parçası (`fabric-registry-sync-v0`, `fabric-resource-loader-v0`) kuruluysa kenara çekilir
 8. `pack.mcmeta` yalnızca NeoForge ve Forge jar'ında bulunur, 1.21.9'dan beri yalnızca veri biçimini (88, 94.1) yazar
 9. Bitkilerin blok varlığı (BlockEntity) yoktur, bilgi blok durumunda, süre oyunun kaydettiği zamanlanmış tiklerde durur
 10. Veri dosyaları en yeni sürüm için yazılır, `buildmod.py` eskilere çevirir (klasör adları, tarif, ganimet)
@@ -210,6 +210,14 @@ Fabric ve Quilt sütunu Fabric API sürümüdür. Fabric Loader 0.20.1, denemede
 17. Yiyecek tarifi yemekten sonra kalan kadar fincan, şişe ve kâse ister, üretici bunu denetler
 
 ## Doğrulama
+
+2026-12-23, 0.1.1 (Fabric API çıkarıldı):
+
+- 31 / 31 jar, `checkmod.py` 54 / 54, birim testleri ve varlık denetçisi temiz
+- `smoke.py fabric quilt`: Fabric API olmadan 16 / 16, `smoke.py --api` ile Quilt 1.21.11 ve 1.20 temiz
+- Gerçek istemci, Fabric API olmadan: 8 Fabric derlemesinin hepsi, Quilt 1.21.1 ve 1.20.1, ayrıca 1.21.1'de Sodium, Iris, NeptuneAudio ve NeptuneWater ile. Fabric API ile: 1.21.11, 1.21.1, 1.20.1. Doku, ses, tarif, sekme, böcekler ve doğada yetişen bitkiler denendi
+- Blok ve eşya numaraları Fabric API varken ve yokken aynı çıktı
+- Denenmedi: gerçek çok oyunculu bağlantı, blok ekleyen başka modlarla Fabric API'siz çalışma
 
 2026-12-23, Aşama 6'nın son hâli:
 

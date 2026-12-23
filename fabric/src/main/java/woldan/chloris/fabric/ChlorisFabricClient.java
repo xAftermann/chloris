@@ -10,12 +10,9 @@
 package woldan.chloris.fabric;
 
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 //? if >=1.21.6
-import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 //? else
-//~ import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 //~ import net.minecraft.client.renderer.RenderType;
 //? end
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -25,6 +22,8 @@ import net.minecraft.world.level.block.Block;
 import woldan.chloris.client.ChlorisClient;
 import woldan.chloris.core.Crop;
 import woldan.chloris.core.Flora;
+import woldan.chloris.mixin.client.fabric.BlockLayersAccess;
+import woldan.chloris.mixin.client.fabric.EntityRenderersAccess;
 import woldan.chloris.registry.ChlorisBlocks;
 import woldan.chloris.registry.ChlorisCrops;
 
@@ -35,7 +34,7 @@ public final class ChlorisFabricClient implements ClientModInitializer {
         ChlorisClient.renderers(new ChlorisClient.Renderers() {
             @Override
             public <T extends Entity> void add(EntityType<? extends T> type, EntityRendererProvider<T> renderer) {
-                EntityRendererRegistry.register(type, renderer);
+                EntityRenderersAccess.chloris$add(type, renderer);
             }
         });
         layer(ChlorisBlocks.INSECT_JAR.get(), false);
@@ -53,9 +52,9 @@ public final class ChlorisFabricClient implements ClientModInitializer {
 
     private static void layer(Block block, boolean glassy) {
         //? if >=1.21.6
-        BlockRenderLayerMap.putBlock(block, glassy ? ChunkSectionLayer.TRIPWIRE : ChunkSectionLayer.CUTOUT);
+        BlockLayersAccess.chloris$layers().put(block, glassy ? ChunkSectionLayer.TRIPWIRE : ChunkSectionLayer.CUTOUT);
         //? else
-        //~ BlockRenderLayerMap.INSTANCE.putBlock(block, glassy ? RenderType.tripwire() : RenderType.cutout());
+        //~ BlockLayersAccess.chloris$layers().put(block, glassy ? RenderType.tripwire() : RenderType.cutout());
         //? end
     }
 }

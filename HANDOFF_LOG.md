@@ -147,6 +147,16 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 - CurseForge'da ana kategori Technology > Farming, ek olarak Food ve Cosmetic. Başka uygulamalara dağıtım LICENSE yeniden dağıtımı yasakladığı için kapalı, ayarlardan açılabilir.
 - CurseForge açıklamasında kod, doku ve metinlerin yapay zekâ yardımıyla yapıldığını söyleyen bir cümle var.
 
+## 2026-12-23, Fabric API çıkarıldı (0.1.1)
+
+- Kullanıcı istedi. Aşama 1'deki "Fabric API gerekli" kararı ve Aşama 6'daki "zorunlu bağımlılık" artık geçersiz.
+- Yerine 9 küçük mixin geldi: kayıt anı, jar'daki dosyalar, biyomlar, canlı özellikleri, çizim katmanı, çizici, ateş, 1.20.1 sekme arka planı.
+- Kayıt, `BuiltInRegistries.freeze` içinde ilk `Registry.freeze` çağrısından hemen sonra yapılır. Daha önce kayıtların listesi okunamıyor (`Trying to access unbound value`), daha sonra bloklar kilitleniyor.
+- Kural "Fabric API var mı" değil, "ilgili parçası var mı": Sodium 0.8.15 yalnızca `fabric-resource-loader-v0` taşır, o zaman dosyaları o yükler, kaydı biz yaparız.
+- Sekme `-1` sütunundadır, pencerenin solunda çizilir. Oyunun 14 yeri dolu, sağ taraf dizi sınırını aşar. Fabric API varsa onu kendi sayfasına taşır.
+- Çok oyunculuda numaralar eşitlenmez: iki tarafta aynı Chloris ve aynı içerik modları olmalı. Fabric API iki tarafta da varsa eşitlemeyi o yapar.
+- Günlükteki dört `No data fixer registered for chloris:...` satırı zararsızdır, oyun bunu her modun canlısı için yazar.
+
 ## Soğuk başlangıç
 
 1. `CHLORIS_STATE.md` ve bu dosya okunur, sonra `common/src/main/java/woldan/chloris/registry/ChlorisRegistry.java` ve `platform/ChlorisVersionBridge.java`.

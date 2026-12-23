@@ -4,6 +4,16 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 
 Bir sürümün bölümü olduğu gibi GitHub, Modrinth ve CurseForge sürüm notu olur. Önce İngilizce, altında Türkçe yazılır.
 
+## 0.1.1
+
+- Fabric and Quilt no longer need Fabric API. It can stay installed, for example for other mods
+- Without Fabric API the Chloris tab sits at the left side of the creative inventory
+
+**Türkçe**
+
+- Fabric ve Quilt artık Fabric API istemez. Başka modlar için kurulu kalabilir
+- Fabric API yokken Chloris sekmesi yaratıcı envanterin solunda durur
+
 ## 0.1.0
 
 First release for Fabric, Quilt, NeoForge and Forge, Minecraft 1.20 to 1.21.11.

@@ -13,7 +13,7 @@ Modrinth, CurseForge ve GitHub sayfasının tek kaynağı budur. Önce burası d
 | Lisans | All Rights Reserved |
 | Ortam | istemci ve sunucu |
 | Yükleyiciler | Fabric, Quilt, NeoForge, Forge |
-| Bağımlılık | Fabric ve Quilt için Fabric API. NeoForge ve Forge için yok |
+| Bağımlılık | yok, Fabric API de gerekmez |
 | Kategoriler | bitki ve doğa, yiyecek, tarım, dekorasyon |
 | Kaynak ve hata bildirimi | https://github.com/xAftermann/chloris |
 | Discord | https://discord.gg/6dAdB9UCun |
@@ -51,7 +51,7 @@ Modrinth, CurseForge ve GitHub sayfasının tek kaynağı budur. Önce burası d
 
 1. Pick the file for your loader and Minecraft version, the file name says both
 2. Put it into the `mods` folder of the game, and of the server when you play on one
-3. Fabric and Quilt also need [Fabric API](https://modrinth.com/mod/fabric-api)
+3. No other mod is needed. Fabric API may be there, but does not have to be
 
 | Loader | Minecraft |
 |---|---|
@@ -96,7 +96,7 @@ It goes well with [Neptune Shader](https://github.com/xAftermann/neptune-shader)
 
 1. Yükleyicine ve Minecraft sürümüne uyan dosyayı seç, ikisi de dosya adında yazar
 2. Oyunun `mods` klasörüne koy, sunucuda oynuyorsan sunucununkine de
-3. Fabric ve Quilt ayrıca [Fabric API](https://modrinth.com/mod/fabric-api) ister
+3. Başka mod gerekmez. Fabric API kurulu olabilir ama şart değil
 
 ### Ağ
 

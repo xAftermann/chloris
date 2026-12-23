@@ -11,14 +11,14 @@ package woldan.chloris.fabric;
 
 import java.nio.file.Path;
 import net.fabricmc.api.EnvType;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
-import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
-import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ComposterBlock;
+import woldan.chloris.mixin.fabric.FireBlockAccess;
 import woldan.chloris.platform.ChlorisPlatform;
 
 final class FabricPlatform implements ChlorisPlatform {
@@ -44,7 +44,8 @@ final class FabricPlatform implements ChlorisPlatform {
 
     @Override
     public CreativeModeTab.Builder tab() {
-        return FabricItemGroup.builder();
+        // All places of the game are taken, so the tab sits left of the first one. Fabric API moves it to a page of its own
+        return CreativeModeTab.builder(CreativeModeTab.Row.TOP, -1);
     }
 
     @Override
@@ -54,11 +55,11 @@ final class FabricPlatform implements ChlorisPlatform {
 
     @Override
     public void burns(Block block, int spread, int speed) {
-        FlammableBlockRegistry.getDefaultInstance().add(block, spread, speed);
+        ((FireBlockAccess) Blocks.FIRE).chloris$burns(block, spread, speed);
     }
 
     @Override
     public void compost(Item item, float chance) {
-        CompostingChanceRegistry.INSTANCE.add(item, chance);
+        ComposterBlock.COMPOSTABLES.put(item, chance);
     }
 }

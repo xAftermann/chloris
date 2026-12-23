@@ -35,8 +35,6 @@ DIST = ROOT / "dist"
 LEDGER = ROOT / "build" / "published.json"
 MODRINTH = "https://api.modrinth.com/v2"
 CURSEFORGE = "https://minecraft.curseforge.com/api"
-# Fabric API on Modrinth
-FABRIC_API = "P7dR8mSH"
 STORES = ("modrinth", "curseforge", "github")
 VERSION = re.compile(r"\d+\.\d+\.\d+(?:-(alpha|beta|rc)(?:\.\d+)?)?")
 LABELS = {"fabric": "Fabric", "quilt": "Quilt", "forge": "Forge", "neoforge": "NeoForge"}
@@ -179,7 +177,7 @@ class Modrinth(Store):
 
     def upload(self, item, text, kind):
         data = {"name": item["title"], "version_number": item["number"], "changelog": text,
-                "dependencies": [{"project_id": FABRIC_API, "dependency_type": "required"}] if needs_api(item) else [],
+                "dependencies": [],
                 "game_versions": item["games"], "version_type": kind, "loaders": item["loaders"], "featured": False,
                 "project_id": self.project, "file_parts": ["file"], "primary_file": "file"}
         content, body = form("data", data, item["path"])
@@ -216,19 +214,12 @@ class CurseForge(Store):
     def upload(self, item, text, kind):
         data = {"changelog": text, "changelogType": "markdown", "displayName": item["title"], "gameVersions": item["tags"],
                 "releaseType": kind}
-        if needs_api(item):
-            data["relations"] = {"projects": [{"slug": "fabric-api", "type": "requiredDependency"}]}
         content, body = form("metadata", data, item["path"])
         send(f"{CURSEFORGE}/projects/{self.project}/upload-file", {**self.headers, "Content-Type": content}, body)
         book = ledger()
         book.setdefault(self.name, []).append(item["number"])
         LEDGER.parent.mkdir(exist_ok=True)
         LEDGER.write_text(json.dumps(book, indent=1), encoding="utf-8")
-
-
-def needs_api(item):
-    """The Fabric and Quilt jars do not start without Fabric API."""
-    return bool({"fabric", "quilt"} & set(item["loaders"]))
 
 
 def ledger():

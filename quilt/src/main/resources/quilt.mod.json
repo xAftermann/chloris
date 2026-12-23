@@ -27,7 +27,6 @@
     },
     "depends": [
       { "id": "quilt_loader", "versions": ">=0.20.0" },
-      { "id": "fabric-api", "versions": "*" },
       { "id": "minecraft", "versions": { "all": [">=${low}", "<=${high}"] } },
       { "id": "java", "versions": ">=${java}" }
     ]

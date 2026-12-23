@@ -57,6 +57,7 @@ TARGETS = [(key[7:], key[7:].split("-")[0], *value.split(",")) for key, value in
 # Since 1.21.9 a mod declares the data format alone, a range from resource to data is refused by the data side.
 PACKFORMAT = {"1.20.1": (15, 15), "1.20.4": (22, 26), "1.21.1": (34, 48), "1.21.4": (46, 61), "1.21.5": (55, 71),
               "1.21.8": (64, 81), "1.21.10": (69, 88), "1.21.11": (75, [94, 1])}
+# Only for tools/smoke.py --api, no jar is built against it or asks for it
 FABRICAPI = {"1.20.1": "0.92.13", "1.20.4": "0.97.3", "1.21.1": "0.116.19", "1.21.4": "0.119.4", "1.21.5": "0.128.2",
              "1.21.8": "0.136.1", "1.21.10": "0.138.4", "1.21.11": "0.141.7"}
 # The Forge and NeoForge build each version is compiled against
@@ -248,7 +249,6 @@ def packmeta(target):
 def gradle(target, folder, mixed):
     name, loader, mc, low, high = target
     kind = family(target)
-    api = f'    modImplementation "net.fabricmc.fabric-api:fabric-api:{FABRICAPI[mc]}+{mc}"' if loader == "fabric" else ""
     head = f"""version = "{version(target)}"
 group = 'woldan.{ID}'
 base {{
@@ -407,7 +407,6 @@ dependencies {{
     minecraft "com.mojang:minecraft:{mc}"
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:{LOADER}"
-{api}
 }}
 """
     (folder / "build.gradle").write_text(HEADER + body + tail, encoding="utf-8")
