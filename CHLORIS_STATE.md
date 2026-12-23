@@ -4,7 +4,7 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 
 Bu dosya şu anki gerçeği anlatır. Neden böyle olduğu ve nasıl devam edileceği `HANDOFF_LOG.md` içindedir.
 
-- **Sürüm:** kaynak 0.2.0 (Türk sofrası), GitHub'da, mağazalara yükleniyor. 0.1.1 (Fabric API gerekmez) 2026-12-23'te GitHub'a, 16 Fabric ve Quilt dosyasıyla Modrinth ve CurseForge'a gitti. İki mağazada 47'şer dosya var, sayfalar moderatör onayı bekliyor
+- **Sürüm:** 0.2.0 (Türk sofrası) 2026-12-23'te GitHub'a ve 31'er dosyayla Modrinth ile CurseForge'a gitti. 0.1.1 (Fabric API gerekmez) 2026-12-23'te GitHub'a, 16 Fabric ve Quilt dosyasıyla Modrinth ve CurseForge'a gitti. İki mağazada 78'er dosya var. CurseForge sayfası moderatör onayı bekliyor, Modrinth sayfası liste dışı
 - **Biten aşama:** 6 / 6, plan tamamlandı
 - **Sıradaki:** onay sonuçları, sonra yeni sürüm (Yayın bölümü), kullanıcının kararını bekler
 
@@ -186,9 +186,9 @@ Fabric ve Quilt sütunu, yan yana denenen Fabric API sürümüdür, jar onu iste
 ## Yayın
 
 1. Depo: https://github.com/xAftermann/chloris, açık, Actions yeşil
-2. Modrinth: https://modrinth.com/mod/chloris (liste dışı, yapay zekâ bildirimi açık). CurseForge: proje numarası 1897389, başka uygulamalara dağıtım kapalı. 0.1.0 dosyaları ikisine de elle, sitelerin formuyla yüklendi, `v0.1.0` etiketi ve GitHub Releases sayfası yok
+2. Modrinth: https://modrinth.com/mod/chloris (liste dışı, yapay zekâ bildirimi açık). CurseForge: proje numarası 1897389, başka uygulamalara dağıtım kapalı. 0.1.0, 0.1.1 ve 0.2.0 dosyaları ikisine de elle, sitelerin formuyla yüklendi, sürüm etiketi ve GitHub Releases sayfası yok
 3. Depo ayarlarında Secrets: `MODRINTH_TOKEN`, `CURSEFORGE_TOKEN`, `MODRINTH_CHLORIS_ID`, `CURSEFORGE_CHLORIS_ID`. `GITHUB_TOKEN` kendiliğinden vardır. Anahtarları yalnızca kullanıcı oluşturur ve girer
-4. Sonraki sürümde `version.properties` ve `CHANGELOG.md` aynı sürümü yazar, sonra `v0.2.0` gibi bir etiket gönderilir. Denetimlerden biri düşerse hiçbir şey yayınlanmaz
+4. Sonraki sürümde `version.properties` ve `CHANGELOG.md` aynı sürümü yazar, sonra `v0.3.0` gibi bir etiket gönderilir. Denetimlerden biri düşerse hiçbir şey yayınlanmaz
 5. Yarıda kalan yayın yeniden başlatılabilir, çıkmış dosyalar atlanır. Actions elle başlatılırsa yalnızca deneme çalışması yapar
 
 ## Değişmez kurallar
