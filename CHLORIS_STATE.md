@@ -4,9 +4,9 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 
 Bu dosya şu anki gerçeği anlatır. Neden böyle olduğu ve nasıl devam edileceği `HANDOFF_LOG.md` içindedir.
 
-- **Sürüm:** 0.1.0, yayınlanmadı, commit edilmedi
+- **Sürüm:** 0.1.0, 2026-12-23'te GitHub, Modrinth ve CurseForge'a gönderildi. İki mağazada da 31 / 31 dosya var, sayfalar moderatör onayı bekliyor
 - **Biten aşama:** 6 / 6, plan tamamlandı
-- **Sıradaki:** yayın adımları (aşağıda), hepsi kullanıcının kararını bekler
+- **Sıradaki:** onay sonuçları, sonra yeni sürüm (Yayın bölümü), kullanıcının kararını bekler
 
 ## Aşamalar
 
@@ -183,10 +183,10 @@ Fabric ve Quilt sütunu Fabric API sürümüdür. Fabric Loader 0.20.1, denemede
 
 ## Yayın
 
-1. GitHub'da `xAftermann/chloris` açılır, proje gönderilir. Actions `ci.yml` ile her şeyi denetler
-2. Modrinth ve CurseForge projeleri `docs/STORE_DESCRIPTION.md` ile açılır
+1. Depo: https://github.com/xAftermann/chloris, açık, Actions yeşil
+2. Modrinth: https://modrinth.com/mod/chloris (liste dışı, yapay zekâ bildirimi açık). CurseForge: proje numarası 1897389, başka uygulamalara dağıtım kapalı. 0.1.0 dosyaları ikisine de elle, sitelerin formuyla yüklendi, `v0.1.0` etiketi ve GitHub Releases sayfası yok
 3. Depo ayarlarında Secrets: `MODRINTH_TOKEN`, `CURSEFORGE_TOKEN`, `MODRINTH_CHLORIS_ID`, `CURSEFORGE_CHLORIS_ID`. `GITHUB_TOKEN` kendiliğinden vardır. Anahtarları yalnızca kullanıcı oluşturur ve girer
-4. `version.properties` ve `CHANGELOG.md` aynı sürümü yazar, sonra `v0.1.0` gibi bir etiket gönderilir. Denetimlerden biri düşerse hiçbir şey yayınlanmaz
+4. Sonraki sürümde `version.properties` ve `CHANGELOG.md` aynı sürümü yazar, sonra `v0.2.0` gibi bir etiket gönderilir. Denetimlerden biri düşerse hiçbir şey yayınlanmaz
 5. Yarıda kalan yayın yeniden başlatılabilir, çıkmış dosyalar atlanır. Actions elle başlatılırsa yalnızca deneme çalışması yapar
 
 ## Değişmez kurallar
@@ -221,4 +221,4 @@ Fabric ve Quilt sütunu Fabric API sürümüdür. Fabric Loader 0.20.1, denemede
 - `smoke.py --probe`: 15 / 15 NeoForge ve Forge hedefi, 0 hata
 - İstemci, gerçek jar ile: Fabric 1.21.11 (866 deneme) ve 1.20.1 (877 deneme), 0 hata. Güncelleme satırı iki dilde görüldü, sayfa henüz olmadığı için gerçek soru sessizce bitti
 - `publish_release.py`: deneme çalışması ve bu bilgisayardaki sahte mağaza ile, yarıda kalma ve devam dahil
-- Denenmedi: GitHub Actions ve gerçek mağazalar (depo ve proje yok), NeoForge, Forge ve Quilt istemcisi, Neptune Shader ile birlikte görüntü, NeptuneAudio ve NeptuneWater ile birlikte çalışma, çok oyunculu yük, seslerin kulakla kontrolü
+- Denenmedi: yayın aracının gerçek mağazalara yüklemesi, NeoForge, Forge ve Quilt istemcisi, Neptune Shader ile birlikte görüntü, NeptuneAudio ve NeptuneWater ile birlikte çalışma, çok oyunculu yük, seslerin kulakla kontrolü
