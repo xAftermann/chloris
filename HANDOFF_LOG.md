@@ -183,12 +183,13 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 - Tabak artık tek sahnedir: elde (köşede) başlar, yerken ortaya gelir, sonra geri döner. Ayrı bir el çizimi yazılmadı.
 - `HandTableMixin` artık elin inme ve vurma payını da verir, `HandScene.follow` uygular.
 - Deneme oyununda bakıldı: Fabric 1.21.1 (sade, ayrıca oyuncunun modları ve Neptune Shader ile), Fabric 1.21.11, Quilt 1.20.1 solak.
+- Aynı gün GitHub'a (`v0.3.1` etiketi ve sürüm sayfasıyla, ilk kez), Modrinth'e ve CurseForge'a 31'er dosyayla gönderildi. Yayın aracı artık notların altına Discord adresini de yazar.
 
 ## Soğuk başlangıç
 
 1. `CHLORIS_STATE.md` ve bu dosya okunur, sonra `common/src/main/java/woldan/chloris/registry/ChlorisRegistry.java` ve `platform/ChlorisVersionBridge.java`.
 2. Araçlar: Python 3.10+, JDK 25 ve 17, internet. `gradlew test`, `python tools/buildmod.py fabric-1.21.11`, `python tools/smoke.py fabric-1.21.11`.
 3. Yeni sürüm farkı önce `ChlorisVersionBridge` içine girer. Her değişiklikten sonra `python tools/buildmod.py --check`.
-4. Altı aşama da bitti. 0.1.0, 0.1.1, 0.2.0 ve 0.3.0 gönderildi, mağaza onayı bekleniyor. Yeni sürüm `CHLORIS_STATE.md` içindeki Yayın adımlarıyla, kullanıcının isteğiyle çıkar. İstekteki "Planter Box" hiçbir yerde tanımlanmadığı için yapılmadı. Neptune Shader eşlemesi `tools/shadercompat.py` ile eklenmeyi bekler.
+4. Altı aşama da bitti. 0.1.0, 0.1.1, 0.2.0, 0.3.0 ve 0.3.1 gönderildi, mağaza onayı bekleniyor. Yeni sürüm `CHLORIS_STATE.md` içindeki Yayın adımlarıyla, kullanıcının isteğiyle çıkar. İstekteki "Planter Box" hiçbir yerde tanımlanmadığı için yapılmadı. Neptune Shader eşlemesi `tools/shadercompat.py` ile eklenmeyi bekler.
 5. Her sürümden önce bütün hedefler derlenir, `validate_chloris_assets.py`, `checkmod.py`, `smoke.py` ve `smoke.py --probe` çalışır, iki dosya güncellenir.
 6. Commit ve push yalnızca kullanıcı isteyince, yalnızca xAftermann adıyla, başka bir ad veya imza eklenmeden.

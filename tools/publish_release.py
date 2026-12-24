@@ -73,7 +73,8 @@ def notes(version):
     found = re.search(rf"^## \[?{re.escape(version)}\]?(?: - [\d-]+)?[ \t]*\n(.*?)(?=^## |\Z)", log, re.M | re.S)
     if not found or not found[1].strip():
         sys.exit(f"CHANGELOG.md içinde {version} bölümü yok")
-    return found[1].strip()
+    invite = CENTRAL.get("discord")
+    return found[1].strip() + (f"\n\nQuestions, bugs and ideas: {invite}" if invite else "")
 
 
 def channel(version):
