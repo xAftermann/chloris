@@ -222,6 +222,21 @@
     "chloris:truffle_toast": {
       "chance": 0.85
     },
+    "chloris:stuffed_peppers": {
+      "chance": 0.85
+    },
+    "chloris:lahmacun": {
+      "chance": 0.85
+    },
+    "chloris:simit": {
+      "chance": 0.85
+    },
+    "chloris:baklava": {
+      "chance": 0.85
+    },
+    "chloris:kunefe": {
+      "chance": 0.85
+    },
     "chloris:strawberry": {
       "chance": 0.65
     },
@@ -249,6 +264,33 @@
     "chloris:starfruit": {
       "chance": 0.65
     },
+    "chloris:lentils": {
+      "chance": 0.65
+    },
+    "chloris:chickpeas": {
+      "chance": 0.65
+    },
+    "chloris:red_pepper": {
+      "chance": 0.65
+    },
+    "chloris:onion": {
+      "chance": 0.65
+    },
+    "chloris:fresh_mint": {
+      "chance": 0.65
+    },
+    "chloris:sesame": {
+      "chance": 0.65
+    },
+    "chloris:tea_leaves": {
+      "chance": 0.65
+    },
+    "chloris:coffee_beans": {
+      "chance": 0.65
+    },
+    "chloris:pistachio": {
+      "chance": 0.65
+    },
     "chloris:sweet_fig_seeds": {
       "chance": 0.3
     },
@@ -259,6 +301,9 @@
       "chance": 0.3
     },
     "chloris:starfruit_seeds": {
+      "chance": 0.3
+    },
+    "chloris:red_pepper_seeds": {
       "chance": 0.3
     }
   }

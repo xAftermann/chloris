@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:beef",
+    "chloris:onion",
+    "chloris:red_pepper"
+  ],
+  "result": {
+    "count": 2,
+    "id": "chloris:raw_lahmacun"
+  }
+}

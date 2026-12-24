@@ -19,7 +19,9 @@ public enum Comfort {
     /** No frost gets through. */
     WARMING_COMFORT("warming_comfort", 0xF08A3C, 10),
     /** Fire goes out sooner. */
-    COOLING_COMFORT("cooling_comfort", 0x6CD0E8, 20);
+    COOLING_COMFORT("cooling_comfort", 0x6CD0E8, 20),
+    /** Hunger comes slower. No dish gives it, only a meal with others at one table, see entity/LaidTable. */
+    SHARED_TABLE("shared_table", 0xE8A83C, 40);
 
     /** Chance of one more fruit from a ripe crop with a green thumb. */
     public static final double BONUS = 0.25;

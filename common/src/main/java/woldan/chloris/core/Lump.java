@@ -160,6 +160,9 @@ public final class Lump {
         if (all < 12) {
             return fallback;
         }
+        // The dark line around a picture is no food either
+        double light = count.entrySet().stream().mapToDouble(e -> bright(e.getKey()) * e.getValue()).sum() / all;
+        count.keySet().removeIf(c -> bright(c) < light * 0.6);
         return count.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(6).mapToInt(java.util.Map.Entry::getKey).toArray();
     }
 

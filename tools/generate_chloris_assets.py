@@ -25,6 +25,7 @@ import floramodels
 import foodart
 import fooddata
 import insectart
+import kitchenart
 
 ROOT = Path(__file__).resolve().parent.parent
 MAIN = ROOT / "common" / "src" / "main"
@@ -149,11 +150,11 @@ def files():
         yield f"assets/chloris/textures/{name}.png", png([row for frame in frames for row in frame])
         if ticks:
             yield f"assets/chloris/textures/{name}.png.mcmeta", text({"animation": {"frametime": ticks, "interpolate": True}})
-    for name, frames, ticks in foodart.pictures():
+    for name, frames, ticks in (*foodart.pictures(), *kitchenart.pictures()):
         yield f"assets/chloris/textures/{name}.png", png([row for frame in frames for row in frame])
         if ticks:
             yield f"assets/chloris/textures/{name}.png.mcmeta", text({"animation": {"frametime": ticks}})
-    for name, data in fooddata.models(crops()):
+    for name, data in (*fooddata.models(crops()), *kitchenart.models()):
         yield f"assets/chloris/{name}", text(data)
     for name, frames, ticks in insectart.pictures(small):
         yield f"assets/chloris/textures/{name}.png", png([row for frame in frames for row in frame])

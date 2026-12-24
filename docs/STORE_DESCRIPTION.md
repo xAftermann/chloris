@@ -43,8 +43,11 @@ Modrinth, CurseForge ve GitHub sayfasının tek kaynağı budur. Önce burası d
 
 ### Kitchen
 
-- 9 crops, among them strawberries, dragon fruit and lotus roots that grow in still water
-- 31 dishes and drinks with five gentle effects. Teas give the cup back, two drinks come from the brewing stand
+- 18 crops, among them strawberries, dragon fruit, tea, coffee and lotus roots that grow in still water
+- 43 dishes and drinks with gentle effects, twelve of them from the Turkish kitchen, from lentil soup and manti to baklava and ayran
+- The sofra, a low table for four plates. Food of other mods fits on it too, and eating together makes you less hungry for three minutes
+- A stone oven for four pieces at once, a samovar with six glasses of tea and a copper cezve for coffee on hot sand
+- Teas give the cup back, two drinks come from the brewing stand
 - Eating with real bites, sips and spoons, with crumbs, steam and sounds, for the food of the game and of other mods too. This part also works on servers without Chloris
 
 ### Install
@@ -58,11 +61,11 @@ Modrinth, CurseForge ve GitHub sayfasının tek kaynağı budur. Önce burası d
 | Fabric, Quilt, Forge | 1.20, 1.20.1, 1.20.3, 1.20.4, 1.21, 1.21.1, 1.21.4 to 1.21.11 |
 | NeoForge | 1.20.3, 1.20.4, 1.21, 1.21.1, 1.21.4 to 1.21.11 |
 
-Played on Fabric 1.21.11 and 1.20.1. The other files are built, checked against the game and started on a server.
+Played on Fabric 1.21.11, NeoForge 1.21.11 and Forge 1.20.1. The other files are built, checked against the game and started on a server.
 
 ### Settings
 
-`config/chloris_common.json` holds how often plants grow, how strong worms are, how long traps digest and how likely hybrids are. `config/chloris_client.json` holds the eating animations, particles and the update notice.
+`config/chloris_common.json` holds how often plants grow, how strong worms are, how long traps digest, how likely hybrids are and whether eating together has an effect. `config/chloris_client.json` holds the eating animations, particles and the update notice.
 
 ### Network
 
@@ -88,8 +91,11 @@ It goes well with [Neptune Shader](https://github.com/xAftermann/neptune-shader)
 
 ### Mutfak
 
-- Çilek, ejder meyvesi ve durgun suda yetişen lotus kökü de içinde 9 ekin
-- Beş hafif etkili 31 yiyecek ve içecek. Çay fincanı geri verir, iki içecek demleme standından çıkar
+- Çilek, ejder meyvesi, çay, kahve ve durgun suda yetişen lotus kökü de içinde 18 ekin
+- Hafif etkili 43 yiyecek ve içecek, on ikisi Türk mutfağından: mercimek çorbası ve mantıdan baklava ve ayrana
+- Sofra: dört tabaklık alçak masa. Başka modların yemekleri de konur, birlikte yemek üç dakika daha az acıktırır
+- Aynı anda dört parça pişiren taş fırın, altı bardak çay veren semaver ve kızgın kumda kahve yapan bakır cezve
+- Çay fincanı geri verir, iki içecek demleme standından çıkar
 - Gerçek ısırık, yudum ve kaşıkla yeme, kırıntı, buhar ve sesle birlikte. Oyunun ve başka modların yiyeceklerinde de, Chloris olmayan sunucularda da çalışır
 
 ### Kurulum

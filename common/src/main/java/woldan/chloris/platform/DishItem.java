@@ -39,6 +39,7 @@ public final class DishItem extends Item {
         return switch (dish.vessel) {
             case NONE -> null;
             case CUP -> ChlorisFoods.TEA_CUP.get();
+            case GLASS -> ChlorisFoods.TEA_GLASS.get();
             case BOTTLE -> Items.GLASS_BOTTLE;
             case BOWL -> Items.BOWL;
         };

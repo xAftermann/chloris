@@ -25,6 +25,7 @@ import woldan.chloris.entity.EarthwormEntity;
 import woldan.chloris.entity.FlyEntity;
 import woldan.chloris.entity.InsectEntity;
 import woldan.chloris.entity.MothEntity;
+import woldan.chloris.entity.LaidTable;
 import woldan.chloris.entity.SoilMark;
 import woldan.chloris.entity.ThrownEarthworm;
 import woldan.chloris.platform.ChlorisVersionBridge;
@@ -37,6 +38,9 @@ public final class ChlorisEntities {
             .clientTrackingRange(4).updateInterval(10));
     public static final Holder<SoilMark> SOIL_MARK = add("soil_mark", SoilMark::new, b -> b.sized(0.1F, 0.1F)
             .clientTrackingRange(8).updateInterval(20).noSave().noSummon().fireImmune());
+
+    public static final Holder<LaidTable> LAID_TABLE = add("laid_table", LaidTable::new, b -> b.sized(0.9F, 0.3F)
+            .clientTrackingRange(4).updateInterval(20).noSummon().fireImmune());
 
     /** A type with its class, so nobody has to cast. */
     public static final class Holder<T extends Entity> {

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:tea_cup",
+    "chloris:tea_cup",
+    "minecraft:water_bucket",
+    "chloris:roasted_coffee",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "count": 2,
+    "id": "chloris:turkish_coffee"
+  }
+}

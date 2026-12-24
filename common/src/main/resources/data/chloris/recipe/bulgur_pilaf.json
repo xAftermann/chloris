@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "chloris:chickpeas",
+    "chloris:chickpeas",
+    "chloris:onion",
+    "minecraft:bowl",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "count": 2,
+    "id": "chloris:bulgur_pilaf"
+  }
+}

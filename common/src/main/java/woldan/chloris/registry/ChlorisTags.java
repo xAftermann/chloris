@@ -40,6 +40,14 @@ public final class ChlorisTags {
     public static final TagKey<Block> MOTH_LIGHTS = ChlorisVersionBridge.tag(Registries.BLOCK, "moth_lights");
     public static final TagKey<Biome> FLY_BIOMES = ChlorisVersionBridge.tag(Registries.BIOME, "flies");
 
+    /** Blocks that heat a cezve, the ones with a lit state only while they burn. */
+    public static final TagKey<Block> HOT_PLATES = ChlorisVersionBridge.tag(Registries.BLOCK, "hot_plates");
+    /** Carries the heat of a hot plate up to a cezve. */
+    public static final TagKey<Block> HOT_SAND = ChlorisVersionBridge.tag(Registries.BLOCK, "hot_sand");
+    public static final TagKey<Item> OVEN_FUEL = ChlorisVersionBridge.tag(Registries.ITEM, "oven_fuel");
+    /** Creatures whose company turns a meal into a shared one. */
+    public static final TagKey<EntityType<?>> GUESTS = ChlorisVersionBridge.tag(Registries.ENTITY_TYPE, "guests");
+
     private ChlorisTags() {
     }
 

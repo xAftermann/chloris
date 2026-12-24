@@ -8,6 +8,9 @@
     "chloris:dragonfruit_sorbet",
     "chloris:blackberry_crumble",
     "chloris:vanilla_custard",
+    "chloris:stuffed_peppers",
+    "chloris:baklava",
+    "chloris:kunefe",
     {
       "id": "#c:foods/pie",
       "required": false

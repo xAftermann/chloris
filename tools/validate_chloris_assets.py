@@ -37,6 +37,10 @@ WANTED_TAGS = ("minecraft/tags/block/flowers", "minecraft/tags/block/small_flowe
                "c/tags/item/foods/soup", "c/tags/item/drinks")
 
 
+# Blocks that are no plants, the shader treats them like any other block
+HOUSE = {"insect_jar", "sofra", "stone_oven", "samovar", "cezve"}
+
+
 class Registered:
     """Names of everything the Java code registers."""
 
@@ -443,7 +447,7 @@ class Check:
         listed = re.findall(r"chloris:([a-z_0-9]+)", text)
         for block in sorted(set(listed) - self.there.blocks):
             self.bad(COMPAT.name, f"names {block}, which is no block")
-        for block in sorted(self.there.blocks - self.there.potted - {"insect_jar"} - set(listed)):
+        for block in sorted(self.there.blocks - self.there.potted - HOUSE - set(listed)):
             self.bad(COMPAT.name, f"does not know {block}")
 
     def run(self, shader):

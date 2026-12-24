@@ -8,6 +8,10 @@
     "chloris:botanical_garden_salad",
     "chloris:wild_herb_stew",
     "chloris:sun_tomato_soup",
+    "chloris:lentil_soup",
+    "chloris:menemen",
+    "chloris:manti",
+    "chloris:bulgur_pilaf",
     {
       "id": "#c:foods/soup",
       "required": false

@@ -26,6 +26,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import woldan.chloris.block.CattailBlock;
+import woldan.chloris.block.CezveBlock;
 import woldan.chloris.block.CurtainBlock;
 import woldan.chloris.block.DewBellBlock;
 import woldan.chloris.block.FlytrapBlock;
@@ -40,7 +41,10 @@ import woldan.chloris.block.NepenthesBlock;
 import woldan.chloris.block.PollenPuffBlock;
 import woldan.chloris.block.PricklyPearBlock;
 import woldan.chloris.block.SmallFlowerBlock;
+import woldan.chloris.block.SamovarBlock;
 import woldan.chloris.block.SnapBloomBlock;
+import woldan.chloris.block.SofraBlock;
+import woldan.chloris.block.StoneOvenBlock;
 import woldan.chloris.block.SundewBlock;
 import woldan.chloris.block.TallPlantBlock;
 import woldan.chloris.core.Flora;
@@ -55,6 +59,18 @@ public final class ChlorisBlocks {
     private static final Map<Block, Flora> NAMES = new IdentityHashMap<>();
     public static final ChlorisRegistry.Entry<Block> INSECT_JAR = ChlorisRegistry.block("insect_jar", () -> BlockBehaviour.Properties.of()
             .strength(0.3F).sound(SoundType.GLASS).noOcclusion().lightLevel(InsectJarBlock::light), InsectJarBlock::new);
+
+    // The kitchen. Pistons leave it alone, what lies on it could not follow
+    public static final ChlorisRegistry.Entry<Block> SOFRA = ChlorisRegistry.block("sofra", () -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_ORANGE).strength(1.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.BLOCK), SofraBlock::new);
+    public static final ChlorisRegistry.Entry<Block> STONE_OVEN = ChlorisRegistry.block("stone_oven", () -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.STONE).strength(2.0F, 6.0F).sound(SoundType.STONE).noOcclusion().pushReaction(PushReaction.BLOCK)
+            .lightLevel(StoneOvenBlock::light), StoneOvenBlock::new);
+    public static final ChlorisRegistry.Entry<Block> SAMOVAR = ChlorisRegistry.block("samovar", () -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_ORANGE).strength(1.0F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.BLOCK)
+            .lightLevel(SamovarBlock::light), SamovarBlock::new);
+    public static final ChlorisRegistry.Entry<Block> CEZVE = ChlorisRegistry.block("cezve", () -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_ORANGE).strength(0.4F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.BLOCK), CezveBlock::new);
 
     private ChlorisBlocks() {
     }

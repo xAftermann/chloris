@@ -100,8 +100,7 @@ public final class EatingEngine {
             return null;
         }
         String kind = UseLook.kind(stack);
-        boolean drink = kind.equals("DRINK");
-        if (!drink && !kind.equals("EAT")) {
+        if (!kind.equals("DRINK") && !kind.equals("EAT")) {
             return null;
         }
         String from = UseLook.namespace(stack);
@@ -109,10 +108,16 @@ public final class EatingEngine {
                 : ChlorisConfig.Eating.MODDED_FOOD).get()) {
             return null;
         }
+        BiteStyle style = nature(stack);
+        return ChlorisConfig.Eating.on(style) ? style : null;
+    }
+
+    /** How this is eaten or drunk, whatever the settings say. */
+    static BiteStyle nature(ItemStack stack) {
         Look look = look(stack);
         BiteStyle style = look.style;
         if (style == null) {
-            style = drink ? BiteStyle.HOT_DRINK_TEA : look.eaten;
+            style = UseLook.kind(stack).equals("DRINK") ? BiteStyle.HOT_DRINK_TEA : look.eaten;
             for (Map.Entry<BiteStyle, TagKey<Item>> tag : TAGS.entrySet()) {
                 if (stack.is(tag.getValue())) {
                     style = tag.getKey();
@@ -120,7 +125,7 @@ public final class EatingEngine {
                 }
             }
         }
-        return ChlorisConfig.Eating.on(style) ? style : null;
+        return style;
     }
 
     /** The style of what a player eats at this moment, null for nothing. */

@@ -51,11 +51,25 @@ public enum Dish {
     NECTAR_GLAZED_ROAST("nectar_glazed_roast", BiteStyle.CRUNCHY_SOLID, 12, 0.9F, Vessel.NONE, Comfort.BOTANICAL_VITALITY, 20, false, 0xA0502C, 0xF0A040),
     STUFFED_FIG_PLATTER("stuffed_fig_platter", BiteStyle.JUICY_FRUIT, 10, 0.7F, Vessel.BOWL, Comfort.BOTANICAL_VITALITY, 20, false, 0x7A3A6E, 0xF4E0C0),
     LOTUS_ROOT_CHIPS("lotus_root_chips", BiteStyle.CRUNCHY_SOLID, 5, 0.6F, Vessel.NONE, null, 0, false, 0xF0D090, 0xC08848),
-    TRUFFLE_TOAST("truffle_toast", BiteStyle.CRUNCHY_SOLID, 8, 0.8F, Vessel.NONE, null, 0, false, 0xD8A058, 0x5A3C30);
+    TRUFFLE_TOAST("truffle_toast", BiteStyle.CRUNCHY_SOLID, 8, 0.8F, Vessel.NONE, null, 0, false, 0xD8A058, 0x5A3C30),
+
+    // The Turkish kitchen
+    LENTIL_SOUP("lentil_soup", BiteStyle.SOUP_BOWL, 9, 0.8F, Vessel.BOWL, Comfort.WARMING_COMFORT, 180, true, 0xE0902C, 0xC8341E),
+    MENEMEN("menemen", BiteStyle.SOUP_BOWL, 9, 0.8F, Vessel.BOWL, Comfort.BOTANICAL_VITALITY, 20, true, 0xE85A2C, 0xF8CC40),
+    MANTI("manti", BiteStyle.SOUP_BOWL, 11, 0.8F, Vessel.BOWL, Comfort.WARMING_COMFORT, 120, true, 0xFAF5EA, 0xD8481E),
+    BULGUR_PILAF("bulgur_pilaf", BiteStyle.SOUP_BOWL, 9, 0.8F, Vessel.BOWL, null, 0, true, 0xD8A850, 0xF0D490),
+    STUFFED_PEPPERS("stuffed_peppers", BiteStyle.SOFT_PASTRY, 9, 0.8F, Vessel.NONE, Comfort.GREEN_THUMB, 90, false, 0x5E9A34, 0xF2E2BC),
+    LAHMACUN("lahmacun", BiteStyle.CRUNCHY_SOLID, 9, 0.8F, Vessel.NONE, null, 0, false, 0xE0B070, 0xB8482A),
+    SIMIT("simit", BiteStyle.CRUNCHY_SOLID, 6, 0.6F, Vessel.NONE, null, 0, false, 0xC07830, 0xF4DEA8),
+    BAKLAVA("baklava", BiteStyle.SOFT_PASTRY, 6, 0.6F, Vessel.NONE, Comfort.BOTANICAL_VITALITY, 15, false, 0xE0A03C, 0x7CA83A),
+    KUNEFE("kunefe", BiteStyle.SOFT_PASTRY, 9, 0.7F, Vessel.NONE, Comfort.WARMING_COMFORT, 60, false, 0xE88A2C, 0xFFF4DC),
+    TURKISH_TEA("turkish_tea", BiteStyle.HOT_DRINK_TEA, 3, 0.4F, Vessel.GLASS, Comfort.WARMING_COMFORT, 120, true, 0xB8380F, 0xF08A3C),
+    TURKISH_COFFEE("turkish_coffee", BiteStyle.HOT_DRINK_TEA, 3, 0.4F, Vessel.CUP, Comfort.BOTANICAL_VITALITY, 40, true, 0x4A2A18, 0xB88A5C),
+    AYRAN("ayran", BiteStyle.HOT_DRINK_TEA, 4, 0.5F, Vessel.BOTTLE, Comfort.COOLING_COMFORT, 120, false, 0xF6F5F0, 0xFFFFFF);
 
     /** What is left in the hand afterwards. */
     public enum Vessel {
-        NONE, CUP, BOTTLE, BOWL
+        NONE, CUP, GLASS, BOTTLE, BOWL
     }
 
     public final String path;

@@ -368,5 +368,112 @@
         "pitch": 0.6
       }
     ]
+  },
+  "kitchen.plate": {
+    "subtitle": "subtitles.chloris.kitchen.plate",
+    "sounds": [
+      {
+        "name": "minecraft:block.decorated_pot.place",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 1.5
+      },
+      {
+        "name": "minecraft:block.wood.hit",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "kitchen.pour": {
+    "subtitle": "subtitles.chloris.kitchen.pour",
+    "sounds": [
+      {
+        "name": "minecraft:item.bottle.fill",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "kitchen.boil": {
+    "subtitle": "subtitles.chloris.kitchen.boil",
+    "sounds": [
+      {
+        "name": "minecraft:block.brewing_stand.brew",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block.lava.pop",
+        "type": "event",
+        "volume": 0.3,
+        "pitch": 1.6
+      }
+    ]
+  },
+  "kitchen.foam": {
+    "subtitle": "subtitles.chloris.kitchen.foam",
+    "sounds": [
+      {
+        "name": "minecraft:block.bubble_column.upwards_ambient",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 1.5
+      },
+      {
+        "name": "minecraft:block.brewing_stand.brew",
+        "type": "event",
+        "volume": 0.4,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "kitchen.fire": {
+    "subtitle": "subtitles.chloris.kitchen.fire",
+    "sounds": [
+      {
+        "name": "minecraft:block.campfire.crackle",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "kitchen.baked": {
+    "subtitle": "subtitles.chloris.kitchen.baked",
+    "sounds": [
+      {
+        "name": "minecraft:block.candle.extinguish",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block.decorated_pot.hit",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "kitchen.company": {
+    "subtitle": "subtitles.chloris.kitchen.company",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      },
+      {
+        "name": "minecraft:block.bell.use",
+        "type": "event",
+        "volume": 0.12,
+        "pitch": 1.8
+      }
+    ]
   }
 }

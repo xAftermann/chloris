@@ -157,6 +157,7 @@ public final class Probe {
         living(level);
         LifeProbe.run(server, level);
         FoodProbe.run(server, level);
+        TableProbe.run(level);
         if (wild) {
             for (WildFlora.Habitat habitat : WildFlora.Habitat.values()) {
                 on(() -> wild(habitat));
@@ -227,7 +228,7 @@ public final class Probe {
         //? else
         //~ long count = server.getRecipeManager().getRecipes().stream().filter(r -> r.getId().getNamespace().equals("chloris")).count();
         //? end
-        check(count == Flora.values().length + Dish.values().length + 16, "only " + count + " recipes");
+        check(count == Flora.values().length + Dish.values().length + 37, "only " + count + " recipes");
     }
 
     // ---------------------------------------------------------------- plants that move

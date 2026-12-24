@@ -17,6 +17,10 @@
     "chloris:lotus_root",
     "chloris:dragonfruit",
     "chloris:starfruit",
+    "chloris:red_pepper",
+    "chloris:onion",
+    "chloris:fresh_mint",
+    "chloris:pistachio",
     {
       "id": "#c:foods/berry",
       "required": false

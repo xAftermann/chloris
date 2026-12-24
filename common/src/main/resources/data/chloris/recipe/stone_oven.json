@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:bricks",
+    "S": "minecraft:cobblestone"
+  },
+  "pattern": [
+    "BBB",
+    "B B",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chloris:stone_oven"
+  }
+}

@@ -43,6 +43,14 @@ public final class ChlorisSounds {
     public static final ChlorisRegistry.Entry<SoundEvent> CLINK = sound("food.clink");
     public static final ChlorisRegistry.Entry<SoundEvent> SWALLOW = sound("food.swallow");
 
+    public static final ChlorisRegistry.Entry<SoundEvent> KITCHEN_PLATE = sound("kitchen.plate");
+    public static final ChlorisRegistry.Entry<SoundEvent> KITCHEN_POUR = sound("kitchen.pour");
+    public static final ChlorisRegistry.Entry<SoundEvent> KITCHEN_BOIL = sound("kitchen.boil");
+    public static final ChlorisRegistry.Entry<SoundEvent> KITCHEN_FOAM = sound("kitchen.foam");
+    public static final ChlorisRegistry.Entry<SoundEvent> KITCHEN_FIRE = sound("kitchen.fire");
+    public static final ChlorisRegistry.Entry<SoundEvent> KITCHEN_BAKED = sound("kitchen.baked");
+    public static final ChlorisRegistry.Entry<SoundEvent> KITCHEN_COMPANY = sound("kitchen.company");
+
     private ChlorisSounds() {
     }
 

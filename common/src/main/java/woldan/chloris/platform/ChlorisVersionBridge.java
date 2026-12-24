@@ -30,6 +30,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -251,6 +252,23 @@ public final class ChlorisVersionBridge {
         return state.getOffset(pos);
         //? else
         //~ return state.getOffset(level, pos);
+        //? end
+    }
+
+    /** Whether something is eaten or drunk, whatever mod it comes from. */
+    public static boolean eatable(ItemStack stack) {
+        String use = stack.isEmpty() ? "" : stack.getUseAnimation().name();
+        return use.equals("EAT") || use.equals("DRINK");
+    }
+
+    /** Whether a player can eat this now. Drinks without food value always fit. */
+    public static boolean hungry(Player player, ItemStack stack) {
+        //? if >=1.20.5
+        var food = stack.get(net.minecraft.core.component.DataComponents.FOOD);
+        return food == null || player.canEat(food.canAlwaysEat());
+        //? else
+        //~ var food = stack.getItem().getFoodProperties();
+        //~ return food == null || player.canEat(food.canAlwaysEat());
         //? end
     }
 }

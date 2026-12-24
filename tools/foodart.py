@@ -145,6 +145,57 @@ BOWL = """
     .....bbbbaa.....
     ................
     ................"""
+TULIP = """
+    ................
+    ................
+    ....vwwwwwv.....
+    ....d43332c.....
+    ....d43322c.....
+    .....d332c......
+    .....d322c......
+    ....d43322c.....
+    ....d43322c.....
+    ....d33221c.....
+    .....d221c......
+    ..eeedddddccc...
+    .eddddccccccbb..
+    ...bbbbbbbbb....
+    ................
+    ................"""
+RING = """
+    ................
+    .....33443......
+    ...344433332....
+    ..34333223332...
+    ..4332....2331..
+    .4332......3321.
+    .333........331.
+    .332........321.
+    .333........321.
+    .2332......3221.
+    ..2332....3221..
+    ..23333233321...
+    ...22333221.....
+    .....21221......
+    ................
+    ................"""
+DISC = """
+    ................
+    ................
+    ....eeeeeeee....
+    ..ee44343344dd..
+    .e443343334332d.
+    .d433433343332c.
+    ed343334333323dc
+    ed433343334332cc
+    dd334333433323cb
+    .d333433333232c.
+    .c332333323322b.
+    ..cc2332232bbb..
+    ....ccccbbbb....
+    ................
+    ................
+    ................"""
 TART = """
     ................
     ................
@@ -241,6 +292,13 @@ def drinks():
     yield "berry_smoothie", [p.done()], 0
     p = Plate().draw(GLASS, "f4d448", "dceef4").draw("..4..\n.343.\n34343\n.232.\n2...1", "f8c828", x=2, y=0).spots("ffffff", "4", (6, 6), (8, 9), (5, 9))
     yield "starfruit_cooler", [p.done()], 0
+    p = Plate().draw(TULIP, "c8400f", "dce8f0", "e8c35a").spots("ffb060", "43", (6, 4), (6, 8), (7, 9))
+    yield "turkish_tea", steaming(p.done(), ((6, 1), (9, 1))), 5
+    p = Plate().draw(CUP, "8a5a34", "f0ece4").draw("..44433..\n.4b33b332\n..33332..", "c89a68", "a87848", x=2, y=5)
+    p.spots("2f5cb0", "2", (3, 9), (5, 11), (7, 9), (9, 11), (6, 13), (4, 13), (8, 13)).spots("d0382c", "3", (4, 10), (6, 10), (8, 10))
+    yield "turkish_coffee", steaming(p.done(), ((4, 3), (8, 3))), 5
+    p = Plate().draw(GLASS, "f2f2ee", "c8dcec").draw("..444..\n.44343.\n4434434", "ffffff", x=4, y=0)
+    yield "ayran", [leafy(p, (8, 1), (7, 0)).done()], 0
 
 
 def leafy(p, *places):
@@ -361,6 +419,47 @@ def dishes():
     for x, y in ((1, 1), (8, 2), (4, 8), (10, 9)):
         p.draw(".444.\n43a32\n3a4a2\n43a32\n.221.", "f0cc84", "a86c34", x=x, y=y)
     yield "lotus_root_chips", p
+    copper, dough = "c8713c", "f2e2bc"
+    p = Plate().draw(BOWL, "e08c28", "d8d4e0").draw("..444..\n.4...4.\n4..44..\n.4.....", "f0b050", x=3, y=4).draw(".33.\n3223\n..2.", "c42e1a", x=8, y=4)
+    yield "lentil_soup", leafy(p, (5, 6), (9, 7))
+    p = Plate().draw(BOWL, "e4562a", copper).draw(".444.\n4ee44\n4ed44\n.444.", "fff6e4", "f8c838", x=3, y=3).draw(".44.\n4ee4\n.44.", "fff6e4", "f8c838", x=9, y=4)
+    p.spots("4f9a3a", "432", (8, 4), (8, 7), (5, 7), (11, 7), (12, 5)).spots("c4321e", "2", (4, 7), (8, 5), (7, 7))
+    yield "menemen", p
+    p = Plate().draw(BOWL, "f8f4ea", "7a9cc8")
+    for x, y in ((3, 5), (7, 4), (10, 6), (5, 7), (8, 7), (11, 4)):
+        p.draw(".4.\n343\n.2.", "e8cc94", x=x - 1, y=y - 1)
+    yield "manti", leafy(p.spots("d8401a", "4323", (5, 5), (6, 6), (9, 5), (9, 6), (4, 6), (12, 5), (7, 6), (6, 4)), (7, 7))
+    p = Plate().draw(BOWL, "dca84c", "d8d4e0").draw("""
+        ....4443...
+        ..44343332.
+        .4434333432
+        44343433332
+        .3433343332""", "e0ac50", x=2, y=2)
+    for x, y in ((5, 3), (9, 4), (6, 5), (4, 6), (10, 6)):
+        p.berry("f4dca0", x, y)
+    yield "bulgur_pilaf", leafy(p.spots("d8401a", "3", (8, 3), (8, 6), (11, 5)), (7, 4))
+    p = Plate().draw("..eeeeeeeeeeee..\n.eddddddddddddc.\n.cddddddddddccb.\n..bbbbbbbbbbba..", second="d4dce8", x=0, y=11)
+    pepper = "..eded..\n.eddede.\n34444332\n44333332\n43333322\n43332321\n.3332221\n.332221.\n..2221.."
+    p.draw(pepper, "5e9c34", dough, x=1, y=4).draw(pepper, "d03a22", dough, x=8, y=3).spots("4f9a3a", "4", (4, 5), (11, 4)).spots("d8401a", "3", (3, 4), (12, 5))
+    yield "stuffed_peppers", p
+    p = Plate().draw(DISC, "b8482a", "e4b878").spots("e87850", "4", (5, 4), (9, 5), (4, 8), (11, 8), (7, 10)).spots("6a2418", "2", (7, 5), (10, 7), (5, 9), (9, 9))
+    p.draw("..w.\n.wvu\nwvut\n.ut.", third="e8d840", x=11, y=9)
+    yield "lahmacun", leafy(p, (4, 5), (8, 7), (6, 8), (10, 4))
+    yield "simit", ring("c4772c", "f8e8c0")
+    p = Plate()
+    for x, y in ((1, 7), (8, 8), (5, 2)):
+        p.draw("""
+            ..433..
+            .443332
+            4443322
+            eccccdb
+            ebcbccb
+            eccccda
+            .bbbba.""", "e4a43c", "c87c2c", x=x, y=y).spots("74a834", "432", (x + 3, y), (x + 2, y + 1), (x + 4, y + 1), (x + 3, y + 2), (x + 3, y + 1))
+    yield "baklava", p
+    p = Plate().draw(DISC, "e8862a", "ccd4e0").spots("f8b860", "43", (4, 4), (8, 4), (11, 6), (3, 8), (6, 9), (10, 10), (5, 6), (12, 8))
+    p.draw("..43..\n.4332.\n433232\n.3322.\n..22..", "78ac38", x=5, y=5).draw("44\n43\n33\n.3", "fff6e0", x=12, y=9)
+    yield "kunefe", p
     p = Plate().draw(TOAST, "ecc080", bread).draw(".4433.\n443332\n433e32\n3e3322\n.2221.", "5c3c34", "b89068", x=2, y=4).draw(
         ".433.\n43e32\n33322\n.221.", "5c3c34", "b89068", x=7, y=7)
     yield "truffle_toast", leafy(p, (8, 5), (5, 10))
@@ -382,7 +481,115 @@ def dishes():
     yield "tea_cup", p.bloom("7aa0d8", 5, 9)
 
 
+def ring(crust, seeds):
+    p = Plate().draw(RING, crust)
+    return p.spots(seeds, "434", (5, 2), (8, 1), (10, 3), (12, 4), (13, 7), (12, 10), (10, 12), (7, 13), (4, 11), (2, 9), (1, 6), (3, 3), (3, 6), (12, 6), (6, 11), (9, 2))
+
+
+def raw():
+    """What waits for the oven, paler than what comes out of it, and the small things of the kitchen."""
+    dough = "f0dcb4"
+    yield "raw_simit", ring("ecd2a0", "fffaea")
+    yield "raw_lahmacun", Plate().draw(DISC, "d87864", dough).spots("e42a1c", "3", (5, 4), (9, 5), (4, 8), (11, 8), (7, 10)).spots("4f9a3a", "4", (7, 5), (10, 7), (5, 9), (8, 8))
+    p = Plate()
+    for x, y in ((1, 7), (8, 8), (5, 2)):
+        p.draw("..433..\n.443332\n4443322\neccccdb\nebcbccb\neccccda\n.bbbba.", "f6e6c4", "dcc090", x=x, y=y).spots("90b858", "43", (x + 3, y + 1), (x + 2, y + 1))
+    yield "raw_baklava", p
+    yield "raw_kunefe", Plate().draw(DISC, "f4e2b8", "ccd4e0").spots("ffffff", "4", (4, 4), (8, 4), (11, 6), (3, 8), (6, 9), (10, 10), (5, 6), (12, 8)).spots("dcc48c", "2", (6, 5), (9, 7), (5, 8), (8, 9))
+    yield "tea_glass", Plate().draw("""
+        ................
+        ................
+        ....vwwwwwv.....
+        ....d.e...c.....
+        ....d.e...c.....
+        .....d.e.c......
+        .....d.e.c......
+        ....d.e...c.....
+        ....d.e...c.....
+        ....d.....c.....
+        .....dcccc......
+        ..eeedddddccc...
+        .eddddccccccbb..
+        ...bbbbbbbbb....""", second="c4dce8", third="e8c35a")
+    p = Plate()
+    for x, y in ((2, 3), (8, 2), (5, 7), (11, 7), (2, 10), (8, 11)):
+        p.draw(".433.\n43133\n31332\n.221.", "6a3c20", x=x - 1, y=y - 1)
+    yield "roasted_coffee", p
+
+
 def ingredients():
+    p = Plate()
+    for n, (x, y) in enumerate(((2, 4), (6, 3), (10, 4), (4, 7), (8, 6), (12, 8), (2, 10), (6, 10), (10, 10), (7, 13), (4, 13), (11, 13))):
+        p.draw("443\n321", ("dc7630", "e88c3c", "cc6428")[n % 3], x=x - 1, y=y - 1)
+    yield "lentils", p
+    p = Plate()
+    for x, y in ((2, 3), (8, 2), (5, 7), (11, 6), (2, 10), (8, 11)):
+        p.draw(".44.\n4433\n4322\n.21.\n..2.", "e6c67e", x=x, y=y - 1)
+    yield "chickpeas", p
+    p = Plate().draw("""
+        ..........vw..
+        .........vu...
+        ......uvvu....
+        ....34vuv32...
+        ...3443443321.
+        ..34433333321.
+        ..4433333332..
+        ..443333332...
+        ..44333332....
+        ..3433332.....
+        ..333332......
+        ...3322.......
+        ...321........
+        ..32..........""", "dc2a1c", third="4f8f34", x=1, y=1).spots("ffc0a0", "4", (5, 6), (4, 7), (4, 8))
+    yield "red_pepper", p
+    p = Plate().draw("""
+        ......vw......
+        .....vwv......
+        ......vu......
+        .....3432.....
+        ...34434332...
+        ..3443343332..
+        .344334333322.
+        .344334333321.
+        .343334333321.
+        .334333432321.
+        ..3343343221..
+        ...33343221...
+        .....d.d......
+        ....d.d.d.....""", "d08c3c", "e8d8b8", "8ab048", x=1, y=1)
+    yield "onion", p
+    p = Plate(green="3c9a48").stem((7, 14), (7, 9), (8, 4))
+    leaf = "..vw..\n.wvvw.\nvwuvvu\n.vvut.\n..ut.."
+    for x, y in ((4, 11), (11, 10), (4, 7), (11, 6), (8, 3)):
+        p.stamp(leaf, x, y, x > 7)
+    yield "fresh_mint", p
+    p = Plate()
+    for n, (x, y) in enumerate(((3, 3), (8, 2), (12, 5), (5, 7), (9, 7), (2, 10), (12, 10), (6, 12), (10, 13))):
+        p.draw(".44\n443\n32." if n % 2 else "44.\n344\n.23", "f2dfae", x=x - 1, y=y - 1)
+    yield "sesame", p
+    p = Plate(green="6aa83c").stem((8, 14), (8, 9), (7, 5)).draw("""
+        ......w.......
+        .....wvv......
+        .....wvu......
+        ......vu...ww.
+        .vw...v..wvvu.
+        wvvvw.v.wvvut.
+        vuvvvwvwvvut..
+        .tuuvvvvuut...
+        ...ttuvut.....""", third="78b444", x=1, y=1).draw("""
+        ..vvw.....
+        vvvuvw..ww
+        .uuvvvwvvu
+        ...tuvvut.""", third="4f8e34", x=3, y=9)
+    yield "tea_leaves", p
+    p = Plate()
+    for x, y in ((2, 3), (8, 2), (5, 7), (11, 7), (2, 10), (8, 11)):
+        p.draw(".433.\n43133\n31332\n.221.", "b4b878", x=x - 1, y=y - 1)
+    yield "coffee_beans", p
+    p = Plate()
+    for x, y in ((1, 2), (9, 3), (4, 8), (10, 9)):
+        p.draw("..33..\n.4ee2.\n44ed32\n43ed22\n.3dc2.\n..21..", "e4cca4", "86b444", x=x, y=y - 1)
+    yield "pistachio", p
     for name, main, second in (("lavender_petals", "a07ae0", "e0ccff"), ("rose_petals", "dc4264", "ffc0cc"), ("violet_petals", "7040c0", "c8a8f4")):
         p = Plate()
         for x, y, flip in ((1, 3, 0), (8, 1, 1), (5, 6, 1), (10, 7, 0), (2, 10, 1), (8, 11, 0)):
@@ -506,7 +713,7 @@ def ingredients():
         .443211...221.
         .32.........1.""", "f6cc2c", "fffad0", x=1, y=1).spots("8a5a1c", "2", (7, 6), (6, 8), (9, 8))
     yield "starfruit", p
-    for name, main in (("sweet_fig_seeds", "d8b070"), ("sun_tomato_seeds", "f0dca0"), ("dragonfruit_seeds", "3c2c44"), ("starfruit_seeds", "a8642c")):
+    for name, main in (("sweet_fig_seeds", "d8b070"), ("sun_tomato_seeds", "f0dca0"), ("dragonfruit_seeds", "3c2c44"), ("starfruit_seeds", "a8642c"), ("red_pepper_seeds", "f4e4b4")):
         p = Plate()
         for n, (x, y) in enumerate(((3, 3), (8, 2), (12, 5), (5, 7), (9, 7), (2, 11), (7, 11), (12, 10))):
             p.draw("43\n32" if n % 2 else "43\n321\n.1", main, x=x - 1, y=y)
@@ -549,7 +756,11 @@ def crop(name, step):
         if step == 3:
             p.colors("ecd4ae", "8a5c44").all("344433\n4a4a42\n332221", (5, 14), (11, 14))
         return p
+    if name in ROWS:
+        return row(name, step)
     main, second, green, fruit = {
+        "tea_bush": ("a4d850", "fffaf0", "3a7c34", "4.3\n343\n.3."), "coffee_bush": ("d02c24", "fffaf0", "2f7a3c", "34.\n2234\n.122"),
+        "pistachio_bush": ("e8a088", "e8f0c0", "6a9848", ".4.4\n3433\n.3.2\n343.\n.2.."),
         "blueberry_bush": ("4a60d0", "f4f0ff", "3f8a4a", ".34\n343\n221"), "blackberry_bush": ("5a2470", "ffe4ee", "46783a", "343\n234\n343\n.2."),
         "fig_bush": ("7a3a72", "e8c0a0", "5a9040", ".v.\n343\n443\n332\n.2."), "vanilla_vine": ("5c3622", "fbeec0", "3f8f44", "4\n3\n4\n3\n2\n3\n1"),
         "starfruit_bush": ("f6cc2c", "f0a0d0", "4a8c3a", ".4.\n444\n.33\n3.2")}[name]
@@ -568,6 +779,60 @@ def crop(name, step):
         p.all("daisy5" if name != "vanilla_vine" else "star5", (4, 9), (12, 7), (8, 4))
     if step == 3:
         p.all(fruit, (4, 8), (11, 6), (8, 11), (6, 4), (13, 11), (3, 13))
+    return p
+
+
+ROWS = {"lentil_plant": ("b88848", "e8e4f8", "6aa04a"), "chickpea_plant": ("c8cc78", "f8f0f4", "5a9a58"), "pepper_plant": ("dc2a1c", "fffaf4", "3f8a3a"),
+        "onion_plant": ("d08c3c", "f8f4ea", "5a9e54"), "mint_plant": ("b494e0", "e8d8f8", "3c9a48"), "sesame_plant": ("d8b878", "f8e4ee", "5c9640")}
+
+
+def row(name, step):
+    """Low plants of a field with three stems, each with leaves of its own shape."""
+    p = Picture(*ROWS[name])
+    tall = {"lentil_plant": (4, 7, 9, 10), "chickpea_plant": (4, 7, 10, 11), "pepper_plant": (4, 8, 11, 12), "onion_plant": (5, 8, 11, 12),
+            "mint_plant": (3, 6, 9, 11), "sesame_plant": (4, 9, 13, 15)}[name][step]
+    if name == "onion_plant":
+        for x in (3, 8, 13):
+            # Hollow leaves that fan out, each with one tone
+            for lean, less, tone in ((-2, 3, "t"), (2, 2, "u"), (0, 0, "v"))[1 if step == 0 else 0:]:
+                p.stem((x, 14), (x, 14 - tall // 3), (x + lean, 15 - tall + less), tones=tone)
+                p.dot(x + lean, 15 - tall + less, "w")
+            if step == 2:
+                p.colors(second="f4f0fa").stamp(".e.\nede\n.e.", x, 15 - tall)
+            if step == 3:
+                p.stamp("dvd\n343\n433\n221", x, 14)
+        return p
+    for n, x in enumerate((3, 8, 13)):
+        top = 15 - tall + (1, 0, 2)[n] * (tall > 5)
+        lean = (-1, 0, 1)[n]
+        p.stem((x, 15), (x, (15 + top) // 2), (x + lean, top))
+        for k, y in enumerate(range(14, top, -2 if name != "sesame_plant" else -3)):
+            side = 1 if (k + n) % 2 else -1
+            if name in ("lentil_plant", "chickpea_plant"):
+                # Feathers of tiny leaves on both sides
+                p.dot(x - 1, y, "v").dot(x + 1, y, "u").dot(x - 2, y - 1, "w").dot(x + 2, y - 1, "v")
+                if name == "chickpea_plant":
+                    p.dot(x - 3 * side, y - 1, "v")
+            elif name == "mint_plant":
+                p.stamp("v...w\nuv.vv\n.tut." if k % 2 else ".w.v.\n.uvt.", x, y - 1)
+            elif name == "pepper_plant":
+                p.stamp(".vw\nvvu\nut.", x + 2 * side, y - 1, side < 0)
+            else:
+                p.stamp("..w\n.vu\nut.", x + 2 * side, y - 1, side < 0)
+        if step == 0:
+            p.stamp(".w.\nwvu", x + lean, top)
+        elif step == 2:
+            for y in range(top + 1, 12, 4):
+                p.stamp({"mint_plant": "4\n3", "pepper_plant": ".e.\ned"}.get(name, "de\ne."), x + (1 if y % 8 < 4 else -1), y)
+        elif step == 3:
+            for k, y in enumerate(range(top + 2, 14, 3)):
+                side = 2 if (k + n) % 2 else -2
+                p.stamp({"lentil_plant": "43\n32", "chickpea_plant": "443\n332\n.2.", "pepper_plant": ".v.\n443\n433\n332\n.2.", "sesame_plant": "4\n3\n3\n2",
+                         "mint_plant": "."}[name], x + side, y + 1)
+            if name == "mint_plant":
+                p.stamp(".4.\n343\n434\n343\n.3.", x + lean, top)
+            if name == "pepper_plant":
+                p.stamp("vwv\nuvu", x + lean, top)
     return p
 
 
@@ -644,12 +909,15 @@ def icons():
     yield "green_thumb", icon(("...44....\n..443....\n..443....\n..443.333\n.44433332\n444333322\n443333332\n443333222\n.43332222\n..333222.", "e8b088", None, 2, 6),
                               (leaf, "4cae4c", "2e7a3c", 10, 1))
     yield "warming_comfort", icon(("....4....\n...443...\n..4433...\n..443.3..\n.443333..\n4443d3332\n443ded332\n43deeed32\n43deeed22\n.3ddedd2.\n..22222..", "f07a28", "ffe060", 4, 3))
+    yield "shared_table", icon(("...eeeeeeeee...\n.eeddddddddddc.\neddddddddddddcc\n.ccddddddddccb.\n...bbbbbbbbb...\n....c.....b....\n...cc.....bb...", None, "d08040", 2, 9),
+                               (".444.\n43332\n.222.", "f4f0e8", None, 4, 8), (".444.\n43332\n.222.", "f4f0e8", None, 10, 8), (heart, "e8503c", None, 5, 0))
     yield "cooling_comfort", icon((".....4.....\n..4.444.4..\n...4.4.4...\n.4..444..3.\n..4.434.3..\n44443e33322\n..3.332.2..\n.3..322..2.\n...3.2.2...\n..3.222.2..\n.....2.....", "68cdea", "ffffff", 3, 3))
 
 
 CROPS = ("strawberry_plant", "blueberry_bush", "blackberry_bush", "fig_bush", "sun_tomato_vine", "lotus_root_crop", "vanilla_vine",
-         "dragonfruit_cactus", "starfruit_bush")
-HOT = {"lotus_truffle_soup": ((4, 2), (10, 3)), "wild_herb_stew": ((6, 1), (12, 3)), "sun_tomato_soup": ((5, 3), (10, 3))}
+         "dragonfruit_cactus", "starfruit_bush", *ROWS, "tea_bush", "coffee_bush", "pistachio_bush")
+HOT = {"lotus_truffle_soup": ((4, 2), (10, 3)), "wild_herb_stew": ((6, 1), (12, 3)), "sun_tomato_soup": ((5, 3), (10, 3)),
+       "lentil_soup": ((5, 3), (10, 3)), "menemen": ((5, 2), (10, 3)), "manti": ((4, 3), (9, 3)), "bulgur_pilaf": ((5, 1), (10, 2))}
 
 
 def pictures():
@@ -663,7 +931,7 @@ def pictures():
         yield f"block/{name}", [p.dots], 0
     for name, frames, ticks in drinks():
         yield "item/" + name, frames, ticks
-    for name, p in (*dishes(), *ingredients()):
+    for name, p in (*dishes(), *raw(), *ingredients()):
         if name in HOT:
             yield "item/" + name, steaming(p.done(), HOT[name]), 5
         else:

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "chloris:coffee_beans",
+  "result": {
+    "id": "chloris:roasted_coffee"
+  }
+}

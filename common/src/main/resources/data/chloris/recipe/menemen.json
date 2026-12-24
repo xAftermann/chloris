@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:sun_tomato",
+    "chloris:sun_tomato",
+    "chloris:red_pepper",
+    "minecraft:egg",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chloris:menemen"
+  }
+}

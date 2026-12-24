@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "chloris:pistachio",
+    "chloris:pistachio",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "count": 4,
+    "id": "chloris:raw_baklava"
+  }
+}

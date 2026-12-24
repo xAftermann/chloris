@@ -4,7 +4,7 @@
  * Copyright 2026. All rights reserved.
  *
  * How a food comes to the table, the way it is done at a Turkish one.
- * In: the path of an item and its style. Out: fork, spoon, bread, bare hand, tea glass or coffee cup.
+ * In: the path of an item and its style. Out: fork, spoon, bread, bare hand, tea glass, coffee cup or copper cup.
  * INVARIANT: works from names alone like BiteStyle, so food of any mod finds its place.
  * INVARIANT: the last word that is known decides: a chicken sandwich is a sandwich and a beetroot soup a soup.
  */
@@ -27,7 +27,9 @@ public enum Serving {
     /** The slim waisted glass on its saucer. */
     GLASS,
     /** A small cup on its saucer. */
-    CUP;
+    CUP,
+    /** A beaten copper cup for cold drinks, without a saucer. */
+    COPPER;
 
     /** Three calm mouthfuls, a fork needs its time from the plate to the mouth. */
     private static final double[] CALM = {0.36, 0.62, 0.88};
@@ -49,6 +51,7 @@ public enum Serving {
         put(FOOD, BREAD, "menemen hummus humus ezme haydari dip fondue tahini pekmez kaymak muhlama kuymak shakshuka");
         put(DRINKS, GLASS, "tea chai cay infusion ihlamur adacayi rosehip kusburnu");
         put(DRINKS, CUP, "coffee kahve espresso latte cappuccino mocha cocoa kakao salep sahlep");
+        put(DRINKS, COPPER, "ayran kefir serbet sherbet limonata lemonade");
     }
 
     private static void put(Map<String, Serving> map, Serving serving, String words) {
@@ -105,7 +108,7 @@ public enum Serving {
     }
 
     public boolean drink() {
-        return this == GLASS || this == CUP;
+        return this == GLASS || this == CUP || this == COPPER;
     }
 
     /** The moments of the mouthfuls, client/EatingEngine plays the sounds at the same ones. */

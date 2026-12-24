@@ -129,7 +129,22 @@ public final class WildFlora {
             new Wild(Crop.LOTUS_ROOT, Habitat.WETLAND, Group.CROPS, 0.06, 10, 5, Place.SHALLOW),
             new Wild(Crop.VANILLA, Habitat.JUNGLE, Group.CROPS, 0.05, 4, 4, Place.GROUND),
             new Wild(Crop.DRAGONFRUIT, Habitat.DESERT, Group.CROPS, 0.008, 2, 4, Place.GROUND),
-            new Wild(Crop.STARFRUIT, Habitat.JUNGLE, Group.CROPS, 0.012, 2, 4, Place.GROUND));
+            new Wild(Crop.STARFRUIT, Habitat.JUNGLE, Group.CROPS, 0.012, 2, 4, Place.GROUND),
+            new Wild(Crop.LENTIL, Habitat.SAVANNA, Group.CROPS, 0.016, 7, 5, Place.GROUND),
+            new Wild(Crop.LENTIL, Habitat.MEADOW, Group.CROPS, 0.008, 6, 5, Place.GROUND),
+            new Wild(Crop.CHICKPEA, Habitat.SAVANNA, Group.CROPS, 0.016, 7, 5, Place.GROUND),
+            new Wild(Crop.CHICKPEA, Habitat.MEADOW, Group.CROPS, 0.008, 6, 5, Place.GROUND),
+            new Wild(Crop.RED_PEPPER, Habitat.SAVANNA, Group.CROPS, 0.012, 4, 4, Place.GROUND),
+            new Wild(Crop.RED_PEPPER, Habitat.JUNGLE, Group.CROPS, 0.016, 4, 4, Place.GROUND),
+            new Wild(Crop.ONION, Habitat.MEADOW, Group.CROPS, 0.014, 6, 4, Place.GROUND),
+            new Wild(Crop.ONION, Habitat.FOREST, Group.CROPS, 0.008, 5, 4, Place.GROUND),
+            new Wild(Crop.MINT, Habitat.WETLAND, Group.CROPS, 0.03, 9, 4, Place.GROUND),
+            new Wild(Crop.MINT, Habitat.FOREST, Group.CROPS, 0.01, 7, 4, Place.GROUND),
+            new Wild(Crop.SESAME, Habitat.SAVANNA, Group.CROPS, 0.014, 6, 4, Place.GROUND),
+            new Wild(Crop.TEA, Habitat.JUNGLE, Group.CROPS, 0.02, 5, 5, Place.GROUND),
+            new Wild(Crop.TEA, Habitat.TAIGA, Group.CROPS, 0.01, 4, 5, Place.GROUND),
+            new Wild(Crop.COFFEE, Habitat.JUNGLE, Group.CROPS, 0.02, 4, 5, Place.GROUND),
+            new Wild(Crop.PISTACHIO, Habitat.SAVANNA, Group.CROPS, 0.016, 3, 5, Place.GROUND));
 
     private WildFlora() {
     }

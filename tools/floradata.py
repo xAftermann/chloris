@@ -8,6 +8,7 @@ INVARIANT: written for the newest version only. tools/buildmod.py changes folder
 INVARIANT: blocks, items and biomes that only some versions or loaders have are optional entries.
 """
 import fooddata
+import kitchenart
 
 # English and Turkish name, dye and how many of it
 PLANTS = {
@@ -96,6 +97,7 @@ INSECTS = {
 ENTITIES = {
     "fly": ("Fly", "Sinek"), "butterfly": ("Butterfly", "Kelebek"), "moth": ("Lunar Moth", "Gece Güvesi"),
     "earthworm": ("Earthworm", "Solucan"), "thrown_earthworm": ("Thrown Earthworm", "Fırlatılan Solucan"), "soil_mark": ("Worm Soil", "Solucanlı Toprak"),
+    "laid_table": ("Laid Table", "Kurulu Sofra"),
 }
 # Event of Chloris: subtitle and (event of the game, volume, pitch)
 SOUNDS = {
@@ -173,6 +175,7 @@ def names(plants):
         if potted(kind, soil):
             result[f"block.chloris.potted_{path}"] = (f"Potted {english}", f"Saksıda {turkish}")
     result.update(fooddata.names())
+    result.update(kitchenart.names())
     result.update({f"subtitles.chloris.{event}": (english, turkish) for event, (english, turkish, _) in (SOUNDS | fooddata.SOUNDS).items()})
     return result
 
@@ -284,6 +287,7 @@ def recipes(plants):
     yield "bug_net", shaped("chloris:bug_net", 1, [" WW", " WW", "S  "], "equipment", W="minecraft:string", S="minecraft:stick"), "minecraft:string"
     yield "insect_jar", shaped("chloris:insect_jar", 2, [" C ", "G G", "GGG"], G="minecraft:glass", C="minecraft:honeycomb"), "minecraft:glass"
     yield from fooddata.recipes(shapeless, shaped)
+    yield from kitchenart.recipes(shaped)
     yield "mud_from_fresh_dew", shapeless("minecraft:mud", 2, "chloris:fresh_dew", "minecraft:dirt", "minecraft:dirt", category="building"), "chloris:fresh_dew"
 
 
@@ -364,6 +368,8 @@ def data(plants, insects, crops, dishes):
             chances |= value
         else:
             yield place, value
+    yield from kitchenart.data(tags, lambda path: {"type": "minecraft:block", "pools": [pool(drop("chloris:" + path), conditions=[SURVIVES])],
+                                                   "random_sequence": f"chloris:blocks/{path}"})
     for name, recipe, item in recipes(plants):
         yield f"chloris/recipe/{name}.json", recipe
         yield f"chloris/advancement/recipes/{name}.json", unlock("chloris:" + name, item)

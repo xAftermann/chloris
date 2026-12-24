@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "CCC",
+    "P P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chloris:sofra"
+  }
+}

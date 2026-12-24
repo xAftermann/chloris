@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:red_pepper",
+    "chloris:red_pepper",
+    "minecraft:wheat",
+    "chloris:onion",
+    "chloris:sun_tomato",
+    "chloris:fresh_mint"
+  ],
+  "result": {
+    "count": 2,
+    "id": "chloris:stuffed_peppers"
+  }
+}

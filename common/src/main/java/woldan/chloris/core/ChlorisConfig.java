@@ -81,6 +81,14 @@ public final class ChlorisConfig {
         }
     }
 
+    public static final class Table {
+        /** Whether a meal in company gives the blessing of the table. */
+        public static final ConfigFile.Flag SHARED = COMMON.flag("table.sharedBlessing", true);
+
+        private Table() {
+        }
+    }
+
     public static final class Eating {
         public static final ConfigFile.Flag ENABLED = CLIENT.flag("eating.enabled", true);
         public static final ConfigFile.Number INTENSITY = CLIENT.number("eating.intensity", 1.0, 0.0, 1.5);

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:magma_block",
+    "minecraft:furnace",
+    "minecraft:blast_furnace",
+    "minecraft:smoker",
+    "chloris:stone_oven"
+  ]
+}

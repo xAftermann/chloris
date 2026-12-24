@@ -8,6 +8,15 @@
     "chloris:lotus_root_crop",
     "chloris:vanilla_vine",
     "chloris:dragonfruit_cactus",
-    "chloris:starfruit_bush"
+    "chloris:starfruit_bush",
+    "chloris:lentil_plant",
+    "chloris:chickpea_plant",
+    "chloris:pepper_plant",
+    "chloris:onion_plant",
+    "chloris:mint_plant",
+    "chloris:sesame_plant",
+    "chloris:tea_bush",
+    "chloris:coffee_bush",
+    "chloris:pistachio_bush"
   ]
 }

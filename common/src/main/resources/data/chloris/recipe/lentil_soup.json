@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:lentils",
+    "chloris:lentils",
+    "chloris:onion",
+    "chloris:fresh_mint",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chloris:lentil_soup"
+  }
+}

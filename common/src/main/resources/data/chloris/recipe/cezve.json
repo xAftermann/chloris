@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "CCS",
+    "CC "
+  ],
+  "result": {
+    "count": 1,
+    "id": "chloris:cezve"
+  }
+}

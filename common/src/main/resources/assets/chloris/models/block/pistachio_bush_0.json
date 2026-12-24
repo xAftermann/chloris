@@ -1,0 +1,7 @@
+{
+  "parent": "chloris:block/shape/bush",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "chloris:block/pistachio_bush_0"
+  }
+}

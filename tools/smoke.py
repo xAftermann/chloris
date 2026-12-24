@@ -90,7 +90,7 @@ PROBED = re.compile(r"\[probe\] done, (\d+) good, (\d+) bad")
 def probe(target, wild):
     """Adds the probe to the sources of the build. The jar in dist is older than that and stays clean."""
     folder = buildmod.WORK / buildmod.family(target) / target[0] / "src" / "main" / "java" / "woldan" / "chloris"
-    for name in ("Probe.java", "LifeProbe.java", "FoodProbe.java", "ForgeProbe.java")[:4 if target[1] == "forge" else 3]:
+    for name in ("Probe.java", "LifeProbe.java", "FoodProbe.java", "TableProbe.java", "ForgeProbe.java")[:5 if target[1] == "forge" else 4]:
         text = buildmod.process((ROOT / "tools" / "probe" / name).read_text(encoding="utf-8"), target, name)
         (folder / name).write_text(text, encoding="utf-8", newline="\n")
     main_ = (folder / "Chloris.java").read_text(encoding="utf-8")

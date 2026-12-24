@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "facing=north,fill=0": {
+      "model": "chloris:block/cezve"
+    },
+    "facing=east,fill=0": {
+      "model": "chloris:block/cezve",
+      "y": 90
+    },
+    "facing=south,fill=0": {
+      "model": "chloris:block/cezve",
+      "y": 180
+    },
+    "facing=west,fill=0": {
+      "model": "chloris:block/cezve",
+      "y": 270
+    },
+    "facing=north,fill=1": {
+      "model": "chloris:block/cezve_water"
+    },
+    "facing=east,fill=1": {
+      "model": "chloris:block/cezve_water",
+      "y": 90
+    },
+    "facing=south,fill=1": {
+      "model": "chloris:block/cezve_water",
+      "y": 180
+    },
+    "facing=west,fill=1": {
+      "model": "chloris:block/cezve_water",
+      "y": 270
+    },
+    "facing=north,fill=2": {
+      "model": "chloris:block/cezve_coffee"
+    },
+    "facing=east,fill=2": {
+      "model": "chloris:block/cezve_coffee",
+      "y": 90
+    },
+    "facing=south,fill=2": {
+      "model": "chloris:block/cezve_coffee",
+      "y": 180
+    },
+    "facing=west,fill=2": {
+      "model": "chloris:block/cezve_coffee",
+      "y": 270
+    },
+    "facing=north,fill=3": {
+      "model": "chloris:block/cezve_foam"
+    },
+    "facing=east,fill=3": {
+      "model": "chloris:block/cezve_foam",
+      "y": 90
+    },
+    "facing=south,fill=3": {
+      "model": "chloris:block/cezve_foam",
+      "y": 180
+    },
+    "facing=west,fill=3": {
+      "model": "chloris:block/cezve_foam",
+      "y": 270
+    },
+    "facing=north,fill=4": {
+      "model": "chloris:block/cezve_half"
+    },
+    "facing=east,fill=4": {
+      "model": "chloris:block/cezve_half",
+      "y": 90
+    },
+    "facing=south,fill=4": {
+      "model": "chloris:block/cezve_half",
+      "y": 180
+    },
+    "facing=west,fill=4": {
+      "model": "chloris:block/cezve_half",
+      "y": 270
+    }
+  }
+}

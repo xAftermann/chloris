@@ -25,11 +25,21 @@
     "chloris:stuffed_fig_platter",
     "chloris:lotus_root_chips",
     "chloris:truffle_toast",
+    "chloris:lentil_soup",
+    "chloris:menemen",
+    "chloris:manti",
+    "chloris:bulgur_pilaf",
+    "chloris:stuffed_peppers",
+    "chloris:lahmacun",
+    "chloris:simit",
+    "chloris:baklava",
+    "chloris:kunefe",
     "#c:foods/fruit",
     "#c:foods/berry",
     "#c:foods/vegetable",
     "#c:foods/soup",
     "#c:foods/candy",
+    "#c:foods/bread",
     "#c:foods/cookie"
   ]
 }

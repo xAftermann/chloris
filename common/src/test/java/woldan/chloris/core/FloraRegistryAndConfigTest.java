@@ -116,8 +116,8 @@ class FloraRegistryAndConfigTest {
 
     @Test
     void theKitchenIsAsBigAsPromised() {
-        assertEquals(31, Arrays.stream(Dish.values()).filter(dish -> !dish.petals()).count());
-        assertEquals(9, Crop.values().length);
+        assertEquals(43, Arrays.stream(Dish.values()).filter(dish -> !dish.petals()).count());
+        assertEquals(18, Crop.values().length);
         for (Dish dish : Dish.values()) {
             assertSame(dish, Dish.of(dish.path));
             assertTrue(dish.nutrition > 0 && dish.saturation > 0.0F, dish.path);
@@ -128,7 +128,8 @@ class FloraRegistryAndConfigTest {
             assertTrue(crop.picked() < Crop.OLDEST && crop.patience(true) <= crop.patience(false), crop.block);
         }
         assertEquals(EnumSet.allOf(BiteStyle.class), Arrays.stream(Dish.values()).map(dish -> dish.style).collect(Collectors.toCollection(() -> EnumSet.noneOf(BiteStyle.class))));
-        assertEquals(EnumSet.allOf(Comfort.class), Arrays.stream(Dish.values()).map(dish -> dish.comfort).filter(c -> c != null)
+        // Only a shared meal gives the blessing of the table
+        assertEquals(EnumSet.complementOf(EnumSet.of(Comfort.SHARED_TABLE)), Arrays.stream(Dish.values()).map(dish -> dish.comfort).filter(c -> c != null)
                 .collect(Collectors.toCollection(() -> EnumSet.noneOf(Comfort.class))));
     }
 

@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
 import woldan.chloris.block.PlantEffects;
 import woldan.chloris.core.Comfort;
@@ -39,6 +40,12 @@ public final class Comforts {
             }
             case GREEN_THUMB -> tend(level, entity.blockPosition());
             case WARMING_COMFORT -> entity.setTicksFrozen(0);
+            case SHARED_TABLE -> {
+                if (entity instanceof Player player) {
+                    // Takes back a part of what running and digging cost
+                    player.getFoodData().addExhaustion(-0.25F);
+                }
+            }
             case COOLING_COMFORT -> {
                 if (entity.isOnFire() && !entity.isInLava()) {
                     entity.setRemainingFireTicks(Math.max(0, entity.getRemainingFireTicks() - 20));

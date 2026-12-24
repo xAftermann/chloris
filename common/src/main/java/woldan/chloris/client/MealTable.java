@@ -35,6 +35,7 @@ public final class MealTable {
     private static final int COBALT = 0x24479C;
     private static final int TURQUOISE = 0x2A9DA6;
     private static final int CORAL = 0xC8402C;
+    private static final int COPPER = 0xC67A4A;
     private static final int STEEL = 0xD3D7DD;
     private static final int CRUST = 0xC58A44;
     private static final int CRUMB = 0xF1DDB0;
@@ -87,6 +88,57 @@ public final class MealTable {
         return true;
     }
 
+    /** One plate on a table in the world. serving is null for bottles and all that stands as it is. */
+    record Laid(Food food, Serving serving, double eaten, boolean bare, boolean fine) {
+    }
+
+    /** bare is without a plate, as in the oven. fine is for tables close by. */
+    static Laid laid(ItemStack stack, double eaten, boolean bare, boolean fine) {
+        Serving serving = bare ? Serving.FORK : Serving.of(UseLook.path(stack), EatingEngine.nature(stack));
+        return new Laid(food(stack, serving), serving, eaten, bare, fine);
+    }
+
+    /** Stands on the ground around the middle, its near side to the front. */
+    static void draw(Pen pen, Laid laid) {
+        Serving serving = laid.serving;
+        Food food = laid.food;
+        if (!laid.fine) {
+            if (!laid.bare) {
+                pen.color(COBALT).block(-2.9, 0, -2.0, 2.9, 0.4, 2.0).block(-2.0, 0, -2.9, 2.0, 0.4, 2.9);
+            }
+            double high = serving == null || serving.drink() ? 3.2 : 1.4;
+            double wide = high > 2 ? 0.9 : 2.1;
+            pen.color(food.colors[0]).block(-wide, 0.4, -wide, wide, 0.4 + high * (1.0 - 0.7 * laid.eaten), wide);
+        } else if (laid.bare) {
+            pen.scale(0.29);
+            lump(pen, food.body, laid.eaten, 0.7, false);
+        } else if (serving == null) {
+            // A bottle stands upright and gets emptier with its picture
+            pen.scale(0.32).move(0, 0.46, 0).turn('x', 90);
+            lump(pen, food.body, laid.eaten, 0.5, true);
+        } else if (serving == Serving.COPPER) {
+            pen.scale(0.42);
+            copper(pen, food.colors[0], 1.0 - laid.eaten);
+        } else if (serving.drink()) {
+            pen.scale(0.40);
+            lump(pen, SAUCER, 0.0, 1.0, false);
+            pen.move(0, 0.06, 0);
+            if (serving == Serving.GLASS) {
+                small(pen, food.colors[0], 1.0 - laid.eaten);
+            } else {
+                cup(pen, food.colors[0], 1.0 - laid.eaten, 1.0);
+            }
+        } else if (serving.deep()) {
+            pen.scale(0.34).move(0, 0.125, 0);
+            bowl(pen, food, serving, laid.eaten, 5.4 - 3.4 * laid.eaten);
+        } else {
+            pen.scale(0.34);
+            lump(pen, PLATE, 0.0, 1.0, false);
+            pen.move(0, 0.075, 0).scale(serving == Serving.HAND ? 0.80 : 0.86);
+            lump(pen, food.body, laid.eaten, serving == Serving.HAND ? 0.8 : 1.0, false);
+        }
+    }
+
     private static Food food(ItemStack stack, Serving serving) {
         Object now = Minecraft.getInstance().getResourceManager().listPacks().map(pack -> pack.packId()).toList();
         if (!now.equals(packs)) {
@@ -94,24 +146,35 @@ public final class MealTable {
             FOODS.clear();
         }
         String path = UseLook.path(stack);
-        return FOODS.computeIfAbsent(UseLook.namespace(stack) + ":" + path, name -> {
+        // The oven shows something that is held as if it lay on a plate
+        return FOODS.computeIfAbsent(serving + " " + UseLook.namespace(stack) + ":" + path, name -> {
             int[] picture = HandScene.picture(UseLook.namespace(stack), path);
             int[] known = EatingEngine.colors(stack);
-            if (serving.drink()) {
+            if (serving != null && serving.drink()) {
                 return new Food(null, known);
             }
             int[] vessel = HandScene.picture("minecraft", "bowl");
-            if (serving.deep() || picture != null && EatingEngine.inBowl(stack)) {
-                int[] colors = picture == null ? known : Lump.colors(picture, vessel, known);
+            if (serving != null && (serving.deep() || picture != null && EatingEngine.inBowl(stack))) {
                 boolean wet = serving == Serving.SPOON || serving == Serving.BREAD;
+                int[] colors = EatingEngine.inBowl(stack) ? mixed(known, wet) : picture == null ? known : Lump.colors(picture, vessel, known);
                 return new Food(Lump.heap(colors, serving.deep() ? 6.6 : 6.2, serving == Serving.FORK_BOWL ? 3.0 : wet ? 0.4 : 4.0, path.hashCode()), colors);
             }
             if (picture == null) {
                 return new Food(null, known);
             }
-            Lump body = Lump.puff(picture, serving == Serving.HAND ? 4.5 : 3.2, serving == Serving.HAND);
+            boolean stands = serving == null || serving == Serving.HAND;
+            Lump body = Lump.puff(picture, stands ? 4.5 : 3.2, stands);
             return new Food(body.empty() ? null : body, Lump.colors(picture, null, known));
         });
+    }
+
+    /** The bowls of Chloris have glazes of many colors, so their food takes the two colors of the dish. A soup is calmer than a pilaf. */
+    private static int[] mixed(int[] known, boolean wet) {
+        int main = known[0] | 0xFF000000;
+        int second = known[known.length - 1] | 0xFF000000;
+        int light = Lump.shade(main, 1.05) | 0xFF000000;
+        int dark = Lump.shade(main, 0.93) | 0xFF000000;
+        return wet ? new int[] {main, main, light, main, dark, main, second} : new int[] {main, light, dark, main, second, second};
     }
 
     // ---------------------------------------------------------------- scenes
@@ -206,13 +269,17 @@ public final class MealTable {
         int tea = food.colors[0];
         scene.draw(pen -> {
             pen.keep().move(dish.x, dish.y, dish.z).turn('x', 14).scale(0.62);
-            lump(pen, SAUCER, 0.0, 1.0, false);
-            // The spoon waits on the saucer
-            pen.move(side * 0.20, 0.10, 0.18).turn('y', side * 62).scale(0.42);
-            spoon(pen);
+            if (serving != Serving.COPPER) {
+                lump(pen, SAUCER, 0.0, 1.0, false);
+                // The spoon waits on the saucer
+                pen.move(side * 0.20, 0.10, 0.18).turn('y', side * 62).scale(0.42);
+                spoon(pen);
+            }
             pen.back().move(place.x, place.y, place.z).turn('x', 14.0 * (1.0 - m) + tip).scale(0.52);
             if (serving == Serving.GLASS) {
                 waisted(pen, tea, left);
+            } else if (serving == Serving.COPPER) {
+                copper(pen, tea, left);
             } else {
                 cup(pen, tea, left, side);
             }
@@ -234,6 +301,9 @@ public final class MealTable {
 
     /** All columns that are left. both lets it swell to both sides, thick scales the height. */
     private static void lump(Pen pen, Lump lump, double eaten, double thick, boolean both) {
+        if (lump == null) {
+            return;
+        }
         double half = lump.size / 2.0;
         for (int z = 0; z < lump.size; z++) {
             for (int x = 0; x < lump.size; x++) {
@@ -311,7 +381,7 @@ public final class MealTable {
                 double r = Math.hypot(x - 8.5, z - 8.5);
                 if (r <= 9.0 && r > 7.2) {
                     double turn = (Math.atan2(z - 8.5, x - 8.5) / (2 * Math.PI) + 1.0) * 24.0;
-                    bowl.color[z * 18 + x] = 0xFF000000 | (r > 8.2 ? COBALT : (int) turn % 2 == 0 ? TURQUOISE : WHITE);
+                    bowl.color[z * 18 + x] = 0xFF000000 | (r < 8.2 ? COBALT : (int) turn % 4 == 0 ? CORAL : (int) turn % 4 == 2 ? TURQUOISE : WHITE);
                     bowl.top[z * 18 + x] = 6.5;
                     bowl.gone[z * 18 + x] = 9.0;
                 }
@@ -414,6 +484,43 @@ public final class MealTable {
         // A thin line of gold around the brim
         pen.color(0xE8C35A).block(-1.9, 8.8, -2.7, 1.9, 9.15, -2.4).block(-1.9, 8.8, 2.4, 1.9, 9.15, 2.7)
                 .block(-2.7, 8.8, -1.9, -2.4, 9.15, 1.9).block(2.4, 8.8, -1.9, 2.7, 9.15, 1.9);
+    }
+
+    /** The same glass seen from afar, its edges would only flicker. */
+    private static void small(Pen pen, int tea, double left) {
+        double[] radius = {1.9, 2.5, 2.8, 2.7, 2.2, 1.9, 2.0, 2.4, 2.9};
+        double full = 1.0 + 6.4 * left;
+        for (int y = 0; y < radius.length; y++) {
+            boolean wet = y > 0 && y < full;
+            double r = radius[y];
+            double c = r * 0.62;
+            pen.color(wet ? Lump.shade(tea, 0.80 + 0.06 * y) : 0xDCE8EC);
+            pen.block(-r, y, -c, r, y + 1.0, c).block(-c, y, -r, c, y + 1.0, r);
+            pen.color(0xF4FBFD).block(-c - 0.1, y, r - 0.2, -c + 0.6, y + 1.0, r + 0.1).block(c - 0.6, y, -r - 0.1, c + 0.1, y + 1.0, -r + 0.2);
+        }
+        pen.color(0xE8C35A).block(-2.9, 8.8, -1.9, 2.9, 9.1, 1.9).block(-1.9, 8.8, -2.9, 1.9, 9.1, 2.9);
+        pen.color(left > 0.6 ? Lump.shade(tea, 1.25) : 0xC9DDE4).block(-2.3, 9.0, -1.5, 2.3, 9.15, 1.5).block(-1.5, 9.0, -2.3, 1.5, 9.15, 2.3);
+    }
+
+    /** A copper cup that gets wider to the top, with an engraved band. */
+    private static void copper(Pen pen, int drink, double left) {
+        double[] radius = {2.1, 2.2, 2.4, 2.6, 2.7, 2.9, 3.0, 3.2};
+        for (int y = 0; y < radius.length; y++) {
+            double r = radius[y];
+            double c = r * 0.6;
+            double in = r - 0.5;
+            double top = y + 1.0;
+            pen.color(y == 7 ? 0xF0BC8A : y == 4 ? 0x9A5630 : Lump.shade(COPPER, 0.90 + 0.03 * y));
+            pen.block(-c, y, -r, c, top, -in).block(-c, y, in, c, top, r).block(-r, y, -c, -in, top, c).block(in, y, -c, r, top, c);
+            pen.block(-in, y, -in, -c, top, -c).block(c, y, -in, in, top, -c).block(-in, y, c, -c, top, in).block(c, y, c, in, top, in);
+        }
+        pen.color(0x9A5630).block(-1.7, 0, -1.7, 1.7, 0.6, 1.7);
+        double full = 1.0 + 6.0 * left;
+        pen.color(drink).block(-2.0, full - 0.4, -2.0, 2.0, full, 2.0);
+        if (left > 0.3) {
+            // Foam
+            pen.color(0xFFFFFF).block(-1.4, full, -0.9, -0.2, full + 0.3, 0.3).block(0.4, full, 0.2, 1.3, full + 0.3, 1.2).block(0.1, full, -1.5, 0.8, full + 0.2, -0.8);
+        }
     }
 
     private static void cup(Pen pen, int coffee, double left, double side) {

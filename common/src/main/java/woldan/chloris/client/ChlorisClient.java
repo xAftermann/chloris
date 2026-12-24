@@ -20,6 +20,7 @@ import woldan.chloris.core.ChlorisConfig;
 import woldan.chloris.core.Insect;
 import woldan.chloris.entity.EarthwormEntity;
 import woldan.chloris.entity.InsectEntity;
+import woldan.chloris.entity.LaidTable;
 import woldan.chloris.entity.SoilMark;
 import woldan.chloris.entity.ThrownEarthworm;
 import woldan.chloris.registry.ChlorisEntities;
@@ -39,6 +40,7 @@ public final class ChlorisClient {
         }
         sink.<EarthwormEntity>add(ChlorisEntities.EARTHWORM.get(), EarthwormRenderer::new);
         sink.<ThrownEarthworm>add(ChlorisEntities.THROWN_EARTHWORM.get(), ThrownItemRenderer::new);
+        sink.<LaidTable>add(ChlorisEntities.LAID_TABLE.get(), LaidTableRenderer::new);
         sink.<SoilMark>add(ChlorisEntities.SOIL_MARK.get(), SoilMarkRenderer::new);
     }
 

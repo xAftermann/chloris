@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "chloris:red_pepper"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chloris:red_pepper_seeds"
+  }
+}

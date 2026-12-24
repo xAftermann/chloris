@@ -4,6 +4,26 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 
 Bir sürümün bölümü olduğu gibi GitHub, Modrinth ve CurseForge sürüm notu olur. Önce İngilizce, altında Türkçe yazılır.
 
+## 0.3.0
+
+- The sofra, a low table with a copper tray: put up to four plates on it, food of the game and of other mods too, and eat from it with an empty hand
+- Who eats at the same table within a minute gets the blessing of the table: three minutes with less hunger. A villager next to it counts as a guest
+- Stone oven for four pieces at once, copper samovar with six glasses of tea, copper cezve for two cups of coffee on magma, a burning furnace or hot sand
+- 12 Turkish dishes and drinks: lentil soup, menemen, manti, bulgur pilaf, stuffed peppers, lahmacun, simit, baklava, künefe, tea, Turkish coffee and ayran
+- 9 new crops: lentils, chickpeas, red pepper, onion, mint, sesame, tea, coffee and pistachio. They also grow wild
+- Soups and stews look calmer in the bowl, and the bites on the fork have no dark edges any more
+- `table.sharedBlessing` in `chloris_common.json` turns the blessing off
+
+**Türkçe**
+
+- Sofra: bakır sinili alçak masa. Üstüne dört tabağa kadar yemek koy, oyunun ve başka modların yemekleri de olur, boş elle ye
+- Aynı sofrada bir dakika içinde birlikte yiyenler Sofra Bereketi alır: üç dakika daha az acıkırsın. Yandaki köylü de misafir sayılır
+- Aynı anda dört parça pişiren taş fırın, altı bardak çay veren semaver, magma, yanan ocak ya da kızgın kumda iki fincan kahve yapan bakır cezve
+- 12 Türk yemeği ve içeceği: mercimek çorbası, menemen, mantı, nohutlu bulgur pilavı, biber dolması, lahmacun, simit, baklava, künefe, demli çay, Türk kahvesi ve ayran
+- 9 yeni ekin: mercimek, nohut, kırmızı biber, soğan, nane, susam, çay, kahve ve antep fıstığı. Doğada da yetişirler
+- Çorba ve sulu yemekler kâsede daha sade görünür, çataldaki lokmada koyu kenar kalmadı
+- `chloris_common.json` içindeki `table.sharedBlessing` bereketi kapatır
+
 ## 0.2.0
 
 - Eating is set like a Turkish table: a big solid dish stands in front of you, both arms are there, and it gets smaller with every bite
