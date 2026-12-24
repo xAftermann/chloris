@@ -4,7 +4,7 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 
 Bu dosya şu anki gerçeği anlatır. Neden böyle olduğu ve nasıl devam edileceği `HANDOFF_LOG.md` içindedir.
 
-- **Sürüm:** 0.3.0 (Türk mutfağı ve gerçek sofra) 2026-12-24'te GitHub'a ve 31'er dosyayla Modrinth ile CurseForge'a gitti, iki sayfanın metni de yenilendi. 0.2.0 (Türk sofrası) 2026-12-23'te GitHub'a ve 31'er dosyayla Modrinth ile CurseForge'a gitti. 0.1.1 (Fabric API gerekmez) 2026-12-23'te GitHub'a, 16 Fabric ve Quilt dosyasıyla Modrinth ve CurseForge'a gitti. İki mağazada 109'ar dosya var. CurseForge sayfası moderatör onayı bekliyor, Modrinth sayfası liste dışı
+- **Sürüm:** 0.3.1 (elde de 3 boyutlu tabak) 2026-12-24'te kullanıcı onayıyla yayına gidiyor. 0.3.0 (Türk mutfağı ve gerçek sofra) 2026-12-24'te GitHub'a ve 31'er dosyayla Modrinth ile CurseForge'a gitti, iki sayfanın metni de yenilendi. 0.2.0 (Türk sofrası) 2026-12-23'te GitHub'a ve 31'er dosyayla Modrinth ile CurseForge'a gitti. 0.1.1 (Fabric API gerekmez) 2026-12-23'te GitHub'a, 16 Fabric ve Quilt dosyasıyla Modrinth ve CurseForge'a gitti. İki mağazada 109'ar dosya var. CurseForge sayfası moderatör onayı bekliyor, Modrinth sayfası liste dışı
 - **Biten aşama:** 6 / 6, plan tamamlandı
 - **Sıradaki:** mağaza onayları, sonra yeni sürüm (Yayın bölümü), kullanıcının kararını bekler. Sonraki sürümlere kalanlar: üçüncü şahısta sofra, ilerlemeler ve JEI, shader eşlemesi, 26.x ve gerçek çok oyunculu deneme
 
@@ -165,6 +165,7 @@ Yiyen oyuncuya tokluk, etki ve geri kalan kap sunucuda verilir. Oyunun ve başka
 ## Yeme ve içme animasyonu
 
 - **Sofra (0.2.0):** birinci şahısta `HandTableMixin` oyunun eli yerine `MealTable` çizer. Tabak ya da kâse, yiyeceğin resminden şişirilen gövde (`Lump`), çatal, kaşık, ekmek, ince belli bardak ve oyuncunun iki kolu. Yalnızca görüntü, sunucu bilmez. Üçüncü şahıs eskisi gibi. `eating.turkishTable` kapatır
+- **Elde tabak (0.3.1):** `MealTable.carry` aynı sahneyi yemeden önce elin yerinde çizer, `MealCurve.Move` değerleri 0 olduğu için yemeye başlayınca sıçrama olmaz. Yarıda bırakılan yemek 0,25 saniyede ele döner. Ekilen ya da konan yiyecekler (patates gibi) tabakla gösterilmez, havuç gibi elle yenenler gösterilir. Yalnızca birinci şahıs. `eating.carriedDish` kapatır
 - **Kural:** `Serving` yalnızca addan karar verir, son bilinen sözcük kazanır. Şişe, iksir ve süt eski görünümünde kalır
 - **Seçim:** Chloris yiyeceği tablodan, diğerleri `chloris:eating/<biçim>` etiketinden, etiket yoksa adından (`BiteStyle.guess`). Sunucuda Chloris olmasa da çalışır
 - **Kâsedeki Chloris yemeği** resminden değil, `Dish` içindeki iki renginden boyanır, çünkü kâselerin sırı çok renkli. Soğuk içecekler (`ayran`, `kefir`, `limonata`) bakır tasta gelir
@@ -230,6 +231,12 @@ Yiyen oyuncuya tokluk, etki ve geri kalan kap sunucuda verilir. Oyunun ve başka
 17. Yiyecek tarifi yemekten sonra kalan kadar fincan, şişe ve kâse ister, üretici bunu denetler
 
 ## Doğrulama
+
+2026-12-24, 0.3.1 (elde de 3 boyutlu tabak):
+
+- 31 / 31 jar, `checkmod.py`, birim testleri (171) ve varlık denetçisi temiz
+- Gerçek istemci: Fabric 1.21.1 (sade, ayrıca oyuncunun modları, Iris ve Neptune Shader ile), Fabric 1.21.11, Quilt 1.20.1 solak
+- Denenmedi: NeoForge ve Forge istemcisi, ikinci elde tabak. `smoke.py` yayından önce çalışacak
 
 2026-12-24, 0.3.0 (Türk mutfağı ve gerçek sofra):
 

@@ -4,6 +4,18 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 
 Bir sürümün bölümü olduğu gibi GitHub, Modrinth ve CurseForge sürüm notu olur. Önce İngilizce, altında Türkçe yazılır.
 
+## 0.3.1
+
+- Food is a solid dish in the hand too, not only while you eat: the bowl, plate, tea glass or bread you hold is the one that comes to the middle
+- The fork or the spoon already leans in the food, and a meal you stop goes back to the hand instead of vanishing
+- `eating.carriedDish` in `chloris_client.json` brings the flat picture back
+
+**Türkçe**
+
+- Yemek yalnızca yerken değil, elde tutarken de 3 boyutlu: elindeki kâse, tabak, çay bardağı ya da ekmek yemeye başlayınca öne gelenin aynısı
+- Çatal ya da kaşık baştan yemeğin içinde durur, yarıda bıraktığın yemek kaybolmaz, ele geri döner
+- `chloris_client.json` içindeki `eating.carriedDish` düz resmi geri getirir
+
 ## 0.3.0
 
 - The sofra, a low table with a copper tray: put up to four plates on it, food of the game and of other mods too, and eat from it with an empty hand

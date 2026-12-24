@@ -293,6 +293,10 @@ public final class EatingEngine {
             double turn = Math.toRadians(player.getYRot());
             Vec3 out = new Vec3(-Math.cos(turn), 0.0, -Math.sin(turn)).scale(side * 0.40);
             Vec3 up = out.cross(view).normalize().scale(side);
+            if (MealTable.carried(arm == player.getMainArm() ? player.getMainHandItem() : player.getOffhandItem()) != null) {
+                // The dish stands further out than the flat picture
+                return player.getEyePosition().add(view).add(out.scale(1.7)).add(up.scale(-0.30));
+            }
             return player.getEyePosition().add(view.scale(0.72)).add(out).add(up.scale(-0.16));
         }
         double turn = Math.toRadians(player.yBodyRot);

@@ -177,6 +177,13 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 - Kâsedeki yemeği resminden boyamak dama tahtası gibi duruyordu, artık `Dish` renklerinden boyanır. Resimlerin koyu dış çizgisi renk sayılmaz (`Lump.colors`).
 - 0.3.0 gönderildi: GitHub, Modrinth ve CurseForge (31'er dosya). CurseForge bu kez üç hızlı dosyadan sonra 429 verdi, dosya başına bir dakika ile sürdü. Tarayıcı bölmesi dokunulmayınca sayfayı uyutur, bekleyen sıra da durur. Kaydedilen sayfa metni iki sitede de ilk yenilemede eski görünebilir, bir daha açınca yenisi gelir.
 
+## 2026-12-24, elde de 3 boyutlu tabak (0.3.1)
+
+- Kullanıcı ekran görüntüsüyle bildirdi: kâse yalnızca yemeye başlayınca 3 boyutluydu, elde düz resimdi.
+- Tabak artık tek sahnedir: elde (köşede) başlar, yerken ortaya gelir, sonra geri döner. Ayrı bir el çizimi yazılmadı.
+- `HandTableMixin` artık elin inme ve vurma payını da verir, `HandScene.follow` uygular.
+- Deneme oyununda bakıldı: Fabric 1.21.1 (sade, ayrıca oyuncunun modları ve Neptune Shader ile), Fabric 1.21.11, Quilt 1.20.1 solak.
+
 ## Soğuk başlangıç
 
 1. `CHLORIS_STATE.md` ve bu dosya okunur, sonra `common/src/main/java/woldan/chloris/registry/ChlorisRegistry.java` ve `platform/ChlorisVersionBridge.java`.

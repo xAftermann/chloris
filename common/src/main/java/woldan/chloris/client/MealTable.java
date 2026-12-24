@@ -5,7 +5,8 @@
  *
  * Sets the table in front of the own player: tile patterned plate or bowl, the food as a solid body, fork, spoon, bread,
  * the slim waisted tea glass, and both arms.
- * In: what is eaten and how far it is. Out: shapes for platform/client/HandScene.
+ * Before the meal the same dish is carried in the hand, and from there it comes to the middle.
+ * In: what is held or eaten and how far it is. Out: shapes for platform/client/HandScene.
  * INVARIANT: false means that nothing was drawn and the hand of the game stays.
  * INVARIANT: only a look, the item, its time and the server know nothing of it.
  * INVARIANT: the drawings copy what they need, since 1.21.9 they run after this method.
@@ -18,6 +19,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -45,6 +47,9 @@ public final class MealTable {
     /** The solid look of every food seen so far. */
     private static final Map<String, Food> FOODS = new HashMap<>();
     private static Object packs;
+    /** How far the last meal had come to the middle and when that was, a meal that is stopped goes back from there. */
+    private static double lifted;
+    private static long liftedAt;
 
     /** body is null when there is no picture and no color to work with. */
     private record Food(Lump body, int[] colors) {
@@ -58,11 +63,53 @@ public final class MealTable {
         return style == null || !ChlorisConfig.Eating.TABLE.get() ? null : Serving.of(UseLook.path(stack), style);
     }
 
-    /** True when the table is there and the game must not draw this hand. */
-    public static boolean draw(HandScene scene, AbstractClientPlayer player, float partial, InteractionHand hand) {
-        if (!player.isUsingItem() || player.isInvisible() || player != Minecraft.getInstance().player) {
+    /** The serving of a stack that is shown as a dish while it is only held, null for the picture of the game. A plate that is planted or built with would be odd. */
+    static Serving carried(ItemStack stack) {
+        Serving serving = stack.isEmpty() || !ChlorisConfig.Eating.CARRIED.get() ? null : serving(stack, EatingEngine.style(stack));
+        return serving != Serving.HAND && stack.getItem() instanceof BlockItem ? null : serving;
+    }
+
+    private static double side(AbstractClientPlayer player, InteractionHand hand) {
+        // 1 for the right arm, -1 for the left one
+        return player.getMainArm() == HumanoidArm.RIGHT == (hand == InteractionHand.MAIN_HAND) ? 1.0 : -1.0;
+    }
+
+    /** True when the table or the carried dish is there and the game must not draw this hand. sink and swing are the ones of the game. */
+    public static boolean draw(HandScene scene, AbstractClientPlayer player, float partial, InteractionHand hand, ItemStack held, float sink, float swing) {
+        if (player.isInvisible() || player.isScoping() || player != Minecraft.getInstance().player) {
             return false;
         }
+        return player.isUsingItem() && meal(scene, player, partial, hand) || carry(scene, player, hand, held, sink, swing);
+    }
+
+    private static boolean carry(HandScene scene, AbstractClientPlayer player, InteractionHand hand, ItemStack stack, float sink, float swing) {
+        Serving serving = carried(stack);
+        if (serving == null) {
+            return false;
+        }
+        Food food = food(stack, serving);
+        if (food.body == null && !serving.drink()) {
+            return false;
+        }
+        double side = side(player, hand);
+        double back = Math.max(0.0, lifted * (1.0 - (System.nanoTime() - liftedAt) / 2.5e8));
+        scene.follow(side, sink, swing);
+        set(scene, food, serving, EatingEngine.style(stack), new MealCurve.Move(back, 0.0, back, 0, 0, 0.0), side, true);
+        scene.end();
+        return true;
+    }
+
+    private static void set(HandScene scene, Food food, Serving serving, BiteStyle style, MealCurve.Move move, double side, boolean carried) {
+        if (serving == Serving.HAND) {
+            held(scene, food, style, move, side, carried);
+        } else if (serving.drink()) {
+            glass(scene, food, serving, style, move, side, carried);
+        } else {
+            served(scene, food, serving, style, move, side, carried);
+        }
+    }
+
+    private static boolean meal(HandScene scene, AbstractClientPlayer player, float partial, InteractionHand hand) {
         ItemStack stack = player.getUseItem();
         BiteStyle style = EatingEngine.style(stack);
         Serving serving = serving(stack, style);
@@ -74,16 +121,10 @@ public final class MealTable {
             return false;
         }
         if (hand == player.getUsedItemHand()) {
-            // 1 for the right arm, -1 for the left one
-            double side = player.getMainArm() == HumanoidArm.RIGHT == (hand == InteractionHand.MAIN_HAND) ? 1.0 : -1.0;
             MealCurve.Move move = MealCurve.move(serving, style, UseLook.progress(player, stack, partial));
-            if (serving == Serving.HAND) {
-                held(scene, food, style, move, side);
-            } else if (serving.drink()) {
-                glass(scene, food, serving, style, move, side);
-            } else {
-                served(scene, food, serving, style, move, side);
-            }
+            lifted = Math.min(1.0, move.raise());
+            liftedAt = System.nanoTime();
+            set(scene, food, serving, style, move, side(player, hand), carried(stack) != null);
         }
         return true;
     }
@@ -179,16 +220,27 @@ public final class MealTable {
 
     // ---------------------------------------------------------------- scenes
 
-    /** Plate or bowl in one hand, fork, spoon or bread in the other. */
-    private static void served(HandScene scene, Food food, Serving serving, BiteStyle style, MealCurve.Move move, double side) {
+    private static double mix(double from, double to, double part) {
+        return from + (to - from) * part;
+    }
+
+    /**
+     * Plate or bowl in one hand, fork, spoon or bread in the other. A carried dish starts in the hand that eats, with the fork in it,
+     * and the other hand takes it over. Otherwise all of it comes from below.
+     */
+    private static void served(HandScene scene, Food food, Serving serving, BiteStyle style, MealCurve.Move move, double side, boolean carried) {
         int all = serving.bites(style);
         double eaten = (double) move.bites() / all;
         double down = (1.0 - move.raise()) * 0.75;
-        Vector3f dish = new Vector3f((float) (-0.10 * side), (float) (-0.42 - down), -1.0F);
+        double near = carried ? move.raise() : 1.0;
+        double t = carried ? move.tool() : 1.0;
+        double size = mix(0.64, 1.0, near);
+        Vector3f dish = carried ? new Vector3f((float) (0.64 * side), -0.43F, -1.02F).lerp(new Vector3f((float) (-0.10 * side), -0.42F, -1.0F), (float) near)
+                : new Vector3f((float) (-0.10 * side), (float) (-0.42 - down), -1.0F);
         boolean deep = serving.deep();
         double level = deep ? 5.4 - 3.4 * eaten : 1.2;
         scene.draw(pen -> {
-            pen.move(dish.x, dish.y, dish.z).turn('x', deep ? 20 : 26).scale(deep ? 0.68 : 0.80);
+            pen.move(dish.x, dish.y, dish.z).turn('x', deep ? 20 : 26).scale((deep ? 0.68 : 0.80) * size);
             if (deep) {
                 bowl(pen, food, serving, eaten, level);
             } else {
@@ -208,19 +260,23 @@ public final class MealTable {
         Vector3f lips = new Vector3f((float) (side * 0.03), -0.19F, -0.38F);
         double m = move.mouth();
         Vector3f tip = new Vector3f(touch).lerp(lips, (float) m);
-        tip.y += (float) (Math.sin(Math.PI * m) * 0.05 - (1.0 - move.tool()) * 0.8);
-        tip.x += (float) (side * (1.0 - move.tool()) * 0.35);
+        double away = carried ? 0.0 : 1.0 - move.tool();
+        tip.y += (float) (Math.sin(Math.PI * m) * 0.05 - away * 0.8);
+        tip.x += (float) (side * away * 0.35);
         tip.z += (float) (0.03 * move.push());
         // A fork stands in the food and lies flat at the mouth, a spoon must not tip
         double steep = serving == Serving.SPOON ? 0.50 : serving == Serving.BREAD ? 0.45 : 0.75;
         Vector3f along = new Vector3f((float) (side * 0.62), (float) steep, 0.58F).normalize()
                 .lerp(new Vector3f((float) (side * 0.90), -0.16F, -0.30F).normalize(), (float) m).normalize();
-        double length = serving == Serving.BREAD ? 0.14 : 0.47;
+        // A carried fork leans in the food until the hand takes it
+        tip = new Vector3f(dish).add(new Vector3f((float) (side * 0.10), deep ? 0.13F : 0.11F, 0.06F).mul((float) size)).lerp(tip, (float) t);
+        double wide = mix(size, 1.0, t);
+        double length = (serving == Serving.BREAD ? 0.14 : 0.47) * wide;
         boolean loaded = move.loaded();
         int number = move.taken();
         Matrix4f place = frame(tip, along);
         scene.draw(pen -> {
-            pen.apply(place).scale(serving == Serving.BREAD ? 0.62 : 0.60);
+            pen.apply(place).scale((serving == Serving.BREAD ? 0.62 : 0.60) * wide);
             if (serving == Serving.BREAD) {
                 pen.keep().move(0, -0.05, 0.06);
                 bread(pen);
@@ -235,32 +291,43 @@ public final class MealTable {
             }
         });
         Vector3f grip = new Vector3f(along).mul((float) length).add(tip);
-        scene.arm(side > 0, new Vector3f((float) (side * 0.95), -0.95F, -0.10F), grip);
-        scene.arm(side < 0, new Vector3f((float) (side * -0.75), (float) (-1.05 - down), -0.05F),
-                new Vector3f((float) (dish.x - side * (deep ? 0.33 : 0.42)), dish.y - 0.03F, dish.z + 0.12F));
+        Vector3f edge = new Vector3f(dish).add((float) (side * (deep ? 0.33 : 0.40) * size), -0.05F, 0.12F);
+        scene.arm(side > 0, new Vector3f((float) (side * mix(1.15, 0.95, t)), -0.95F, -0.10F), edge.lerp(grip, (float) t));
+        if (!carried || move.raise() > 0.01) {
+            scene.arm(side < 0, new Vector3f((float) (side * -0.75), (float) (-1.05 - down), -0.05F),
+                    new Vector3f((float) (side * (-0.10 - (deep ? 0.33 : 0.42))), (float) (-0.45 - down), -0.88F));
+        }
     }
 
     /** Bread, fruit and all that is eaten without a fork. */
-    private static void held(HandScene scene, Food food, BiteStyle style, MealCurve.Move move, double side) {
+    private static void held(HandScene scene, Food food, BiteStyle style, MealCurve.Move move, double side, boolean carried) {
         double eaten = (double) move.taken() / style.bites();
         double push = move.push() * Math.max(0.35, ChlorisConfig.Eating.INTENSITY.get());
         double down = (1.0 - move.raise()) * 0.8;
         // It wanders up while it gets shorter, so the edge stays at the mouth
         Vector3f place = new Vector3f((float) (side * 0.09), (float) (-0.22 - down + 0.10 * eaten + 0.03 * push), (float) (-0.72 + 0.10 * push));
+        double near = carried ? move.raise() : 1.0;
+        if (carried) {
+            place = new Vector3f((float) (side * 0.60), -0.40F, -0.90F).lerp(place.add(0.0F, (float) down, 0.0F), (float) near);
+        }
+        Vector3f at = place;
         scene.draw(pen -> {
-            pen.move(place.x, place.y, place.z).turn('y', side * -24).turn('x', -14 + 10 * push).turn('z', side * (-8 + 4 * push)).scale(0.46);
+            pen.move(at.x, at.y, at.z).turn('y', side * -24).turn('x', -14 + 10 * push).turn('z', side * (-8 + 4 * push)).scale(mix(0.40, 0.46, near));
             pen.turn('x', 90);
             lump(pen, food.body, eaten, 0.5, true);
         });
-        scene.arm(side > 0, new Vector3f((float) (side * 0.62), -0.95F, -0.20F), new Vector3f(place).add((float) (side * 0.09), -0.13F, 0.05F));
+        scene.arm(side > 0, new Vector3f((float) (side * mix(1.05, 0.62, near)), -0.95F, -0.20F), new Vector3f(at).add((float) (side * 0.09), -0.13F, 0.05F));
     }
 
     /** Tea in its slim waisted glass, coffee in a small cup. The other hand keeps the saucer. */
-    private static void glass(HandScene scene, Food food, Serving serving, BiteStyle style, MealCurve.Move move, double side) {
+    private static void glass(HandScene scene, Food food, Serving serving, BiteStyle style, MealCurve.Move move, double side, boolean carried) {
         double left = 1.0 - (double) move.taken() / style.bites();
         double down = (1.0 - move.raise()) * 0.75;
         double m = move.mouth();
-        Vector3f dish = new Vector3f((float) (-0.12 * side), (float) (-0.40 - down), -0.86F);
+        double near = carried ? move.raise() : 1.0;
+        double size = mix(0.86, 1.0, near);
+        Vector3f dish = carried ? new Vector3f((float) (0.58 * side), -0.43F, -0.92F).lerp(new Vector3f((float) (-0.12 * side), -0.40F, -0.86F), (float) near)
+                : new Vector3f((float) (-0.12 * side), (float) (-0.40 - down), -0.86F);
         Vector3f stands = new Vector3f(dish).add(0.0F, 0.035F, 0.0F);
         Vector3f lips = new Vector3f((float) (side * 0.02), -0.28F, -0.58F);
         Vector3f place = new Vector3f(stands).lerp(lips, (float) m);
@@ -268,14 +335,14 @@ public final class MealTable {
         double tip = m * (14.0 + 16.0 * (1.0 - left)) + 16.0 * Math.max(0.0, move.push());
         int tea = food.colors[0];
         scene.draw(pen -> {
-            pen.keep().move(dish.x, dish.y, dish.z).turn('x', 14).scale(0.62);
+            pen.keep().move(dish.x, dish.y, dish.z).turn('x', 14).scale(0.62 * size);
             if (serving != Serving.COPPER) {
                 lump(pen, SAUCER, 0.0, 1.0, false);
                 // The spoon waits on the saucer
                 pen.move(side * 0.20, 0.10, 0.18).turn('y', side * 62).scale(0.42);
                 spoon(pen);
             }
-            pen.back().move(place.x, place.y, place.z).turn('x', 14.0 * (1.0 - m) + tip).scale(0.52);
+            pen.back().move(place.x, place.y, place.z).turn('x', 14.0 * (1.0 - m) + tip).scale(0.52 * size);
             if (serving == Serving.GLASS) {
                 waisted(pen, tea, left);
             } else if (serving == Serving.COPPER) {
@@ -284,10 +351,15 @@ public final class MealTable {
                 cup(pen, tea, left, side);
             }
         });
-        scene.arm(side > 0, new Vector3f((float) (side * 0.80), -0.90F, -0.15F), new Vector3f(place).add((float) (side * 0.14), 0.12F, 0.03F)
-                .lerp(new Vector3f((float) (side * 0.55), -1.1F, -0.4F), (float) (1.0 - move.tool())));
-        scene.arm(side < 0, new Vector3f((float) (side * -0.72), (float) (-1.0 - down), -0.05F),
-                new Vector3f((float) (dish.x - side * 0.22), dish.y - 0.03F, dish.z + 0.08F));
+        // Carried by the edge of the saucer, a copper cup by its side
+        Vector3f rest = !carried ? new Vector3f((float) (side * 0.55), -1.1F, -0.4F)
+                : serving == Serving.COPPER ? new Vector3f(dish).add((float) (side * 0.12), 0.10F, 0.03F) : new Vector3f(dish).add((float) (side * 0.19), -0.03F, 0.08F);
+        scene.arm(side > 0, new Vector3f((float) (side * mix(1.0, 0.80, carried ? move.tool() : 1.0)), -0.90F, -0.15F), new Vector3f(place).add((float) (side * 0.14), 0.12F, 0.03F)
+                .lerp(rest, (float) (1.0 - move.tool())));
+        if (!carried || move.raise() > 0.01) {
+            scene.arm(side < 0, new Vector3f((float) (side * -0.72), (float) (-1.0 - down), -0.05F),
+                    new Vector3f((float) (side * -0.34), (float) (-0.43 - down), -0.78F));
+        }
     }
 
     /** z runs from the tip to the end of the handle, y stays up as far as it can. */

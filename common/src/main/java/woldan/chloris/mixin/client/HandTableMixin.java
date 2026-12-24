@@ -45,7 +45,7 @@ public abstract class HandTableMixin implements HandScene.Arms {
             //? else
             //~ float equip, PoseStack matrix, MultiBufferSource out, int light, CallbackInfo info) {
             //? end
-        if (MealTable.draw(new HandScene(matrix, out, light, this), player, partial, hand)) {
+        if (MealTable.draw(new HandScene(matrix, out, light, this), player, partial, hand, stack, equip, swing)) {
             info.cancel();
         }
     }

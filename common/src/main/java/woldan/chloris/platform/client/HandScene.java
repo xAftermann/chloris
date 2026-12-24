@@ -72,6 +72,17 @@ public final class HandScene {
     //~ }
     //? end
 
+    /** Everything after this follows the hand when it changes its item (sink from 0 to 1) or hits (swing from 0 to 1). end() takes it back. */
+    public void follow(double side, float sink, float swing) {
+        matrix.pushPose();
+        double root = Math.sqrt(swing) * Math.PI;
+        matrix.translate(side * -0.30 * Math.sin(root), 0.15 * Math.sin(root * 2.0) - 0.70 * sink, -0.15 * Math.sin(swing * Math.PI));
+    }
+
+    public void end() {
+        matrix.popPose();
+    }
+
     public void draw(Consumer<Pen> drawing) {
         //? if >=1.21.9
         out.submitCustomGeometry(matrix, white(), (at, consumer) -> drawing.accept(new Pen(at, consumer, light)));
