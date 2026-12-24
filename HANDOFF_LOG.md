@@ -175,12 +175,13 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 - `smoke.py --probe` sofrayı, fırını, semaveri ve cezveyi yapma oyuncularla dener. Süreler sunucu tikiyle ölçülür, saatle ölçünce yavaş bilgisayarda yanlış hata veriyordu.
 - NeoForge ve Forge istemcisi ilk kez gerçekten açıldı: hazırlanan Gradle derlemesine geçici bir `client` çalıştırması ve deneme sınıfı eklenir, sonra kaynak yeniden temizlenir (`build/meal/loaders.py`, depoda değil).
 - Kâsedeki yemeği resminden boyamak dama tahtası gibi duruyordu, artık `Dish` renklerinden boyanır. Resimlerin koyu dış çizgisi renk sayılmaz (`Lump.colors`).
+- 0.3.0 gönderildi: GitHub, Modrinth ve CurseForge (31'er dosya). CurseForge bu kez üç hızlı dosyadan sonra 429 verdi, dosya başına bir dakika ile sürdü. Tarayıcı bölmesi dokunulmayınca sayfayı uyutur, bekleyen sıra da durur. Kaydedilen sayfa metni iki sitede de ilk yenilemede eski görünebilir, bir daha açınca yenisi gelir.
 
 ## Soğuk başlangıç
 
 1. `CHLORIS_STATE.md` ve bu dosya okunur, sonra `common/src/main/java/woldan/chloris/registry/ChlorisRegistry.java` ve `platform/ChlorisVersionBridge.java`.
 2. Araçlar: Python 3.10+, JDK 25 ve 17, internet. `gradlew test`, `python tools/buildmod.py fabric-1.21.11`, `python tools/smoke.py fabric-1.21.11`.
 3. Yeni sürüm farkı önce `ChlorisVersionBridge` içine girer. Her değişiklikten sonra `python tools/buildmod.py --check`.
-4. Altı aşama da bitti. 0.1.0, 0.1.1 ve 0.2.0 gönderildi, mağaza onayı bekleniyor, 0.3.0 hazır ama gönderilmedi. Yeni sürüm `CHLORIS_STATE.md` içindeki Yayın adımlarıyla, kullanıcının isteğiyle çıkar. İstekteki "Planter Box" hiçbir yerde tanımlanmadığı için yapılmadı. Neptune Shader eşlemesi `tools/shadercompat.py` ile eklenmeyi bekler.
+4. Altı aşama da bitti. 0.1.0, 0.1.1, 0.2.0 ve 0.3.0 gönderildi, mağaza onayı bekleniyor. Yeni sürüm `CHLORIS_STATE.md` içindeki Yayın adımlarıyla, kullanıcının isteğiyle çıkar. İstekteki "Planter Box" hiçbir yerde tanımlanmadığı için yapılmadı. Neptune Shader eşlemesi `tools/shadercompat.py` ile eklenmeyi bekler.
 5. Her sürümden önce bütün hedefler derlenir, `validate_chloris_assets.py`, `checkmod.py`, `smoke.py` ve `smoke.py --probe` çalışır, iki dosya güncellenir.
 6. Commit ve push yalnızca kullanıcı isteyince, yalnızca xAftermann adıyla, başka bir ad veya imza eklenmeden.

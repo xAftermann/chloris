@@ -4,9 +4,9 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 
 Bu dosya şu anki gerçeği anlatır. Neden böyle olduğu ve nasıl devam edileceği `HANDOFF_LOG.md` içindedir.
 
-- **Sürüm:** 0.3.0 (Türk mutfağı ve gerçek sofra) çalışma ağacında hazır, commit edilmedi ve gönderilmedi. 0.2.0 (Türk sofrası) 2026-12-23'te GitHub'a ve 31'er dosyayla Modrinth ile CurseForge'a gitti. 0.1.1 (Fabric API gerekmez) 2026-12-23'te GitHub'a, 16 Fabric ve Quilt dosyasıyla Modrinth ve CurseForge'a gitti. İki mağazada 78'er dosya var. CurseForge sayfası moderatör onayı bekliyor, Modrinth sayfası liste dışı
+- **Sürüm:** 0.3.0 (Türk mutfağı ve gerçek sofra) 2026-12-24'te GitHub'a ve 31'er dosyayla Modrinth ile CurseForge'a gitti, iki sayfanın metni de yenilendi. 0.2.0 (Türk sofrası) 2026-12-23'te GitHub'a ve 31'er dosyayla Modrinth ile CurseForge'a gitti. 0.1.1 (Fabric API gerekmez) 2026-12-23'te GitHub'a, 16 Fabric ve Quilt dosyasıyla Modrinth ve CurseForge'a gitti. İki mağazada 109'ar dosya var. CurseForge sayfası moderatör onayı bekliyor, Modrinth sayfası liste dışı
 - **Biten aşama:** 6 / 6, plan tamamlandı
-- **Sıradaki:** 0.3.0'ın gönderilmesi (Yayın bölümü), kullanıcının kararını bekler. Sonraki sürümlere kalanlar: üçüncü şahısta sofra, ilerlemeler ve JEI, shader eşlemesi, 26.x ve gerçek çok oyunculu deneme
+- **Sıradaki:** mağaza onayları, sonra yeni sürüm (Yayın bölümü), kullanıcının kararını bekler. Sonraki sürümlere kalanlar: üçüncü şahısta sofra, ilerlemeler ve JEI, shader eşlemesi, 26.x ve gerçek çok oyunculu deneme
 
 ## Aşamalar
 
@@ -204,9 +204,9 @@ Yiyen oyuncuya tokluk, etki ve geri kalan kap sunucuda verilir. Oyunun ve başka
 ## Yayın
 
 1. Depo: https://github.com/xAftermann/chloris, açık, Actions yeşil
-2. Modrinth: https://modrinth.com/mod/chloris (liste dışı, yapay zekâ bildirimi açık). CurseForge: proje numarası 1897389, başka uygulamalara dağıtım kapalı. 0.1.0, 0.1.1 ve 0.2.0 dosyaları ikisine de elle, sitelerin formuyla yüklendi, sürüm etiketi ve GitHub Releases sayfası yok
+2. Modrinth: https://modrinth.com/mod/chloris (liste dışı, yapay zekâ bildirimi açık). CurseForge: proje numarası 1897389, başka uygulamalara dağıtım kapalı. 0.1.0, 0.1.1, 0.2.0 ve 0.3.0 dosyaları ikisine de elle, sitelerin formuyla yüklendi, sürüm etiketi ve GitHub Releases sayfası yok
 3. Depo ayarlarında Secrets: `MODRINTH_TOKEN`, `CURSEFORGE_TOKEN`, `MODRINTH_CHLORIS_ID`, `CURSEFORGE_CHLORIS_ID`. `GITHUB_TOKEN` kendiliğinden vardır. Anahtarları yalnızca kullanıcı oluşturur ve girer
-4. Sonraki sürümde `version.properties` ve `CHANGELOG.md` aynı sürümü yazar, sonra `v0.3.0` gibi bir etiket gönderilir. Denetimlerden biri düşerse hiçbir şey yayınlanmaz
+4. Sonraki sürümde `version.properties` ve `CHANGELOG.md` aynı sürümü yazar, sonra `v0.4.0` gibi bir etiket gönderilir. Denetimlerden biri düşerse hiçbir şey yayınlanmaz
 5. Yarıda kalan yayın yeniden başlatılabilir, çıkmış dosyalar atlanır. Actions elle başlatılırsa yalnızca deneme çalışması yapar
 
 ## Değişmez kurallar
