@@ -1,0 +1,41 @@
+{
+  "parent": "chloris:garden/net",
+  "display": {
+    "icon": {
+      "id": "chloris:blue_morpho"
+    },
+    "title": {
+      "translate": "advancements.chloris.insect.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.insect.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:fly",
+              "chloris:monarch_butterfly",
+              "chloris:blue_morpho",
+              "chloris:swallowtail",
+              "chloris:cabbage_white",
+              "chloris:brimstone_butterfly",
+              "chloris:peacock_butterfly",
+              "chloris:red_admiral",
+              "chloris:malachite_butterfly",
+              "chloris:sunset_butterfly",
+              "chloris:luna_moth",
+              "chloris:ember_moth",
+              "chloris:starry_moth"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

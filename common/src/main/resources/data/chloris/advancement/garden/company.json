@@ -1,0 +1,25 @@
+{
+  "parent": "chloris:garden/sofra",
+  "display": {
+    "icon": {
+      "id": "chloris:baklava"
+    },
+    "title": {
+      "translate": "advancements.chloris.company.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.company.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "shared": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "chloris:shared_table": {}
+        }
+      }
+    }
+  }
+}

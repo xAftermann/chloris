@@ -1,0 +1,29 @@
+{
+  "parent": "chloris:garden/trap",
+  "display": {
+    "icon": {
+      "id": "chloris:sticky_dew_resin"
+    },
+    "title": {
+      "translate": "advancements.chloris.resin.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.resin.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:sticky_dew_resin"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "chloris:garden/insect",
+  "display": {
+    "icon": {
+      "id": "chloris:insect_jar"
+    },
+    "title": {
+      "translate": "advancements.chloris.jar.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.jar.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

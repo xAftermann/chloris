@@ -315,7 +315,7 @@ public final class LaidTable extends QuietEntity {
         }
         String path = BuiltInRegistries.ITEM.getKey(plate(seat).getItem()).getPath();
         Dish dish = Dish.of(path);
-        if (dish != null ? dish.hot : BiteStyle.warm(path)) {
+        if ((dish != null ? dish.hot : BiteStyle.warm(path)) && ChlorisConfig.Ambience.grains(random.nextDouble()) > 0) {
             level().addParticle(ChlorisVersionBridge.dust(0xF2F2F6, 0.25F + random.nextFloat() * 0.2F), getX() + KitchenRules.seatX(seat) * 0.21,
                     getY() + 0.25, getZ() + KitchenRules.seatZ(seat) * 0.21, 0.0, 0.3, 0.0);
         }

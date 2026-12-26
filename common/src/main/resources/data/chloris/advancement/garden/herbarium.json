@@ -1,0 +1,692 @@
+{
+  "parent": "chloris:garden/flower",
+  "display": {
+    "icon": {
+      "id": "minecraft:writable_book"
+    },
+    "title": {
+      "translate": "advancements.chloris.herbarium.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.herbarium.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "lavender": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:lavender"
+            ]
+          }
+        ]
+      }
+    },
+    "bluebell": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:bluebell"
+            ]
+          }
+        ]
+      }
+    },
+    "bleeding_heart": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:bleeding_heart"
+            ]
+          }
+        ]
+      }
+    },
+    "blue_hydrangea": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:blue_hydrangea"
+            ]
+          }
+        ]
+      }
+    },
+    "pink_hydrangea": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:pink_hydrangea"
+            ]
+          }
+        ]
+      }
+    },
+    "white_hydrangea": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:white_hydrangea"
+            ]
+          }
+        ]
+      }
+    },
+    "hibiscus": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:hibiscus"
+            ]
+          }
+        ]
+      }
+    },
+    "foxglove": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:foxglove"
+            ]
+          }
+        ]
+      }
+    },
+    "camellia": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:camellia"
+            ]
+          }
+        ]
+      }
+    },
+    "crimson_dahlia": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:crimson_dahlia"
+            ]
+          }
+        ]
+      }
+    },
+    "golden_dahlia": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:golden_dahlia"
+            ]
+          }
+        ]
+      }
+    },
+    "marigold": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:marigold"
+            ]
+          }
+        ]
+      }
+    },
+    "wild_chamomile": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:wild_chamomile"
+            ]
+          }
+        ]
+      }
+    },
+    "four_leaf_clover": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:four_leaf_clover"
+            ]
+          }
+        ]
+      }
+    },
+    "jasmine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:jasmine"
+            ]
+          }
+        ]
+      }
+    },
+    "lily_of_the_shadow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:lily_of_the_shadow"
+            ]
+          }
+        ]
+      }
+    },
+    "black_rose": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:black_rose"
+            ]
+          }
+        ]
+      }
+    },
+    "woodland_violet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:woodland_violet"
+            ]
+          }
+        ]
+      }
+    },
+    "autumn_heather": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:autumn_heather"
+            ]
+          }
+        ]
+      }
+    },
+    "fern_blossom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:fern_blossom"
+            ]
+          }
+        ]
+      }
+    },
+    "edelweiss": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:edelweiss"
+            ]
+          }
+        ]
+      }
+    },
+    "alpine_gentian": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:alpine_gentian"
+            ]
+          }
+        ]
+      }
+    },
+    "snowdrop": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:snowdrop"
+            ]
+          }
+        ]
+      }
+    },
+    "prickly_pear": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:prickly_pear"
+            ]
+          }
+        ]
+      }
+    },
+    "desert_rose": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:desert_rose"
+            ]
+          }
+        ]
+      }
+    },
+    "sun_marigold": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:sun_marigold"
+            ]
+          }
+        ]
+      }
+    },
+    "savanna_flame_lily": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:savanna_flame_lily"
+            ]
+          }
+        ]
+      }
+    },
+    "golden_lotus": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:golden_lotus"
+            ]
+          }
+        ]
+      }
+    },
+    "pink_water_lily": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:pink_water_lily"
+            ]
+          }
+        ]
+      }
+    },
+    "cattail": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:cattail"
+            ]
+          }
+        ]
+      }
+    },
+    "marsh_iris": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:marsh_iris"
+            ]
+          }
+        ]
+      }
+    },
+    "sea_thrift": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:sea_thrift"
+            ]
+          }
+        ]
+      }
+    },
+    "purple_wisteria": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:purple_wisteria"
+            ]
+          }
+        ]
+      }
+    },
+    "white_wisteria": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:white_wisteria"
+            ]
+          }
+        ]
+      }
+    },
+    "pink_wisteria": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:pink_wisteria"
+            ]
+          }
+        ]
+      }
+    },
+    "flowering_ivy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:flowering_ivy"
+            ]
+          }
+        ]
+      }
+    },
+    "moonbloom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:moonbloom"
+            ]
+          }
+        ]
+      }
+    },
+    "ghost_orchid": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:ghost_orchid"
+            ]
+          }
+        ]
+      }
+    },
+    "sunburst_heliconia": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:sunburst_heliconia"
+            ]
+          }
+        ]
+      }
+    },
+    "amber_lantern": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:amber_lantern"
+            ]
+          }
+        ]
+      }
+    },
+    "frost_petal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:frost_petal"
+            ]
+          }
+        ]
+      }
+    },
+    "starlight_dewdrop": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:starlight_dewdrop"
+            ]
+          }
+        ]
+      }
+    },
+    "abyssal_blossom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:abyssal_blossom"
+            ]
+          }
+        ]
+      }
+    },
+    "void_orchid": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:void_orchid"
+            ]
+          }
+        ]
+      }
+    },
+    "cinder_bloom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:cinder_bloom"
+            ]
+          }
+        ]
+      }
+    },
+    "royal_indigo_rose": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:royal_indigo_rose"
+            ]
+          }
+        ]
+      }
+    },
+    "solaris_orchid": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:solaris_orchid"
+            ]
+          }
+        ]
+      }
+    },
+    "prism_hydrangea": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:prism_hydrangea"
+            ]
+          }
+        ]
+      }
+    },
+    "gilded_lotus": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:gilded_lotus"
+            ]
+          }
+        ]
+      }
+    },
+    "venus_flytrap": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:venus_flytrap"
+            ]
+          }
+        ]
+      }
+    },
+    "pitcher_plant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:pitcher_plant"
+            ]
+          }
+        ]
+      }
+    },
+    "sundew": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:sundew"
+            ]
+          }
+        ]
+      }
+    },
+    "giant_snap_bloom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:giant_snap_bloom"
+            ]
+          }
+        ]
+      }
+    },
+    "touch_me_not": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:touch_me_not"
+            ]
+          }
+        ]
+      }
+    },
+    "pollen_puff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:pollen_puff"
+            ]
+          }
+        ]
+      }
+    },
+    "dew_bell": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:dew_bell"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

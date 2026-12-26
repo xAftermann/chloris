@@ -45,20 +45,25 @@ public abstract class SmallRenderer<T extends Entity> extends EntityRenderer<T, 
         super(context);
     }
 
-    /** A texture below textures/entity, whether it shines in the dark, and how to draw. */
-    public record Picture(String texture, boolean shines, Consumer<Pen> drawing) {
+    /** A texture below textures/entity, whether it shines in the dark, how to draw, and the glass that comes after it or null. */
+    public record Picture(String texture, boolean shines, Consumer<Pen> drawing, Consumer<Pen> glass) {
+        public Picture(String texture, boolean shines, Consumer<Pen> drawing) {
+            this(texture, shines, drawing, null);
+        }
     }
 
     /** What to draw now, null for nothing. partial is the time since the last tick, 0 to 1. */
     protected abstract Picture picture(T entity, float partial);
 
     //? if >=1.21.11
-    private static RenderType sheet(String texture) {
-        return RenderTypes.entityCutout(Identifier.fromNamespaceAndPath(Chloris.ID, "textures/entity/" + texture + ".png"));
+    private static RenderType sheet(String texture, boolean clear) {
+        Identifier place = Identifier.fromNamespaceAndPath(Chloris.ID, "textures/entity/" + texture + ".png");
+        return clear ? RenderTypes.entityTranslucent(place) : RenderTypes.entityCutout(place);
     }
     //? else
-    //~ private static RenderType sheet(String texture) {
-    //~     return RenderType.entityCutout(ResourceLocation.tryParse(Chloris.ID + ":textures/entity/" + texture + ".png"));
+    //~ private static RenderType sheet(String texture, boolean clear) {
+    //~     ResourceLocation place = ResourceLocation.tryParse(Chloris.ID + ":textures/entity/" + texture + ".png");
+    //~     return clear ? RenderType.entityTranslucent(place) : RenderType.entityCutout(place);
     //~ }
     //? end
 
@@ -87,7 +92,10 @@ public abstract class SmallRenderer<T extends Entity> extends EntityRenderer<T, 
         Picture picture = look.picture;
         if (picture != null) {
             int light = picture.shines() ? FULL_LIGHT : look.lightCoords;
-            out.submitCustomGeometry(pose, sheet(picture.texture()), (at, consumer) -> picture.drawing().accept(new Pen(at, consumer, light)));
+            out.submitCustomGeometry(pose, sheet(picture.texture(), false), (at, consumer) -> picture.drawing().accept(new Pen(at, consumer, light)));
+            if (picture.glass() != null) {
+                out.order(1).submitCustomGeometry(pose, sheet(picture.texture(), true), (at, consumer) -> picture.glass().accept(new Pen(at, consumer, light).front()));
+            }
         }
     }
     //? elif >=1.21.2
@@ -112,7 +120,11 @@ public abstract class SmallRenderer<T extends Entity> extends EntityRenderer<T, 
     //? if <1.21.9
     //~ private static void draw(Picture picture, PoseStack pose, MultiBufferSource out, int light) {
     //~     if (picture != null) {
-    //~         picture.drawing().accept(new Pen(pose.last(), out.getBuffer(sheet(picture.texture())), picture.shines() ? FULL_LIGHT : light));
+    //~         int bright = picture.shines() ? FULL_LIGHT : light;
+    //~         picture.drawing().accept(new Pen(pose.last(), out.getBuffer(sheet(picture.texture(), false)), bright));
+    //~         if (picture.glass() != null) {
+    //~             picture.glass().accept(new Pen(pose.last(), out.getBuffer(sheet(picture.texture(), true)), bright).front());
+    //~         }
     //~     }
     //~ }
     //? end

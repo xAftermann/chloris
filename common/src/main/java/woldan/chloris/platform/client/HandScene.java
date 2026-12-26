@@ -6,6 +6,7 @@
  * Draws own shapes and the arms of the player where the game draws the hand, in the words of every version.
  * In: the matrix, the light and the buffer the game has ready for the hand. Out: shapes of a Pen, an arm at any place.
  * INVARIANT: everything goes through the buffer of the hand, so shaders see it as a normal hand.
+ * INVARIANT: clear() only while seeThrough() says so, shader packs draw the hand without blending.
  * INVARIANT: the arm is the one of the game with the skin and the sleeve of the player, only its place is another one.
  */
 package woldan.chloris.platform.client;
@@ -33,6 +34,7 @@ import net.minecraft.world.entity.HumanoidArm;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import woldan.chloris.Chloris;
+import woldan.chloris.compat.Neighbors;
 
 public final class HandScene {
     /** The way into the private method of the game that draws an arm. */
@@ -63,14 +65,23 @@ public final class HandScene {
     }
 
     //? if >=1.21.11
-    private static RenderType white() {
-        return RenderTypes.entityCutout(Identifier.fromNamespaceAndPath(Chloris.ID, "textures/entity/" + "table" + ".png"));
+    private static final Identifier SHEET = Identifier.fromNamespaceAndPath(Chloris.ID, "textures/entity/" + "table" + ".png");
+
+    private static RenderType sheet(boolean clear) {
+        return clear ? RenderTypes.entityTranslucent(SHEET) : RenderTypes.entityCutout(SHEET);
     }
     //? else
-    //~ private static RenderType white() {
-    //~     return RenderType.entityCutout(ResourceLocation.tryParse(Chloris.ID + ":textures/entity/" + "table" + ".png"));
+    //~ private static final ResourceLocation SHEET = ResourceLocation.tryParse(Chloris.ID + ":textures/entity/" + "table" + ".png");
+    //~
+    //~ private static RenderType sheet(boolean clear) {
+    //~     return clear ? RenderType.entityTranslucent(SHEET) : RenderType.entityCutout(SHEET);
     //~ }
     //? end
+
+    /** Whether glass can be drawn as glass now. */
+    public boolean seeThrough() {
+        return !Neighbors.shaders();
+    }
 
     /** Everything after this follows the hand when it changes its item (sink from 0 to 1) or hits (swing from 0 to 1). end() takes it back. */
     public void follow(double side, float sink, float swing) {
@@ -85,9 +96,18 @@ public final class HandScene {
 
     public void draw(Consumer<Pen> drawing) {
         //? if >=1.21.9
-        out.submitCustomGeometry(matrix, white(), (at, consumer) -> drawing.accept(new Pen(at, consumer, light)));
+        out.submitCustomGeometry(matrix, sheet(false), (at, consumer) -> drawing.accept(new Pen(at, consumer, light)));
         //? else
-        //~ drawing.accept(new Pen(matrix.last(), out.getBuffer(white()), light));
+        //~ drawing.accept(new Pen(matrix.last(), out.getBuffer(sheet(false)), light));
+        //? end
+    }
+
+    /** Glass that shows what was drawn before it, so it comes last. */
+    public void clear(Consumer<Pen> drawing) {
+        //? if >=1.21.9
+        out.order(1).submitCustomGeometry(matrix, sheet(true), (at, consumer) -> drawing.accept(new Pen(at, consumer, light).front()));
+        //? else
+        //~ drawing.accept(new Pen(matrix.last(), out.getBuffer(sheet(true)), light).front());
         //? end
     }
 

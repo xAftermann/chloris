@@ -51,7 +51,7 @@ public final class ThrownEarthworm extends ThrownItem {
                         || soil != block.getBlockPos() && level.getBlockState(block.getBlockPos()).getCollisionShape(level, block.getBlockPos()).isEmpty()
                         && WormSoil.accepts(level, soil)) {
                     EarthwormEntity.place(level, soil, Mth.clamp(at.x, soil.getX() + 0.15, soil.getX() + 0.85),
-                            Mth.clamp(at.z, soil.getZ() + 0.15, soil.getZ() + 0.85), true);
+                            Mth.clamp(at.z, soil.getZ() + 0.15, soil.getZ() + 0.85), true).from(getOwner());
                     return;
                 }
             }

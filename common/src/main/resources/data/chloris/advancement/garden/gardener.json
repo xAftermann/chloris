@@ -1,0 +1,68 @@
+{
+  "parent": "chloris:garden/hybrids",
+  "display": {
+    "icon": {
+      "id": "minecraft:flowering_azalea"
+    },
+    "title": {
+      "translate": "advancements.chloris.gardener.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.gardener.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "royal_indigo_rose": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:royal_indigo_rose"
+            ]
+          }
+        ]
+      }
+    },
+    "solaris_orchid": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:solaris_orchid"
+            ]
+          }
+        ]
+      }
+    },
+    "prism_hydrangea": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:prism_hydrangea"
+            ]
+          }
+        ]
+      }
+    },
+    "gilded_lotus": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:gilded_lotus"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

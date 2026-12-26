@@ -1,0 +1,29 @@
+{
+  "parent": "chloris:garden/hybrids",
+  "display": {
+    "icon": {
+      "id": "chloris:gilded_lotus"
+    },
+    "title": {
+      "translate": "advancements.chloris.gildedlotus.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.gildedlotus.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:gilded_lotus"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

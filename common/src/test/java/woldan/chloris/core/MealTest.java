@@ -4,7 +4,7 @@
  * Copyright 2026. All rights reserved.
  *
  * Checks what comes with which cutlery, the way of the fork and the solid bodies of food.
- * In: Serving, MealCurve and Lump. Out: failed tests for wrong guesses, jumps and bites that take nothing.
+ * In: Serving, MealCurve, SoftFood and Tone. Out: failed tests for wrong guesses, jumps and bites that take nothing.
  * INVARIANT: runs without the game.
  */
 package woldan.chloris.core;
@@ -23,7 +23,7 @@ class MealTest {
     @ParameterizedTest
     @CsvSource({"cooked_beef,FORK", "mushroom_stew,SPOON", "beetroot_soup,SPOON", "beetroot,HAND", "bread,HAND", "golden_apple,HAND", "melon_slice,FORK",
             "chicken_sandwich,HAND", "pumpkin_pie,FORK", "apple_pie,FORK", "sweet_berries,HAND", "baked_potato,FORK", "golden_carrot,HAND", "cooked_cod,FORK",
-            "mercimek_corbasi,SPOON", "menemen,BREAD", "baklava,FORK", "simit,HAND", "rice_pudding,SPOON", "caesar_salad,FORK_BOWL", "cheesecake,FORK",
+            "mercimek_corbasi,SPOON", "menemen,PAN", "manti,SPOON", "hummus,BREAD", "baklava,FORK", "simit,HAND", "rice_pudding,SPOON", "caesar_salad,FORK_BOWL", "cheesecake,FORK",
             "rose_petal_jam_toast,HAND", "nectar_glazed_roast,FORK", "vanilla_custard,SPOON", "chorus_fruit,HAND", "iskender,FORK", "pilav,SPOON"})
     void findsTheCutlery(String path, Serving serving) {
         if (!path.equals("mercimek_corbasi")) {
@@ -96,11 +96,13 @@ class MealTest {
 
     @Test
     void everyBiteTakesItsShare() {
-        for (Lump lump : new Lump[] {Lump.puff(apple(), 5, true), Lump.puff(apple(), 5, false), Lump.heap(new int[] {0xFFAA5500, 0xFF55AA00}, 6.5, 4, 3)}) {
+        for (int kind = 0; kind < 8; kind++) {
+            SoftFood food = SoftFood.of(apple(), "apple", (kind & 1) == 0, (kind & 2) == 0, (kind & 4) == 0);
+            int all = food.size * food.size;
             int[] left = new int[5];
             for (int bite = 0; bite <= 4; bite++) {
-                for (int i = 0; i < 256; i++) {
-                    left[bite] += lump.height(i % 16, i / 16, bite / 4.0 + 1e-6) > 0 ? 1 : 0;
+                for (int i = 0; i < all; i++) {
+                    left[bite] += food.there(i % food.size, i / food.size, bite / 4.0) ? 1 : 0;
                 }
             }
             assertTrue(left[0] > 100);
@@ -112,6 +114,14 @@ class MealTest {
     }
 
     @Test
+    void theInsideIsKnown() {
+        assertEquals(0xF8EDC8, SoftFood.flesh("golden_apple"));
+        assertEquals(0xC4705C, SoftFood.flesh("cooked_beef"));
+        assertEquals(SoftFood.flesh("cherry"), SoftFood.flesh("sour_cherries"));
+        assertEquals(0, SoftFood.flesh("strange_thing"));
+    }
+
+    @Test
     void theBowlIsNoFood() {
         int[] vessel = new int[256];
         int[] soup = new int[256];
@@ -119,7 +129,7 @@ class MealTest {
             vessel[i] = i >= 128 ? 0xFF6A4A20 : 0;
             soup[i] = i >= 128 ? 0xFF6A4A20 : i >= 96 ? 0xFFD03020 : 0;
         }
-        assertArrayEquals(new int[] {0xFFD03020}, Lump.colors(soup, vessel, new int[] {1}));
-        assertArrayEquals(new int[] {1}, Lump.colors(vessel, vessel, new int[] {1}));
+        assertArrayEquals(new int[] {0xFFD03020}, Tone.colors(soup, vessel, new int[] {1}));
+        assertArrayEquals(new int[] {1}, Tone.colors(vessel, vessel, new int[] {1}));
     }
 }

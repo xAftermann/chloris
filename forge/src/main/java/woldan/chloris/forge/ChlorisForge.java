@@ -48,6 +48,7 @@ public final class ChlorisForge {
         //? end
         if (Chloris.platform().isClient()) {
             ChlorisClient.start();
+            ForgeClient.settings();
             //? if >=1.21.6
             EntityRenderersEvent.RegisterRenderers.getBus(context.getModBusGroup()).addListener(ForgeClient::renderers);
             //? elif >=1.21

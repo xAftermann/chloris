@@ -294,7 +294,7 @@ public final class WormSoil {
         }
         BlockPos soil = BlockPos.containing(item.getX(), item.getY() - 0.1, item.getZ());
         if (accepts(level, soil) && level.getEntitiesOfClass(EarthwormEntity.class, new AABB(soil).inflate(0.0, 1.0, 0.0)).isEmpty()) {
-            EarthwormEntity.place(level, soil, item.getX(), item.getZ(), true);
+            EarthwormEntity.place(level, soil, item.getX(), item.getZ(), true).from(item.getOwner());
             ItemStack rest = item.getItem().copy();
             rest.shrink(1);
             if (rest.isEmpty()) {

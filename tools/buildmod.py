@@ -440,6 +440,14 @@ def older(data, mc):
             data["ingredient"] = ingredient(data["ingredient"])
         if mc < (1, 20, 5):
             data["result"] = data["result"]["id"]
+    if "display" in data and "criteria" in data:
+        # An advancement. Pictures were named by their whole path before 1.21.5, icons were no item stacks before 1.20.5
+        display = data["display"]
+        if "background" in display and mc < (1, 21, 5):
+            space, path = display["background"].split(":")
+            display["background"] = f"{space}:textures/{path}.png"
+        if mc < (1, 20, 5):
+            display["icon"] = {"item": display["icon"]["id"]}
     if data.get("condition") == "minecraft:match_tool" and "predicates" in data["predicate"] and mc < (1, 20, 5):
         data["predicate"] = {"enchantments": [{"enchantment": entry["enchantments"], "levels": entry["levels"]}
                                               for entry in data["predicate"]["predicates"]["minecraft:enchantments"]]}
@@ -454,7 +462,7 @@ def convert(target, resources):
             for folder in (resources / "data" / ID / loader, resources / "data" / loader):
                 if folder.is_dir():
                     shutil.rmtree(folder)
-    if mc >= (1, 21, 2):
+    if mc >= (1, 21, 5):
         return
     for path in sorted((resources / "data").rglob("*.json")):
         name = "/" + path.relative_to(resources).as_posix()

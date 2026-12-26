@@ -26,6 +26,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 public final class ConfigFile {
@@ -46,13 +47,17 @@ public final class ConfigFile {
         return name + ".json";
     }
 
-    private abstract static class Entry {
+    public abstract static class Entry {
+        private Entry() {
+        }
+
         abstract JsonPrimitive write();
 
         /** Takes over a value, false when it was not usable as it stood. */
         abstract boolean read(JsonPrimitive json);
 
-        abstract void reset();
+        /** Back to the usual value. */
+        public abstract void reset();
     }
 
     public static final class Flag extends Entry {
@@ -87,7 +92,7 @@ public final class ConfigFile {
         }
 
         @Override
-        void reset() {
+        public void reset() {
             value = usual;
         }
     }
@@ -118,6 +123,18 @@ public final class ConfigFile {
             return (int) Math.round(value);
         }
 
+        public double low() {
+            return low;
+        }
+
+        public double high() {
+            return high;
+        }
+
+        public boolean whole() {
+            return whole;
+        }
+
         /** Clamps into the range, NaN and endless values become the usual one. */
         public void set(double wanted) {
             double next = Double.isFinite(wanted) ? Math.min(high, Math.max(low, wanted)) : usual;
@@ -145,9 +162,25 @@ public final class ConfigFile {
         }
 
         @Override
-        void reset() {
+        public void reset() {
             value = usual;
         }
+    }
+
+    /** The entries of a group by their name, in the order of the file. */
+    public Map<String, Entry> group(String group) {
+        Map<String, Entry> found = new LinkedHashMap<>();
+        entries.forEach((path, entry) -> {
+            if (path.startsWith(group + ".")) {
+                found.put(path.substring(group.length() + 1), entry);
+            }
+        });
+        return found;
+    }
+
+    /** The names of all groups, in the order of the file. */
+    public List<String> groups() {
+        return entries.keySet().stream().map(path -> path.substring(0, path.indexOf('.'))).distinct().toList();
     }
 
     public Flag flag(String path, boolean usual) {

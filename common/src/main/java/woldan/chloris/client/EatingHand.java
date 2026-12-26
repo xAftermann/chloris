@@ -70,7 +70,7 @@ public final class EatingHand {
             return;
         }
         BiteStyle style = EatingEngine.eating(entity);
-        if (style == null) {
+        if (OutsideMeal.pose(model, entity, style, partial) || style == null) {
             return;
         }
         EatingCurve.Pose pose = pose(entity, style, partial);

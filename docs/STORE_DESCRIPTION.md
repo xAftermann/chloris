@@ -49,6 +49,12 @@ Modrinth, CurseForge ve GitHub sayfasının tek kaynağı budur. Önce burası d
 - A stone oven for four pieces at once, a samovar with six glasses of tea and a copper cezve for coffee on hot sand
 - Teas give the cup back, two drinks come from the brewing stand
 - Eating with real bites, sips and spoons, with crumbs, steam and sounds, for the food of the game and of other mods too. This part also works on servers without Chloris
+- Other players are seen with real plates, forks and glasses as well
+
+### Finding your way
+
+- An advancement tab with 36 entries, from the first wild flower to a full table
+- Items tell what they are for, and the kitchen tells the next step when you look at it. Both can be turned off
 
 ### Install
 
@@ -64,6 +70,8 @@ Modrinth, CurseForge ve GitHub sayfasının tek kaynağı budur. Önce burası d
 Played on Fabric 1.21.11, NeoForge 1.21.11 and Forge 1.20.1. The other files are built, checked against the game and started on a server.
 
 ### Settings
+
+All of it can be changed in the game: options, then the Chloris button. On Forge and NeoForge the config button of the mod list opens the same screen.
 
 `config/chloris_common.json` holds how often plants grow, how strong worms are, how long traps digest, how likely hybrids are and whether eating together has an effect. `config/chloris_client.json` holds the eating animations, particles and the update notice.
 
@@ -97,6 +105,13 @@ It goes well with [Neptune Shader](https://github.com/xAftermann/neptune-shader)
 - Aynı anda dört parça pişiren taş fırın, altı bardak çay veren semaver ve kızgın kumda kahve yapan bakır cezve
 - Çay fincanı geri verir, iki içecek demleme standından çıkar
 - Gerçek ısırık, yudum ve kaşıkla yeme, kırıntı, buhar ve sesle birlikte. Oyunun ve başka modların yiyeceklerinde de, Chloris olmayan sunucularda da çalışır
+- Öteki oyuncular da gerçek tabak, çatal ve bardakla görünür
+
+### Yol gösterme
+
+- İlk yabani çiçekten dolu sofraya 36 gelişimlik sekme
+- Eşyalar ne işe yaradığını söyler, mutfağa bakınca sıradaki adım yazar. İkisi de kapatılabilir
+- Bütün ayarlar oyunun içinde: seçenekler, sonra Chloris düğmesi
 
 ### Kurulum
 

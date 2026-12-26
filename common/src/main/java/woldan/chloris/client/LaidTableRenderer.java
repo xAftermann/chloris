@@ -11,12 +11,16 @@ package woldan.chloris.client;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.item.ItemStack;
 import woldan.chloris.block.StoneOvenBlock;
+import woldan.chloris.compat.Neighbors;
 import woldan.chloris.core.KitchenRules;
+import woldan.chloris.core.Serving;
 import woldan.chloris.entity.LaidTable;
+import woldan.chloris.platform.client.Pen;
 import woldan.chloris.platform.client.SmallRenderer;
 
 public final class LaidTableRenderer extends SmallRenderer<LaidTable> {
@@ -37,16 +41,21 @@ public final class LaidTableRenderer extends SmallRenderer<LaidTable> {
             plates.add(stack.isEmpty() ? null : MealTable.laid(stack, (double) table.eaten(seat) / KitchenRules.BITES, oven, fine));
         }
         double out = (oven ? 2.5 : 3.45) / 16.0;
-        return new Picture("table", false, pen -> {
-            for (int seat = 0; seat < KitchenRules.SEATS; seat++) {
-                MealTable.Laid plate = plates.get(seat);
-                if (plate != null) {
-                    pen.keep().move(KitchenRules.seatX(seat) * out, 0, KitchenRules.seatZ(seat) * out)
-                            .turn('y', Math.toDegrees(Math.atan2(KitchenRules.seatX(seat), KitchenRules.seatZ(seat))));
-                    MealTable.draw(pen, plate);
-                    pen.back();
-                }
+        boolean lines = Neighbors.shaders();
+        boolean glass = !lines && plates.stream().anyMatch(plate -> plate != null && plate.food().serving == Serving.GLASS);
+        return new Picture("table", false, pen -> seats(pen, plates, out, plate -> MealTable.draw(pen, plate, lines)),
+                glass ? pen -> seats(pen, plates, out, plate -> MealTable.clear(pen, plate)) : null);
+    }
+
+    private static void seats(Pen pen, List<MealTable.Laid> plates, double out, Consumer<MealTable.Laid> drawing) {
+        for (int seat = 0; seat < KitchenRules.SEATS; seat++) {
+            MealTable.Laid plate = plates.get(seat);
+            if (plate != null) {
+                pen.keep().move(KitchenRules.seatX(seat) * out, 0, KitchenRules.seatZ(seat) * out)
+                        .turn('y', Math.toDegrees(Math.atan2(KitchenRules.seatX(seat), KitchenRules.seatZ(seat))));
+                drawing.accept(plate);
+                pen.back();
             }
-        });
+        }
     }
 }

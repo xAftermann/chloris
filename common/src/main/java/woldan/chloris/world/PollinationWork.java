@@ -18,6 +18,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -27,10 +28,14 @@ import woldan.chloris.core.ChlorisConfig;
 import woldan.chloris.core.Flora;
 import woldan.chloris.core.Pollination;
 import woldan.chloris.platform.ChlorisVersionBridge;
+import woldan.chloris.platform.GardenTab;
 import woldan.chloris.registry.ChlorisBlocks;
 import woldan.chloris.registry.ChlorisSounds;
 
 public final class PollinationWork {
+    /** So near somebody notices a new flower. */
+    private static final double WITNESS = 24.0;
+
     private PollinationWork() {
     }
 
@@ -94,6 +99,11 @@ public final class PollinationWork {
             sparkle(level, Vec3.atCenterOf(pos), child.hybrid() ? 30 : 10);
             if (child.hybrid()) {
                 level.playSound((Entity) null, pos, ChlorisSounds.HYBRID_BLOOM.get(), SoundSource.BLOCKS, 0.8F, 1.0F);
+                for (Player player : level.players()) {
+                    if (player.distanceToSqr(Vec3.atCenterOf(pos)) < WITNESS * WITNESS) {
+                        GardenTab.done(player, "hybrids");
+                    }
+                }
             }
             return;
         }

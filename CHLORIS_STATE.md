@@ -4,9 +4,9 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 
 Bu dosya şu anki gerçeği anlatır. Neden böyle olduğu ve nasıl devam edileceği `HANDOFF_LOG.md` içindedir.
 
-- **Sürüm:** 0.3.1 (elde de 3 boyutlu tabak) 2026-12-24'te GitHub'a (ilk etiket ve sürüm sayfası `v0.3.1`) ve 31'er dosyayla Modrinth ile CurseForge'a gitti. 0.3.0 (Türk mutfağı ve gerçek sofra) 2026-12-24'te GitHub'a ve 31'er dosyayla Modrinth ile CurseForge'a gitti, iki sayfanın metni de yenilendi. 0.2.0 (Türk sofrası) 2026-12-23'te GitHub'a ve 31'er dosyayla Modrinth ile CurseForge'a gitti. 0.1.1 (Fabric API gerekmez) 2026-12-23'te GitHub'a, 16 Fabric ve Quilt dosyasıyla Modrinth ve CurseForge'a gitti. İki mağazada 140'ar dosya var. CurseForge sayfası moderatör onayı bekliyor, Modrinth sayfası liste dışı
+- **Sürüm:** 0.4.0 (sofranın yeni görünüşü, dışarıdan görünen tabaklar, gelişimler, eşya açıklamaları, ayar ekranı) 2026-12-26'da çalışma ağacında bitti, gönderilmedi: 31 jar, `checkmod.py`, 31 sunucu ve 15 `--probe` temiz, istemci Fabric 1.20.1, 1.21.1, 1.21.11, Quilt 1.21.1, NeoForge 1.21.11 ve Forge 1.20.1 üzerinde görüldü. Son yayın 0.3.1 (elde de 3 boyutlu tabak) 2026-12-24'te GitHub'a (ilk etiket ve sürüm sayfası `v0.3.1`) ve 31'er dosyayla Modrinth ile CurseForge'a gitti. 0.3.0 (Türk mutfağı ve gerçek sofra) 2026-12-24'te GitHub'a ve 31'er dosyayla Modrinth ile CurseForge'a gitti, iki sayfanın metni de yenilendi. 0.2.0 (Türk sofrası) 2026-12-23'te GitHub'a ve 31'er dosyayla Modrinth ile CurseForge'a gitti. 0.1.1 (Fabric API gerekmez) 2026-12-23'te GitHub'a, 16 Fabric ve Quilt dosyasıyla Modrinth ve CurseForge'a gitti. İki mağazada 140'ar dosya var. CurseForge sayfası moderatör onayı bekliyor, Modrinth sayfası liste dışı
 - **Biten aşama:** 6 / 6, plan tamamlandı
-- **Sıradaki:** mağaza onayları, sonra yeni sürüm (Yayın bölümü), kullanıcının kararını bekler. Sonraki sürümlere kalanlar: üçüncü şahısta sofra, ilerlemeler ve JEI, shader eşlemesi, 26.x ve gerçek çok oyunculu deneme
+- **Sıradaki:** mağaza onayları, sonra yeni sürüm (Yayın bölümü), kullanıcının kararını bekler. Sonraki sürümlere kalanlar: JEI, 26.x ve gerçek çok oyunculu deneme
 
 ## Aşamalar
 
@@ -23,15 +23,15 @@ Bu dosya şu anki gerçeği anlatır. Neden böyle olduğu ve nasıl devam edile
 
 | Yer | Görev |
 |---|---|
-| `common/src/main/java/woldan/chloris/core` | oyunu bilmeyen saf mantık: `Flora` (bitki tablosu), `WildFlora` (nerede, ne sıklıkta), `TrapPhase`, `PlantRules`, `Insect` (böcek tablosu), `Pollination`, `WormRules`, `WormLedger`, `SoilCode`, `Crop` (ekin tablosu), `Dish` (yiyecek tablosu), `Comfort` (etkiler), `BiteStyle` ve `EatingCurve` (yeme eğrileri), `Serving` (hangi yiyecek çatal, kaşık, ekmek, el, çay bardağı, bakır tas), `KitchenRules` (sofra, fırın, semaver ve cezvenin sayıları), `MealCurve` (çatalın yolu), `Lump` (yiyeceğin 3 boyutlu gövdesi), `ChlorisUpdateChecker`, ayarlar |
+| `common/src/main/java/woldan/chloris/core` | oyunu bilmeyen saf mantık: `Flora` (bitki tablosu), `WildFlora` (nerede, ne sıklıkta), `TrapPhase`, `PlantRules`, `Insect` (böcek tablosu), `Pollination`, `WormRules`, `WormLedger`, `SoilCode`, `Crop` (ekin tablosu), `Dish` (yiyecek tablosu), `Comfort` (etkiler), `BiteStyle` ve `EatingCurve` (yeme eğrileri), `Serving` (hangi yiyecek çatal, kaşık, ekmek, el, çay bardağı, bakır tas), `KitchenRules` (sofra, fırın, semaver ve cezvenin sayıları), `MealCurve` (çatalın yolu), `Mesh` (bir kez kurulan katı çizim), `Tile` (`entity/table` resminde neyin nerede durduğu), `Tableware` (tabak, kâse, bardak, çatal), `Dishes` (43 yiyeceğin kendi şekli), `SoftFood` (başka her yiyeceğin resminden yumuşak gövde), `Portion` (bir yiyeceğin tabakta, elde, çatalda ve uzaktaki hâli), `Tone` (renkler), `TableArms` (dışarıdan görünen oyuncunun kolları ve tabağı), `Guide` (hangi eşyaya ve bloğa hangi açıklama), `Dial` (ayar ekranındaki sürgü), `ChlorisUpdateChecker`, ayarlar |
 | `common/src/main/java/woldan/chloris/block` | bitki sınıfları ve ortak efektleri, mutfak: `KitchenBlock`, `SofraBlock`, `StoneOvenBlock`, `SamovarBlock`, `CezveBlock` |
 | `common/src/main/java/woldan/chloris/world` | `WildFloraFeature` (yabani bitkiler), `WormSoil`, `PollinationWork`, `InsectLife`, hepsini `ChlorisWorld.tick` çalıştırır. `Brewing` demleme standının tarifleri |
 | `common/src/main/java/woldan/chloris/entity`, `item` | böcekler, solucan, toprak işareti, `LaidTable` (sofradaki ve fırındaki dört tabak); ağ, böcek ve solucan eşyaları |
-| `common/src/main/java/woldan/chloris/mixin` | oyuna 8 küçük kanca: dünya tiki, tarla nemi, blok kırma, çapa, kompost, düşen eşya, arı, demleme. `mixin/client` 6 kanca: el, sofra, model, bakış, kırıntı, istemci tiki |
-| `common/src/main/java/woldan/chloris/platform` | `ChlorisPlatform` (yükleyici farkı), `ChlorisVersionBridge`, `PlantBlock`, `InsectBase`, `WormStore`, `WorldRules` (sürüm farkı), `client/Pen` ve `client/SmallRenderer` (çizim farkı), `client/ChatLine` (sohbet satırı) |
+| `common/src/main/java/woldan/chloris/mixin` | oyuna 8 küçük kanca: dünya tiki, tarla nemi, blok kırma, çapa, kompost, düşen eşya, arı, demleme. `mixin/client` 9 kanca: el, sofra, model, modelin elindeki eşya, bakış, kırıntı, istemci tiki, eşya açıklaması, seçenekler ekranı |
+| `common/src/main/java/woldan/chloris/platform` | `ChlorisPlatform` (yükleyici farkı), `ChlorisVersionBridge`, `PlantBlock`, `InsectBase`, `WormStore`, `WorldRules` (sürüm farkı), `client/Pen` ve `client/SmallRenderer` (çizim farkı), `client/ChatLine` (sohbet satırı), `client/SettingsScreen` (ayar ekranı), `GardenTab` (gelişim verme) |
 | `common/src/main/java/woldan/chloris/registry` | kayıt çekirdeği, bloklar, eşyalar, sesler, etiketler, sekme |
-| `common/src/main/java/woldan/chloris/client` | yalnızca istemci: `EatingEngine` (ısırık anı, kırıntı, su, buhar, ses), `EatingHand` (el, kol ve bakış), `MealTable` (birinci şahısta sofra), `LaidTableRenderer` (yerdeki sofranın tabakları), `UpdateNotice` (yeni sürüm satırı) |
-| `common/src/main/java/woldan/chloris/compat` | `Neighbors`: NeptuneAudio ve NeptuneWater var mı |
+| `common/src/main/java/woldan/chloris/client` | yalnızca istemci: `EatingEngine` (ısırık anı, kırıntı, su, buhar, ses), `EatingHand` (el, kol ve bakış), `MealTable` (sofra ne zaman görünür, hangi yiyecek), `MealScene` (tabak, çatal, bardak ve kolların yeri, oyunu tanımaz), `OutsideMeal` (öteki oyuncuların elindeki tabak), `GuideLines` (eşya adının altındaki satırlar), `KitchenHint` (mutfakta sıradaki adım), `LaidTableRenderer` (yerdeki sofranın tabakları), `UpdateNotice` (yeni sürüm satırı) |
+| `common/src/main/java/woldan/chloris/compat` | `Neighbors`: NeptuneAudio ve NeptuneWater var mı, shader paketi açık mı |
 | `common/src/main/resources` | `generate_chloris_assets.py` üretir, elle değiştirilmez |
 | `fabric`, `neoforge`, `forge` | giriş sınıfı, platform sınıfı, yükleyicinin bilgi dosyası. `fabric` ayrıca `FabricPack` (jar'daki dosyalar), `FabricBiomes` (yabani bitkiler) ve 9 mixin |
 | `quilt` | yalnızca `quilt.mod.json`, kod Fabric'inkidir |
@@ -49,8 +49,8 @@ Bu dosya şu anki gerçeği anlatır. Neden böyle olduğu ve nasıl devam edile
 | `tools/smoke.py [hedef...]` | her hedefte sunucuyu açar, kaydı günlükten okur |
 | `tools/smoke.py --probe [hedef...]` | NeoForge ve Forge sunucusunda `Probe.java`, `LifeProbe.java`, `FoodProbe.java` ve `TableProbe.java` ile bitkileri, böcekleri, solucanı, ekinleri, yiyecekleri, etkileri ve mutfağı dener |
 | `tools/smoke.py --wild neoforge-...` | aynısı, ayrıca 16 yaşam alanında yeni bölge ürettirip bitkileri sayar |
-| `tools/generate_chloris_assets.py [--check]` | bütün kaynaklar: `floraart.py` ve `insectart.py` çizimler, `floramodels.py` modeller, `floradata.py` adlar, etiketler, tarifler, ganimet, dünya. Yiyecek ve tarla için `foodart.py` ve `fooddata.py`, mutfak blokları için `kitchenart.py` |
-| `tools/validate_chloris_assets.py [--selftest]` | kaydı Java kodundan okur; çizim, model, blok durumu, ganimet, etiket, tarif, ses veya çevirisi eksik olan her şeyi yazar ve hata koduyla çıkar. `--selftest` bir kopyayı 26 yerinden bozup hepsinin yakalandığını gösterir |
+| `tools/generate_chloris_assets.py [--check]` | bütün kaynaklar: `floraart.py` ve `insectart.py` çizimler, `floramodels.py` modeller, `floradata.py` adlar, etiketler, tarifler, ganimet, dünya. Yiyecek ve tarla için `foodart.py` ve `fooddata.py`, gelişimler, açıklamalar ve ayar adları için `guidedata.py`, mutfak blokları için `kitchenart.py`, sofranın çini, maden ve yiyecek dokuları için `tableart.py` |
+| `tools/validate_chloris_assets.py [--selftest]` | kaydı Java kodundan okur; çizim, model, blok durumu, ganimet, etiket, tarif, ses veya çevirisi eksik olan her şeyi yazar ve hata koduyla çıkar. `--selftest` bir kopyayı 35 yerinden bozup hepsinin yakalandığını gösterir |
 | `tools/shadercompat.py <shader klasörü> [--write]` | eşlemeyi shader'ın `block.properties` dosyasına ekler |
 | `tools/publish_release.py [--publish]` | varsayılanı deneme çalışması, hiçbir şey göndermez. `--build` önce derler ve denetler, `--check --tag v0.1.0` sürümü karşılaştırır |
 | `gradlew test` | birim testleri |
@@ -164,8 +164,9 @@ Yiyen oyuncuya tokluk, etki ve geri kalan kap sunucuda verilir. Oyunun ve başka
 
 ## Yeme ve içme animasyonu
 
-- **Sofra (0.2.0):** birinci şahısta `HandTableMixin` oyunun eli yerine `MealTable` çizer. Tabak ya da kâse, yiyeceğin resminden şişirilen gövde (`Lump`), çatal, kaşık, ekmek, ince belli bardak ve oyuncunun iki kolu. Yalnızca görüntü, sunucu bilmez. Üçüncü şahıs eskisi gibi. `eating.turkishTable` kapatır
-- **Elde tabak (0.3.1):** `MealTable.carry` aynı sahneyi yemeden önce elin yerinde çizer, `MealCurve.Move` değerleri 0 olduğu için yemeye başlayınca sıçrama olmaz. Yarıda bırakılan yemek 0,25 saniyede ele döner. Ekilen ya da konan yiyecekler (patates gibi) tabakla gösterilmez, havuç gibi elle yenenler gösterilir. Yalnızca birinci şahıs. `eating.carriedDish` kapatır
+- **Sofra (0.2.0):** birinci şahısta `HandTableMixin` oyunun eli yerine `MealTable` çizer. Tabak ya da kâse, yiyeceğin resminden şişirilen gövde (`Lump`), çatal, kaşık, ekmek, ince belli bardak ve oyuncunun iki kolu. Yalnızca görüntü, sunucu bilmez. `eating.turkishTable` kapatır
+- **Elde tabak (0.3.1):** `MealTable.carry` aynı sahneyi yemeden önce elin yerinde çizer, `MealCurve.Move` değerleri 0 olduğu için yemeye başlayınca sıçrama olmaz. Yarıda bırakılan yemek 0,25 saniyede ele döner. Ekilen ya da konan yiyecekler (patates gibi) tabakla gösterilmez, havuç gibi elle yenenler gösterilir. `eating.carriedDish` kapatır
+- **Dışarıdan (0.4.0):** `HumanoidModelMixin` kolları `OutsideMeal.pose` ile yerleştirir, `ItemInHandLayerMixin` düz resmin yerine tabağı çizer. İkisi de aynı `TableArms.Stance` değerini kullanır, bu yüzden el tabaktan ayrılmaz. Kol bükülmez, el omuzdan hep 10 piksel ötededir. 12 bloğa kadar ayrıntılı, 48 bloğa kadar sade şekil, daha uzakta oyunun resmi. Yüzen, süzülen ve uyuyan oyuncuda, yay ya da dürbün kullanırken oyunun pozu kalır. `eating.outsideDish` kapatır
 - **Kural:** `Serving` yalnızca addan karar verir, son bilinen sözcük kazanır. Şişe, iksir ve süt eski görünümünde kalır
 - **Seçim:** Chloris yiyeceği tablodan, diğerleri `chloris:eating/<biçim>` etiketinden, etiket yoksa adından (`BiteStyle.guess`). Sunucuda Chloris olmasa da çalışır
 - **Kâsedeki Chloris yemeği** resminden değil, `Dish` içindeki iki renginden boyanır, çünkü kâselerin sırı çok renkli. Soğuk içecekler (`ayran`, `kefir`, `limonata`) bakır tasta gelir
@@ -191,9 +192,16 @@ Yiyen oyuncuya tokluk, etki ve geri kalan kap sunucuda verilir. Oyunun ve başka
 - `ChlorisVersionBridge`: `key`, `path`, `registry`, `item`, `blockItem`, `block`, `tag`, `sound`, `dust`, `entity`, `covers`, `plant`, `food`, `waterBottle`, `isWaterBottle`, `hasDays`, `offset`
 - `PlantBlock`: bitkiler `brushed`, `touched`, `reshaped`, `canGrow`, `grow` kancalarını doldurur
 - `ChlorisPlatform`: `name`, `configDir`, `isLoaded`, `isClient`, `tab`, `pot`, `burns`, `compost`
-- `ChlorisConfig.COMMON` ve `CLIENT`: gruplar `Worldgen`, `Worms`, `Carnivorous`, `Breeding`, `Insects`, `Table`, `Eating`, `Ambience`, `Updates`. Birbirine bağlı sayılar `digestTicks` ve `fertileTicks` ile okunur
+- `ChlorisConfig.COMMON` ve `CLIENT`: gruplar `Worldgen`, `Worms`, `Carnivorous`, `Breeding`, `Insects`, `Table`, `Eating`, `Ambience`, `Hints`, `Updates`. Ayar ekranı `ConfigFile.groups()` listesinden kurulur, yeni ayar için yalnızca `tools/guidedata.py` içine ad ve açıklama gerekir. Birbirine bağlı sayılar `digestTicks` ve `fertileTicks` ile okunur
 
 `Worldgen`, `Worms`, `Carnivorous`, `Breeding`, `Insects`, `Eating`, `Ambience` ve `Updates` gruplarının hepsi çalışır.
+
+## Yol gösterme (0.4.0)
+
+- **Gelişimler:** `data/chloris/advancement/garden`, 36 kayıt, `tools/guidedata.py` üretir. Oyunun tetikleyicisi olmayanları (`minecraft:impossible`) `GardenTab.done` verir. Eski sürümlerin biçimine `buildmod.older()` çevirir
+- **Eşya satırları:** `Guide.about` hangi satırların geldiğini söyler, `GuideLines` 200 piksele böler ve saklar. Melezler `Pollination`, yetişme yeri `WildFlora` tablosundan çıkar. `guide.itemLines` kapatır
+- **Mutfak ipuçları:** bakış 8 tik sabit kalınca eşya çubuğunun üstünde yazar, aynı adım bir oturumda en çok 4 kez. `guide.nextStep` kapatır
+- **Ayar ekranı:** oyunun seçeneklerinde sağ üstte, Forge ve NeoForge'da ayrıca mod listesinde. Dünya ayarları kendi dünyanda geçerlidir, sunucuda sunucunun dosyası karar verir
 
 ## Güncelleme denetleyicisi
 
@@ -231,6 +239,15 @@ Yiyen oyuncuya tokluk, etki ve geri kalan kap sunucuda verilir. Oyunun ve başka
 17. Yiyecek tarifi yemekten sonra kalan kadar fincan, şişe ve kâse ister, üretici bunu denetler
 
 ## Doğrulama
+
+2026-12-26, 0.4.0 (yol gösterme ve dışarıdan görünüş, çalışma ağacı `ChlorisGuide` içinde):
+
+- 31 / 31 jar derlendi, `checkmod.py` temiz, birim testleri (266), varlık denetçisi ve `--selftest` 35 / 35 temiz
+- Gerçek istemci, gizli masaüstünde: dışarıdan görünen tabak 8 Fabric derlemesinin hepsinde ve Quilt 1.20.1'de. Ayar ekranı, gelişimler, eşya satırları ve ipuçları Fabric 1.21.11 ve 1.20.1'de
+- Birleşmiş kaynaktan son derleme: 31 jar, `checkmod.py` temiz, sunucu 31 / 31, `--probe` 15 / 15. İlk sunucu turunda 6 Fabric hedefi düştü (iki sürümlük deneme derlemesi diğer Fabric projelerini Gradle'dan çıkarmıştı), tam Fabric derlemesinden sonra 8 / 8
+- Ayar düğmesi NeoForge 1.21.11 ve Forge 1.20.1 istemcisinde de açılıyor. Dışarıdan görünüş Neptune Shader ile Fabric 1.21.1'de görüldü
+- Galeri resimleri: `build/galeri` (8 adet, 1920 x 1080, hepsi 1 MB altında)
+- Denenmedi: gerçek iki oyuncu, 1.21.11 ve 1.20.1 dışındaki NeoForge ve Forge istemcileri
 
 2026-12-24, 0.3.1 (elde de 3 boyutlu tabak):
 

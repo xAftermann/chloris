@@ -1,0 +1,51 @@
+{
+  "parent": "chloris:garden/root",
+  "display": {
+    "icon": {
+      "id": "chloris:strawberry"
+    },
+    "title": {
+      "translate": "advancements.chloris.crop.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.crop.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:strawberry",
+              "chloris:blueberry",
+              "chloris:blackberry",
+              "chloris:sweet_fig",
+              "chloris:sun_tomato",
+              "chloris:lotus_root",
+              "chloris:vanilla_pod",
+              "chloris:dragonfruit",
+              "chloris:starfruit",
+              "chloris:lentils",
+              "chloris:chickpeas",
+              "chloris:red_pepper",
+              "chloris:onion",
+              "chloris:fresh_mint",
+              "chloris:sesame",
+              "chloris:tea_leaves",
+              "chloris:coffee_beans",
+              "chloris:pistachio",
+              "chloris:sweet_fig_seeds",
+              "chloris:sun_tomato_seeds",
+              "chloris:dragonfruit_seeds",
+              "chloris:starfruit_seeds",
+              "chloris:red_pepper_seeds"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

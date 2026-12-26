@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import woldan.chloris.core.KitchenRules;
 import woldan.chloris.entity.LaidTable;
+import woldan.chloris.platform.GardenTab;
 import woldan.chloris.registry.ChlorisSounds;
 import woldan.chloris.registry.ChlorisTags;
 
@@ -56,6 +57,7 @@ public final class StoneOvenBlock extends KitchenBlock {
                 server.scheduleTick(pos, this, KitchenRules.FIRE);
                 PlantEffects.take(player, stack);
                 PlantEffects.play(level, pos, ChlorisSounds.KITCHEN_FIRE.get(), 1.0F, 0.9F);
+                GardenTab.done(player, "oven");
             }
             // A second log must not be built against the hot oven by mistake
             return !player.isSecondaryUseActive();
@@ -74,7 +76,11 @@ public final class StoneOvenBlock extends KitchenBlock {
         }
         int ready = table.ready(!lit || player.isSecondaryUseActive());
         if (ready >= 0 && level instanceof ServerLevel) {
+            boolean done = LaidTable.baked(table.plate(ready)).isEmpty();
             table.back(player, ready);
+            if (done) {
+                GardenTab.done(player, "baked");
+            }
         }
         return ready >= 0;
     }

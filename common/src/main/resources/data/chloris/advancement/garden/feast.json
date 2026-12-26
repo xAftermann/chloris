@@ -1,0 +1,140 @@
+{
+  "parent": "chloris:garden/sofra",
+  "display": {
+    "icon": {
+      "id": "chloris:lentil_soup"
+    },
+    "title": {
+      "translate": "advancements.chloris.feast.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.feast.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "lentil_soup": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "chloris:lentil_soup"
+          ]
+        }
+      }
+    },
+    "menemen": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "chloris:menemen"
+          ]
+        }
+      }
+    },
+    "manti": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "chloris:manti"
+          ]
+        }
+      }
+    },
+    "bulgur_pilaf": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "chloris:bulgur_pilaf"
+          ]
+        }
+      }
+    },
+    "stuffed_peppers": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "chloris:stuffed_peppers"
+          ]
+        }
+      }
+    },
+    "lahmacun": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "chloris:lahmacun"
+          ]
+        }
+      }
+    },
+    "simit": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "chloris:simit"
+          ]
+        }
+      }
+    },
+    "baklava": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "chloris:baklava"
+          ]
+        }
+      }
+    },
+    "kunefe": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "chloris:kunefe"
+          ]
+        }
+      }
+    },
+    "turkish_tea": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "chloris:turkish_tea"
+          ]
+        }
+      }
+    },
+    "turkish_coffee": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "chloris:turkish_coffee"
+          ]
+        }
+      }
+    },
+    "ayran": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "chloris:ayran"
+          ]
+        }
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "chloris:garden/trap",
+  "display": {
+    "icon": {
+      "id": "chloris:nutrient_dew"
+    },
+    "title": {
+      "translate": "advancements.chloris.leftovers.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.leftovers.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:nutrient_dew"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

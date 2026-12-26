@@ -88,12 +88,6 @@ public final class EatingEngine {
         return look(stack).colors;
     }
 
-    /** Whether the picture of a dish of Chloris shows a bowl around it. */
-    static boolean inBowl(ItemStack stack) {
-        Dish dish = UseLook.namespace(stack).equals(Chloris.ID) ? Dish.of(UseLook.path(stack)) : null;
-        return dish != null && dish.vessel == Dish.Vessel.BOWL;
-    }
-
     /** How this item is eaten or drunk, null when it is neither or when the player switched the animation off. */
     public static BiteStyle style(ItemStack stack) {
         if (stack.isEmpty() || !ChlorisConfig.Eating.ENABLED.get()) {
@@ -150,7 +144,7 @@ public final class EatingEngine {
                 // A new item of the same kind starts from the beginning again
                 before = now < before ? 0.0 : before;
                 LAST.put(player, now);
-                Serving serving = player == game.player ? MealTable.serving(player.getUseItem(), style) : null;
+                Serving serving = player == game.player || OutsideMeal.wanted(player) ? MealTable.serving(player.getUseItem(), style) : null;
                 int bites = serving == null ? style.bites() : serving.bites(style);
                 for (int i = 0; i < bites; i++) {
                     double moment = serving == null ? style.moment(i) : serving.moment(style, i);
@@ -158,7 +152,7 @@ public final class EatingEngine {
                         bite(game, player, player.getUseItem(), style, i);
                     }
                 }
-                if (serving != null && serving.tool() && serving != Serving.BREAD && MealCurve.move(serving, style, now).bites() > MealCurve.move(serving, style, before).bites()) {
+                if (serving != null && serving.tool() && !serving.bread() && MealCurve.move(serving, style, now).bites() > MealCurve.move(serving, style, before).bites()) {
                     // Steel on glaze when the fork or the spoon reaches the food
                     play(game, player, ChlorisSounds.CLINK.get(), 0.16F, 1.25F + player.getRandom().nextFloat() * 0.25F);
                 }
@@ -280,9 +274,21 @@ public final class EatingEngine {
             if (stack.isEmpty() || !look(stack).warm || random.nextDouble() > 0.24 * density) {
                 continue;
             }
-            Vec3 place = eating(player) != null && player.getUseItem() == stack ? mouth(player) : hand(game, player, arm);
+            BiteStyle style = player.getUseItem() == stack ? eating(player) : null;
+            Vec3 place = style == null ? hand(game, player, arm) : plate(game, player, stack, style) ? lap(player) : mouth(player);
             Wisp.rise(game, place.x + (random.nextDouble() - 0.5) * 0.08, place.y, place.z + (random.nextDouble() - 0.5) * 0.08, random);
         }
+    }
+
+    /** Whether the food stands on a plate before the chest of somebody seen from outside, only the fork is at the mouth. */
+    private static boolean plate(Minecraft game, Player player, ItemStack stack, BiteStyle style) {
+        Serving serving = OutsideMeal.wanted(player) && !(player == game.player && game.options.getCameraType().isFirstPerson()) ? MealTable.serving(stack, style) : null;
+        return serving != null && serving.tool();
+    }
+
+    private static Vec3 lap(Player player) {
+        double turn = Math.toRadians(player.yBodyRot);
+        return player.position().add(-Math.sin(turn) * 0.52, player.getBbHeight() * 0.66, Math.cos(turn) * 0.52);
     }
 
     /** Roughly above what a hand holds, as this client sees it. */
@@ -300,6 +306,11 @@ public final class EatingEngine {
             return player.getEyePosition().add(view.scale(0.72)).add(out).add(up.scale(-0.16));
         }
         double turn = Math.toRadians(player.yBodyRot);
+        if (OutsideMeal.wanted(player) && MealTable.carried(arm == player.getMainArm() ? player.getMainHandItem() : player.getOffhandItem()) != null) {
+            // Above the dish on the raised hand
+            return player.position().add(-Math.cos(turn) * side * 0.28 - Math.sin(turn) * 0.60, player.getBbHeight() * 0.68,
+                    -Math.sin(turn) * side * 0.28 + Math.cos(turn) * 0.60);
+        }
         return player.position().add(-Math.cos(turn) * side * 0.36 - Math.sin(turn) * 0.42, player.getBbHeight() * 0.56,
                 -Math.sin(turn) * side * 0.36 + Math.cos(turn) * 0.42);
     }

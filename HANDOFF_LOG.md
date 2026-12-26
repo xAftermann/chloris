@@ -185,11 +185,37 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 - Deneme oyununda bakıldı: Fabric 1.21.1 (sade, ayrıca oyuncunun modları ve Neptune Shader ile), Fabric 1.21.11, Quilt 1.20.1 solak.
 - Aynı gün GitHub'a (`v0.3.1` etiketi ve sürüm sayfasıyla, ilk kez), Modrinth'e ve CurseForge'a 31'er dosyayla gönderildi. Yayın aracı artık notların altına Discord adresini de yazar.
 
+## 2026-12-26, sofranın yeni görünüşü (0.4.0)
+
+- Kullanıcı "Görünüşle başla" dedi. Kapsam: saydam ince belli bardak, gerçek çini, yuvarlak kaplar, yemeklere özel şekil, sofraya sığan tabak.
+- Küp sütunlar (`Lump`) kalktı. Her şekil `Mesh` olarak bir kez kurulur ve saklanır, `Pen.draw` köşe başına nesne üretmeden basar. Şekiller oyunu tanımaz, bu yüzden oyunsuz önizlenir ve `ShapeTest` ile denetlenir (sayılar, yön, resim sınırı, yüz sayısı).
+- `Tile` satırlarını `tools/tableart.py` okur ve aynı adlı ressamı çağırır. Yeni parça iki yere birden yazılır.
+- Saydam bardak yalnızca shader kapalıyken çizilir. Shader paketleri eli karıştırmadan (blend olmadan) bastığı için saydam yüz orada dolu görünür, o durumda bardağın yalnızca çizgileri çizilir. Soru Iris, Oculus ve OptiFine'a yansımayla sorulur (`Neighbors.shaders`).
+- Oyunun saydam katmanı iki yüzü de çizer, `Pen.front` arka yüzleri kendisi atar.
+- Yuvarlak blok modelleri 16 kenarlıdır: sekiz kutu 0, 22,5, 45 ve -22,5 derece döner. Üst üste gelen kapaklar 0,004 farkla durur, yoksa titrer. Dokular 64 pikseldir ve kabı bir kez dolanır, denetçi blok resimlerinde 32 ve 64 pikseli kabul eder.
+- 1.20.1 kare olmayan ve hareketsiz resmin yalnızca ilk karesini alır, bu yüzden dokular karedir.
+- Uzak sofralar (14 blok) birkaç yüzlük sade şekille çizilir.
+- Neptune Shader 1.3.0 numarası olmayan eldeki her şeyi çıplak kol sayar ve yüz kenarlarını yuvarlar. Bardak ve tabakta bu yüzden dikey çizgiler çıkar. Düzeltme shader deposunun `shaders/program/objects.glsl` dosyasındadır, modda değil.
+- Shader'lar parlaklık basamağından kabartma üretir, bu yüzden çayın dokusunda basamak yoktur.
+- `buildmod.py` birkaç hedefle çağrılınca o yükleyicinin öteki hedefleri Gradle listesinden düşer. `smoke.py` sonra "Project not found" der, önce yükleyicinin tamamı yeniden derlenmelidir.
+
+## 2026-12-26, yol gösterme ve dışarıdan görünen tabak (0.4.0)
+
+- Kullanıcı önerilen iki işi ve küçük düzeltmeleri "Evet, başla" ile onayladı. İş iki oturuma bölündü: görünüş bir oturumda, gelişimler, açıklamalar, ayar ekranı ve dışarıdan görünüş öbüründe (`NeptuneMods/ChlorisGuide` çalışma ağacı). Commit ve yayın ayrıca sorulur.
+- Metinlerin hepsi `tools/guidedata.py` içindedir. Java tarafı yalnızca anahtar üretir, denetçi ikisini karşılaştırır.
+- `getTooltipLines` yaratıcı mod aramasında oyuncusuz çağrılır, o zaman satır eklenmez, yoksa arama açıklamaları da tarar.
+- Seçenekler ekranı 1.21'den beri geri dönünce ve boyut değişince düğmelerini saklar. Düğme bu yüzden yalnızca `init` sonunda eklenir, `repositionElements` onu taşır.
+- Dışarıdan görünüşte önce poz, sonra çizim gelir ve ikisi aynı hesabı kullanır. 1.21.2 öncesinde oyun kendi elini de aynı yöntemle (yaş 0) pozlar, orada hiçbir şey yapılmaz.
+- Deneme oyunu gizli masaüstünde açılır. Fare kancası `chloris.mixins.json` içine elle yazılmalıdır, yoksa oyun kullanıcının faresini tutar (bir kez oldu, hemen bırakıldı).
+- Bulunan eski hatalar: `table.sharedBlessing` ayar dosyasına hiç yazılmıyordu, `ambience.particleDensity` polene ve buhara etki etmiyordu.
+- Çalışma ağacı `ChlorisGuide` birleştirildi ve kaldırıldı. Gizli deneme araçları `build/guide` içinde duruyor (git dışında), yolları o ağaca göre yazılı.
+- 0.4.0 derlendi ve denendi, commit edilmedi, yayınlanmadı (kullanıcı onayı bekleniyor).
+
 ## Soğuk başlangıç
 
 1. `CHLORIS_STATE.md` ve bu dosya okunur, sonra `common/src/main/java/woldan/chloris/registry/ChlorisRegistry.java` ve `platform/ChlorisVersionBridge.java`.
 2. Araçlar: Python 3.10+, JDK 25 ve 17, internet. `gradlew test`, `python tools/buildmod.py fabric-1.21.11`, `python tools/smoke.py fabric-1.21.11`.
 3. Yeni sürüm farkı önce `ChlorisVersionBridge` içine girer. Her değişiklikten sonra `python tools/buildmod.py --check`.
-4. Altı aşama da bitti. 0.1.0, 0.1.1, 0.2.0, 0.3.0 ve 0.3.1 gönderildi, mağaza onayı bekleniyor. Yeni sürüm `CHLORIS_STATE.md` içindeki Yayın adımlarıyla, kullanıcının isteğiyle çıkar. İstekteki "Planter Box" hiçbir yerde tanımlanmadığı için yapılmadı. Neptune Shader eşlemesi `tools/shadercompat.py` ile eklenmeyi bekler.
+4. Altı aşama da bitti. 0.1.0, 0.1.1, 0.2.0, 0.3.0 ve 0.3.1 gönderildi, mağaza onayı bekleniyor. Yeni sürüm `CHLORIS_STATE.md` içindeki Yayın adımlarıyla, kullanıcının isteğiyle çıkar. İstekteki "Planter Box" hiçbir yerde tanımlanmadığı için yapılmadı. Neptune Shader 1.3.0 eşlemeyi içerir, 0.3.0 ile gelen 9 ekin shader deposunun çalışma ağacında duruyor, sonraki sürümüyle çıkar (`tools/shadercompat.py`).
 5. Her sürümden önce bütün hedefler derlenir, `validate_chloris_assets.py`, `checkmod.py`, `smoke.py` ve `smoke.py --probe` çalışır, iki dosya güncellenir.
 6. Commit ve push yalnızca kullanıcı isteyince, yalnızca xAftermann adıyla, başka bir ad veya imza eklenmeden.

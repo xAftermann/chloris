@@ -8,6 +8,7 @@ INVARIANT: written for the newest version only. tools/buildmod.py changes folder
 INVARIANT: blocks, items and biomes that only some versions or loaders have are optional entries.
 """
 import fooddata
+import guidedata
 import kitchenart
 
 # English and Turkish name, dye and how many of it
@@ -161,7 +162,7 @@ HABITATS = {
 }
 
 
-def names(plants):
+def names(plants, insects, crops):
     """Both languages: key to (English, Turkish)."""
     result = {"itemGroup.chloris.garden": ("Chloris", "Chloris"),
               "chloris.update.available": ("A new version is out: %s", "Yeni sürüm çıktı: %s")}
@@ -176,6 +177,7 @@ def names(plants):
             result[f"block.chloris.potted_{path}"] = (f"Potted {english}", f"Saksıda {turkish}")
     result.update(fooddata.names())
     result.update(kitchenart.names())
+    result.update(guidedata.names([path for path, _, _ in plants], insects, crops))
     result.update({f"subtitles.chloris.{event}": (english, turkish) for event, (english, turkish, _) in (SOUNDS | fooddata.SOUNDS).items()})
     return result
 
@@ -373,6 +375,7 @@ def data(plants, insects, crops, dishes):
     for name, recipe, item in recipes(plants):
         yield f"chloris/recipe/{name}.json", recipe
         yield f"chloris/advancement/recipes/{name}.json", unlock("chloris:" + name, item)
+    yield from guidedata.data([path for path, _, _ in plants], insects, crops)
     yield "chloris/worldgen/configured_feature/wild_flora.json", {"type": "chloris:wild_flora", "config": {}}
     yield "chloris/worldgen/placed_feature/wild_flora.json", {"feature": "chloris:wild_flora", "placement": []}
     for loader in ("neoforge", "forge"):

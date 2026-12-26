@@ -37,6 +37,10 @@ WANTED_TAGS = ("minecraft/tags/block/flowers", "minecraft/tags/block/small_flowe
                "c/tags/item/foods/soup", "c/tags/item/drinks")
 
 
+GARDEN = "data/chloris/advancement/garden/"
+# Triggers that read the same in every version Chloris is made for
+TRIGGERS = {"minecraft:" + name for name in ("tick", "impossible", "inventory_changed", "consume_item", "placed_block", "effects_changed")}
+
 # Blocks that are no plants, the shader treats them like any other block
 HOUSE = {"insect_jar", "sofra", "stone_oven", "samovar", "cezve"}
 
@@ -71,6 +75,9 @@ class Registered:
         entities = source("registry/ChlorisEntities.java")
         self.entities = set(re.findall(r'\badd\("([a-z_]+)",', entities))
         self.keys = set(re.findall(r'translatable\("([\w.]+)"', "".join(p.read_text(encoding="utf-8") for p in JAVA.rglob("*.java"))))
+        self.keys |= self.told(source, crops)
+        # Advancements the code hands out by itself
+        self.given = set(re.findall(r'GardenTab\.done\([^;]*?"([a-z]+)"\)', "".join(p.read_text(encoding="utf-8") for p in JAVA.rglob("*.java"))))
         self.tags = set()
         for path in JAVA.rglob("*.java"):
             for kind, name in re.findall(r'\.tag\(Registries\.([A-Z_]+), "([a-z_/]+)"\)', path.read_text(encoding="utf-8")):
@@ -83,6 +90,22 @@ class Registered:
         # A texture of an entity is named after its insect or stands as a word in the code that draws it
         words = set(re.findall(r'"([a-z_]+)"', "".join(p.read_text(encoding="utf-8") for f in ("client", "platform/client") for p in (JAVA / f).glob("*.java"))))
         self.entity_textures = set(self.insects) | (words & {"earthworm", "worm_soil", "table"})
+
+
+    def told(self, source, crops):
+        """The keys of the hints and the settings. Those that end in a dot are put together in core/Guide.java."""
+        code = "".join(path.read_text(encoding="utf-8") for path in JAVA.rglob("*.java"))
+        found = set(re.findall(r'"((?:guide|options)\.chloris\.[a-z.]*[a-z])"', code))
+        block = re.search(r"TOLD = Set\.of\((.*?)\);", source("core/Guide.java"), re.S)
+        self.told_items = set(re.findall(r'"([a-z_]+)"', block[1]))
+        found |= {f"guide.chloris.item.{path}" for path in self.told_items}
+        found |= {f"guide.chloris.sow.{kind}" for kind in ("field", "desert", "water")}
+        found |= {f"guide.chloris.habitat.{h.lower()}" for h in re.findall(r"Habitat\.([A-Z_]+), Group", source("core/WildFlora.java"))}
+        found |= {f"guide.chloris.effect.{c.lower()}" for c in re.findall(r", Comfort\.([A-Z_]+), ", source("core/Dish.java"))}
+        for group, name in re.findall(r'\.(?:flag|number|whole)\("(\w+)\.(\w+)"', source("core/ChlorisConfig.java")) \
+                + [("worldgen", name) for name in re.findall(r'= weight\("(\w+)"\)', source("core/ChlorisConfig.java"))]:
+            found |= {f"options.chloris.{group}", f"options.chloris.{group}.{name}", f"options.chloris.{group}.{name}.tip"}
+        return found
 
 
 def picture(data):
@@ -180,6 +203,8 @@ class Check:
             if name.endswith("/icon.png"):
                 if wide != high or wide < 64:
                     self.bad(name, f"is {wide} by {high}")
+            elif "/block/" in name and wide in (32, 64) and high == wide:
+                pass  # Finer pictures that go around a round thing or lie on a tray
             elif "/entity/" not in name and (wide != wanted or high % wanted):
                 self.bad(name, f"is {wide} by {high}")
             frames = high // wide if "/entity/" not in name else 1
@@ -320,6 +345,11 @@ class Check:
                         and f"assets/chloris/sounds/{layer['name'][8:]}.ogg" not in self.files:
                     self.bad(f"sound {event}", f"plays the missing file {layer['name']}")
             wanted.add(data.get("subtitle", f"subtitles.chloris.{event}"))
+        for name, data in self.json.items():
+            if name.startswith(GARDEN):
+                wanted |= {data.get("display", {}).get(part, {}).get("translate", f"{part} of {name}") for part in ("title", "description")}
+        for path in sorted(reg.told_items - reg.items):
+            self.bad("core/Guide.java", f"tells about {path}, which is no item")
         books = {}
         for language in LANGUAGES:
             books[language] = book = self.need(f"assets/chloris/lang/{language}.json", "languages") or {}
@@ -443,6 +473,47 @@ class Check:
                     if f"data/chloris/recipe/{recipe.split(':')[1]}.json" not in self.files:
                         self.bad(name, f"unlocks the missing recipe {recipe}")
 
+    def garden(self):
+        """The advancement tab: one root, no loose ends, and nothing waits for a call that is not there."""
+        reg = self.there
+        entries = {name[len(GARDEN):-5]: data for name, data in self.json.items() if name.startswith(GARDEN)}
+        roots, waiting = [entry for entry, data in entries.items() if "parent" not in data], set()
+        if len(roots) != 1:
+            self.bad(GARDEN, f"has {len(roots)} roots")
+        for entry, data in entries.items():
+            where, seen, at = GARDEN + entry, set(), entry
+            while at in entries and at not in seen:
+                seen.add(at)
+                at = entries[at].get("parent", "").removeprefix("chloris:garden/")
+            if at:
+                self.bad(where, f"goes round in circles at {at}" if at in seen else f"hangs on the missing {at}")
+            icon = data.get("display", {}).get("icon", {}).get("id")
+            self.ours(reg.items, icon or "", where)
+            criteria = data.get("criteria", {})
+            if not criteria:
+                self.bad(where, "waits for nothing")
+            for need in data.get("requirements", [list(criteria)]):
+                for name in need:
+                    if name not in criteria:
+                        self.bad(where, f"asks for the unknown criterion {name}")
+            for name, rule in criteria.items():
+                if rule.get("trigger") not in TRIGGERS:
+                    self.bad(where, f"waits for the unknown trigger {rule.get('trigger')}")
+                if rule.get("trigger") == "minecraft:impossible":
+                    waiting.add(entry)
+                    if name != "done":
+                        self.bad(where, "waits for the code under another name than done")
+                for part in self.inside(rule):
+                    for item in part["items"] if isinstance(part.get("items"), list) else ():
+                        if isinstance(item, str):
+                            self.ours(reg.items, item, where)
+                    if "block" in part:
+                        self.ours(reg.blocks, part["block"], where)
+                    for effect in part.get("effects", ()):
+                        self.ours(reg.effects, effect, where)
+        for entry in sorted(waiting ^ reg.given):
+            self.bad(GARDEN + entry, "is never given by the code" if entry in waiting else "is given by the code but does not wait for it")
+
     def shader(self, text):
         listed = re.findall(r"chloris:([a-z_0-9]+)", text)
         for block in sorted(set(listed) - self.there.blocks):
@@ -451,7 +522,7 @@ class Check:
             self.bad(COMPAT.name, f"does not know {block}")
 
     def run(self, shader):
-        for step in (self.pictures, self.looks, self.words, self.tags, self.drops, self.recipes):
+        for step in (self.pictures, self.looks, self.words, self.tags, self.drops, self.recipes, self.garden):
             step()
         self.shader(shader)
         return sorted(set(self.problems))
@@ -499,6 +570,15 @@ def selftest(there):
         ("data/minecraft/tags/block/bee_growables.json", swap("chloris:fig_bush", "chloris:fig_tree"), "chloris:fig_tree"),
         ("data/c/tags/item/foods/berry.json", lambda raw: b'{"values": []}', "is empty"),
         (data + "tags/block/lures.json", lambda raw: raw[:20], "cannot be read"),
+        (assets + "lang/tr_tr.json", swap('"guide.chloris.item.earthworm"', '"guide.chloris.item.worm"'), "has no guide.chloris.item.earthworm"),
+        (assets + "lang/en_us.json", swap('"options.chloris.worms.enabled.tip"', '"options.chloris.worms.enabled.tips"'), "has no options.chloris.worms.enabled.tip"),
+        (assets + "lang/en_us.json", swap('"advancements.chloris.tea.title"', '"advancements.chloris.tee.title"'), "has no advancements.chloris.tea.title"),
+        (data + "advancement/garden/sofra.json", None, "hangs on the missing sofra"),
+        (data + "advancement/garden/sofra.json", swap("garden/root", "garden/tea"), "goes round in circles"),
+        (data + "advancement/garden/tea.json", swap("minecraft:impossible", "minecraft:tick"), "does not wait for it"),
+        (data + "advancement/garden/moonbloom.json", swap("minecraft:inventory_changed", "minecraft:impossible"), "another name than done"),
+        (data + "advancement/garden/gildedlotus.json", swap('"chloris:gilded_lotus"', '"chloris:gold_lotus"'), "chloris:gold_lotus"),
+        (data + "advancement/garden/hybrids.json", swap('"has"\n', '"had"\n'), "unknown criterion had"),
     )
     shader, missed = COMPAT.read_text(encoding="utf-8"), []
     with tempfile.TemporaryDirectory() as folder:

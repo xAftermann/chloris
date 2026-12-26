@@ -1,0 +1,29 @@
+{
+  "parent": "chloris:garden/crop",
+  "display": {
+    "icon": {
+      "id": "chloris:earthworm"
+    },
+    "title": {
+      "translate": "advancements.chloris.earthworm.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.earthworm.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:earthworm"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

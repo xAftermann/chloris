@@ -1,0 +1,41 @@
+{
+  "parent": "chloris:garden/flower",
+  "display": {
+    "icon": {
+      "id": "chloris:blue_hydrangea"
+    },
+    "title": {
+      "translate": "advancements.chloris.hydrangeas.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.hydrangeas.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "blue_hydrangea": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:blue_hydrangea"
+            ]
+          }
+        ]
+      }
+    },
+    "pink_hydrangea": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:pink_hydrangea"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

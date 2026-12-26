@@ -38,6 +38,7 @@ public final class ChlorisFabricClient implements ClientModInitializer {
             }
         });
         layer(ChlorisBlocks.INSECT_JAR.get(), false);
+        layer(ChlorisBlocks.SOFRA.get(), false);
         for (Crop crop : Crop.values()) {
             layer(ChlorisCrops.block(crop), false);
         }

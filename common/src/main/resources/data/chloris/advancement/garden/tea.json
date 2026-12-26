@@ -1,0 +1,20 @@
+{
+  "parent": "chloris:garden/samovar",
+  "display": {
+    "icon": {
+      "id": "chloris:turkish_tea"
+    },
+    "title": {
+      "translate": "advancements.chloris.tea.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.tea.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

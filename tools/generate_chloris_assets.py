@@ -3,7 +3,7 @@
 # Copyright 2026. All rights reserved.
 """Writes every texture, model, sound list, tag, drop, recipe and language file of Chloris into common/src/main/resources.
 
-In: the lists in core/Flora.java and core/Insect.java, floraart.py and insectart.py for pictures, floramodels.py for shapes, floradata.py for the rest.
+In: the lists in core/Flora.java, core/Insect.java and core/Tile.java, floraart.py and insectart.py for pictures, floramodels.py for shapes, floradata.py for the rest.
 Out: PNG and JSON files and the list for Neptune Shader, byte for byte the same on every run. Generated files that are no longer needed are removed.
 INVARIANT: only the standard library, no Pillow, so GitHub Actions needs nothing installed.
 INVARIANT: generated files are never edited by hand, the next run would undo it.
@@ -26,12 +26,13 @@ import foodart
 import fooddata
 import insectart
 import kitchenart
+import tableart
 
 ROOT = Path(__file__).resolve().parent.parent
 MAIN = ROOT / "common" / "src" / "main"
 RESOURCES = MAIN / "resources"
 FLORA = MAIN / "java" / "woldan" / "chloris" / "core" / "Flora.java"
-INSECT, CROP, DISH = (FLORA.with_name(name + ".java") for name in ("Insect", "Crop", "Dish"))
+INSECT, CROP, DISH, TILE = (FLORA.with_name(name + ".java") for name in ("Insect", "Crop", "Dish", "Tile"))
 
 # One letter is one pixel, a dot is empty
 PALETTES = {
@@ -150,7 +151,7 @@ def files():
         yield f"assets/chloris/textures/{name}.png", png([row for frame in frames for row in frame])
         if ticks:
             yield f"assets/chloris/textures/{name}.png.mcmeta", text({"animation": {"frametime": ticks, "interpolate": True}})
-    for name, frames, ticks in (*foodart.pictures(), *kitchenart.pictures()):
+    for name, frames, ticks in (*foodart.pictures(), *kitchenart.pictures(), *tableart.pictures(TILE.read_text(encoding="utf-8"))):
         yield f"assets/chloris/textures/{name}.png", png([row for frame in frames for row in frame])
         if ticks:
             yield f"assets/chloris/textures/{name}.png.mcmeta", text({"animation": {"frametime": ticks}})
@@ -169,7 +170,7 @@ def files():
         yield f"assets/chloris/items/{item}.json", text({"model": {"type": "minecraft:model", "model": f"chloris:item/{item}"}})
     for name, data in floramodels.models(flora):
         yield f"assets/chloris/{name}", text(data)
-    names = sorted(floradata.names(flora).items())
+    names = sorted(floradata.names(flora, [path for path, _ in small], crops()).items())
     for i, language in enumerate(("en_us", "tr_tr")):
         yield f"assets/chloris/lang/{language}.json", text({key: both[i] for key, both in names})
     yield "assets/chloris/sounds.json", text(floradata.sounds())

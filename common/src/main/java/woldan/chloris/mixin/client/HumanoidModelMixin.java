@@ -44,6 +44,10 @@ public abstract class HumanoidModelMixin {
     //? else
     //~ @Inject(method = "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V", at = @At("TAIL"))
     //~ private void chloris$eat(LivingEntity entity, float walk, float speed, float age, float yaw, float pitch, CallbackInfo info) {
+    //~     // The hand of the own player is posed at age 0, it is moved elsewhere
+    //~     if (age <= 0.0F) {
+    //~         return;
+    //~     }
     //~     HumanoidModel<?> model = (HumanoidModel<?>) (Object) this;
     //~     EatingHand.arm(model, entity, Math.min(1.0F, Math.max(0.0F, age - entity.tickCount)));
     //~     model.hat.copyFrom(model.head);

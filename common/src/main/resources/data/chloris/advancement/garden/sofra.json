@@ -1,0 +1,29 @@
+{
+  "parent": "chloris:garden/root",
+  "display": {
+    "icon": {
+      "id": "chloris:sofra"
+    },
+    "title": {
+      "translate": "advancements.chloris.sofra.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.sofra.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:sofra"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

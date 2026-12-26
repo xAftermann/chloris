@@ -44,9 +44,9 @@ class ChlorisConfigTest {
 
     @Test
     void everyGroupIsInItsFile() throws IOException {
-        assertTrue(read().keySet().containsAll(java.util.Set.of("worldgen", "worms", "carnivorous", "breeding", "insects")));
+        assertTrue(read().keySet().containsAll(java.util.Set.of("worldgen", "worms", "carnivorous", "breeding", "insects", "table")));
         JsonObject client = JsonParser.parseString(Files.readString(folder.resolve("chloris_client.json"))).getAsJsonObject();
-        assertTrue(client.keySet().containsAll(java.util.Set.of("eating", "ambience", "updates")));
+        assertTrue(client.keySet().containsAll(java.util.Set.of("eating", "ambience", "guide", "updates")));
         assertFalse(client.has("worms"));
     }
 
@@ -116,6 +116,41 @@ class ChlorisConfigTest {
         assertEquals(2000, ChlorisConfig.digestTicks(5.0));
         ChlorisConfig.Worms.MINUTES.set(200);
         assertEquals(200 * 1200, ChlorisConfig.fertileTicks());
+    }
+
+    @Test
+    void slidersKeepRoundValues() {
+        for (ConfigFile file : new ConfigFile[] {ChlorisConfig.COMMON, ChlorisConfig.CLIENT}) {
+            for (String group : file.groups()) {
+                file.group(group).forEach((name, entry) -> {
+                    if (entry instanceof ConfigFile.Number number) {
+                        double usual = number.get();
+                        Dial.turn(number, Dial.place(number));
+                        assertEquals(usual, number.get(), group + "." + name);
+                        Dial.turn(number, 0.0);
+                        assertEquals(number.low(), number.get(), name);
+                        Dial.turn(number, 1.0);
+                        assertEquals(number.high(), number.get(), name);
+                        entry.reset();
+                        assertEquals(usual, number.get(), name);
+                    }
+                });
+            }
+        }
+        assertEquals("15", Dial.text(ChlorisConfig.Worms.BONUS_YIELD));
+        assertEquals("2.5", Dial.text(ChlorisConfig.Worms.GROWTH));
+        assertEquals("60", Dial.text(ChlorisConfig.Carnivorous.DIGEST_FROM));
+        assertFalse(Dial.percent(ChlorisConfig.Worldgen.MEADOW));
+    }
+
+    @Test
+    void particlesFollowTheirSetting() {
+        assertEquals(1, ChlorisConfig.Ambience.grains(0.99));
+        ChlorisConfig.Ambience.PARTICLES.set(0.0);
+        assertEquals(0, ChlorisConfig.Ambience.grains(0.0));
+        ChlorisConfig.Ambience.PARTICLES.set(1.5);
+        assertEquals(2, ChlorisConfig.Ambience.grains(0.2));
+        assertEquals(1, ChlorisConfig.Ambience.grains(0.7));
     }
 
     @Test

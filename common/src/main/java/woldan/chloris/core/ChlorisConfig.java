@@ -105,6 +105,8 @@ public final class ChlorisConfig {
         /** The same dish in the hand before the first bite. Off shows the flat picture until the meal begins. */
         public static final ConfigFile.Flag CARRIED = CLIENT.flag("eating.carriedDish", true);
         public static final ConfigFile.Flag THIRD_PERSON = CLIENT.flag("eating.thirdPerson", true);
+        /** Plates, forks and glasses in the hands of players seen from outside. Off shows the flat picture. */
+        public static final ConfigFile.Flag OUTSIDE = CLIENT.flag("eating.outsideDish", true);
         /** 0 is off. The motion options of the game turn it off too. */
         public static final ConfigFile.Number CAMERA_NUDGE = CLIENT.number("eating.cameraNudge", 0.5, 0.0, 1.0);
 
@@ -130,6 +132,24 @@ public final class ChlorisConfig {
 
         private Ambience() {
         }
+
+        /** So many grains take the place of one, roll goes from 0 to 1. */
+        public static int grains(double roll) {
+            double wanted = PARTICLES.get();
+            int sure = (int) wanted;
+            return sure + (roll < wanted - sure ? 1 : 0);
+        }
+    }
+
+    /** What the game explains by itself, see core/Guide. */
+    public static final class Hints {
+        /** Lines below the name of an item: what it is for and where it grows. */
+        public static final ConfigFile.Flag LINES = CLIENT.flag("guide.itemLines", true);
+        /** The next step above the hotbar while somebody looks at a block of the kitchen. */
+        public static final ConfigFile.Flag STEPS = CLIENT.flag("guide.nextStep", true);
+
+        private Hints() {
+        }
     }
 
     public static final class Updates {
@@ -142,7 +162,7 @@ public final class ChlorisConfig {
     /** The first entry of every group. A nested class only fills its file once it is loaded, this loads all of them. */
     @SuppressWarnings("unused")
     private static final Object[] GROUPS = {Worldgen.MEADOW, Worms.ENABLED, Carnivorous.DIGEST_FROM, Breeding.HYBRID,
-            Insects.ENABLED, Eating.ENABLED, Ambience.PARTICLES, Updates.ENABLED};
+            Insects.ENABLED, Table.SHARED, Eating.ENABLED, Ambience.PARTICLES, Hints.LINES, Updates.ENABLED};
 
     /** Ticks a trap digests, roll goes from 0 to 1. */
     public static int digestTicks(double roll) {

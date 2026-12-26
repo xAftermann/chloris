@@ -1,0 +1,236 @@
+{
+  "parent": "chloris:garden/crop",
+  "display": {
+    "icon": {
+      "id": "chloris:dragonfruit"
+    },
+    "title": {
+      "translate": "advancements.chloris.baskets.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.baskets.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "strawberry": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:strawberry"
+            ]
+          }
+        ]
+      }
+    },
+    "blueberry": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:blueberry"
+            ]
+          }
+        ]
+      }
+    },
+    "blackberry": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:blackberry"
+            ]
+          }
+        ]
+      }
+    },
+    "sweet_fig": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:sweet_fig"
+            ]
+          }
+        ]
+      }
+    },
+    "sun_tomato": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:sun_tomato"
+            ]
+          }
+        ]
+      }
+    },
+    "lotus_root": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:lotus_root"
+            ]
+          }
+        ]
+      }
+    },
+    "vanilla_pod": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:vanilla_pod"
+            ]
+          }
+        ]
+      }
+    },
+    "dragonfruit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:dragonfruit"
+            ]
+          }
+        ]
+      }
+    },
+    "starfruit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:starfruit"
+            ]
+          }
+        ]
+      }
+    },
+    "lentils": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:lentils"
+            ]
+          }
+        ]
+      }
+    },
+    "chickpeas": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:chickpeas"
+            ]
+          }
+        ]
+      }
+    },
+    "red_pepper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:red_pepper"
+            ]
+          }
+        ]
+      }
+    },
+    "onion": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:onion"
+            ]
+          }
+        ]
+      }
+    },
+    "fresh_mint": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:fresh_mint"
+            ]
+          }
+        ]
+      }
+    },
+    "sesame": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:sesame"
+            ]
+          }
+        ]
+      }
+    },
+    "tea_leaves": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:tea_leaves"
+            ]
+          }
+        ]
+      }
+    },
+    "coffee_beans": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:coffee_beans"
+            ]
+          }
+        ]
+      }
+    },
+    "pistachio": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:pistachio"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -25,10 +25,12 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import woldan.chloris.core.ChlorisConfig;
 import woldan.chloris.core.Crop;
 import woldan.chloris.core.Dish;
 import woldan.chloris.core.KitchenRules;
 import woldan.chloris.platform.ChlorisVersionBridge;
+import woldan.chloris.platform.GardenTab;
 import woldan.chloris.registry.ChlorisCrops;
 import woldan.chloris.registry.ChlorisFoods;
 import woldan.chloris.registry.ChlorisSounds;
@@ -73,11 +75,13 @@ public final class SamovarBlock extends KitchenBlock {
                 swap(player, stack, new ItemStack(Items.BUCKET), false);
             } else if (glass) {
                 swap(player, stack, new ItemStack(ChlorisFoods.of(Dish.TURKISH_TEA)), true);
+                GardenTab.done(player, "tea");
             } else {
                 PlantEffects.take(player, stack);
             }
             if (leaves) {
                 server.scheduleTick(pos, this, KitchenRules.DRAWING);
+                GardenTab.done(player, "samovar");
             }
             PlantEffects.play(level, pos, coal ? ChlorisSounds.KITCHEN_FIRE.get() : leaves ? ChlorisSounds.KITCHEN_BOIL.get()
                     : ChlorisSounds.KITCHEN_POUR.get(), 0.8F, 1.0F);
@@ -96,8 +100,10 @@ public final class SamovarBlock extends KitchenBlock {
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (state.getValue(FILL) >= KitchenRules.SAMOVAR_FIRE) {
-            level.addParticle(ChlorisVersionBridge.dust(0xF2F2F6, 0.4F + random.nextFloat() * 0.3F), pos.getX() + 0.45 + random.nextDouble() * 0.1,
-                    pos.getY() + 1.0, pos.getZ() + 0.24 + random.nextDouble() * 0.1, 0.0, 0.4, 0.0);
+            for (int i = ChlorisConfig.Ambience.grains(random.nextDouble()); i > 0; i--) {
+                level.addParticle(ChlorisVersionBridge.dust(0xF2F2F6, 0.4F + random.nextFloat() * 0.3F), pos.getX() + 0.45 + random.nextDouble() * 0.1,
+                        pos.getY() + 1.0, pos.getZ() + 0.24 + random.nextDouble() * 0.1, 0.0, 0.4, 0.0);
+            }
             if (random.nextInt(24) == 0) {
                 level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, ChlorisSounds.KITCHEN_BOIL.get(),
                         net.minecraft.sounds.SoundSource.BLOCKS, 0.35F, 0.9F + random.nextFloat() * 0.2F, false);

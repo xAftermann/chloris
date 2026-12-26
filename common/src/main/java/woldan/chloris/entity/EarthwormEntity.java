@@ -29,6 +29,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import woldan.chloris.core.WormRules;
+import woldan.chloris.platform.GardenTab;
 import woldan.chloris.platform.QuietEntity;
 import woldan.chloris.registry.ChlorisEntities;
 import woldan.chloris.registry.ChlorisItems;
@@ -41,6 +42,8 @@ public final class EarthwormEntity extends QuietEntity {
     /** Ticks since the dive began, client only. */
     public int dive;
     private boolean given;
+    /** Who gave it, null for nobody. Known for the second and a half the dive takes. */
+    private Player giver;
     private int life;
 
     public EarthwormEntity(EntityType<? extends EarthwormEntity> type, Level level) {
@@ -60,6 +63,10 @@ public final class EarthwormEntity extends QuietEntity {
         }
         level.addFreshEntity(worm);
         return worm;
+    }
+
+    public void from(Entity somebody) {
+        giver = somebody instanceof Player player ? player : null;
     }
 
     @Override
@@ -106,6 +113,9 @@ public final class EarthwormEntity extends QuietEntity {
         } else {
             level.playSound((Entity) null, soil, ChlorisSounds.WORM_BURROW.get(), SoundSource.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
             discard();
+            if (giver != null) {
+                GardenTab.done(giver, "wormsoil");
+            }
         }
     }
 

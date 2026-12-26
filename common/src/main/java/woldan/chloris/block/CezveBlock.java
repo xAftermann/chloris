@@ -26,9 +26,11 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import woldan.chloris.core.ChlorisConfig;
 import woldan.chloris.core.Dish;
 import woldan.chloris.core.KitchenRules;
 import woldan.chloris.platform.ChlorisVersionBridge;
+import woldan.chloris.platform.GardenTab;
 import woldan.chloris.registry.ChlorisFoods;
 import woldan.chloris.registry.ChlorisSounds;
 import woldan.chloris.registry.ChlorisTags;
@@ -80,9 +82,11 @@ public final class CezveBlock extends KitchenBlock {
                 swap(player, stack, new ItemStack(Items.GLASS_BOTTLE), false);
             } else if (cup) {
                 swap(player, stack, new ItemStack(ChlorisFoods.of(Dish.TURKISH_COFFEE)), true);
+                GardenTab.done(player, "coffee");
             } else if (coffee) {
                 PlantEffects.take(player, stack);
                 server.scheduleTick(pos, this, KitchenRules.GLANCE);
+                GardenTab.done(player, "cezve");
             }
             PlantEffects.play(level, pos, ChlorisSounds.KITCHEN_POUR.get(), 0.6F, coffee ? 1.6F : 1.3F);
         }
@@ -106,8 +110,10 @@ public final class CezveBlock extends KitchenBlock {
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         int fill = state.getValue(FILL);
         if (fill >= KitchenRules.CEZVE_FOAM || fill > 0 && heated(level, pos)) {
-            level.addParticle(ChlorisVersionBridge.dust(0xEDE6DE, 0.3F + random.nextFloat() * 0.25F), pos.getX() + 0.4 + random.nextDouble() * 0.2,
-                    pos.getY() + 0.42, pos.getZ() + 0.4 + random.nextDouble() * 0.2, 0.0, 0.3, 0.0);
+            for (int i = ChlorisConfig.Ambience.grains(random.nextDouble()); i > 0; i--) {
+                level.addParticle(ChlorisVersionBridge.dust(0xEDE6DE, 0.3F + random.nextFloat() * 0.25F), pos.getX() + 0.4 + random.nextDouble() * 0.2,
+                        pos.getY() + 0.42, pos.getZ() + 0.4 + random.nextDouble() * 0.2, 0.0, 0.3, 0.0);
+            }
         }
     }
 }

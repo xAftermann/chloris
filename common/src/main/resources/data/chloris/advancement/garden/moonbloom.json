@@ -1,0 +1,29 @@
+{
+  "parent": "chloris:garden/flower",
+  "display": {
+    "icon": {
+      "id": "chloris:moonbloom"
+    },
+    "title": {
+      "translate": "advancements.chloris.moonbloom.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.moonbloom.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:moonbloom"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "chloris:garden/root",
+  "display": {
+    "icon": {
+      "id": "chloris:venus_flytrap"
+    },
+    "title": {
+      "translate": "advancements.chloris.trap.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.trap.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:venus_flytrap",
+              "chloris:pitcher_plant",
+              "chloris:sundew",
+              "chloris:giant_snap_bloom"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

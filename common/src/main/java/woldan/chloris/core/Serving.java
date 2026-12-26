@@ -24,6 +24,8 @@ public enum Serving {
     SPOON,
     /** A deep bowl, wiped out with a piece of bread. */
     BREAD,
+    /** A copper pan, eaten with bread as well. */
+    PAN,
     /** The slim waisted glass on its saucer. */
     GLASS,
     /** A small cup on its saucer. */
@@ -42,13 +44,14 @@ public enum Serving {
                 + "apple carrot berry berries grape grapes cherry cherries plum peach apricot banana date dates chorus beetroot kelp petals candy candied violets "
                 + "chocolate lokum chips fries popcorn nuts walnut hazelnut pistachio corn taco flesh eye jerky pickle cheese");
         put(FOOD, FORK, "steak beef pork porkchop mutton chicken rabbit cod salmon fish meat lamb venison bacon ham sausage roast turkey duck shrimp squid "
-                + "kofte kebab kebap iskender adana sis tantuni sucuk pastirma dolma sarma borek manti omelette omelet egg eggs lasagna schnitzel cutlet fillet "
+                + "kofte kebab kebap iskender adana sis tantuni sucuk pastirma dolma sarma borek omelette omelet egg eggs lasagna schnitzel cutlet fillet "
                 + "platter plate cake pie tart tartlet pancake pancakes waffle waffles crumble brownie cheesecake baklava kunefe kadayif revani tulumba "
                 + "melon watermelon pineapple mango kiwi pear figs potato potatoes tofu dumpling dumplings");
         put(FOOD, FORK_BOWL, "salad salata pasta spaghetti noodles noodle makarna eriste kisir piyaz");
         put(FOOD, SPOON, "soup stew broth chowder corba porridge oatmeal curry chili ramen risotto rice pilav bulgur beans fasulye nohut custard pudding "
-                + "muhallebi sutlac kazandibi asure sorbet yogurt yoghurt cacik jelly mousse dondurma cream cereal lentil mercimek tarhana goulash guvec bowl");
-        put(FOOD, BREAD, "menemen hummus humus ezme haydari dip fondue tahini pekmez kaymak muhlama kuymak shakshuka");
+                + "muhallebi sutlac kazandibi asure sorbet yogurt yoghurt cacik jelly mousse dondurma cream cereal lentil mercimek tarhana goulash guvec manti bowl");
+        put(FOOD, BREAD, "hummus humus ezme haydari dip fondue tahini pekmez kaymak");
+        put(FOOD, PAN, "menemen muhlama kuymak shakshuka sahan");
         put(DRINKS, GLASS, "tea chai cay infusion ihlamur adacayi rosehip kusburnu");
         put(DRINKS, CUP, "coffee kahve espresso latte cappuccino mocha cocoa kakao salep sahlep");
         put(DRINKS, COPPER, "ayran kefir serbet sherbet limonata lemonade");
@@ -99,7 +102,12 @@ public enum Serving {
 
     /** Whether something goes back and forth between the dish and the mouth. */
     public boolean tool() {
-        return this == FORK || this == FORK_BOWL || this == SPOON || this == BREAD;
+        return this == FORK || this == FORK_BOWL || this == SPOON || bread();
+    }
+
+    /** Whether a piece of bread takes the place of fork and spoon. */
+    public boolean bread() {
+        return this == BREAD || this == PAN;
     }
 
     /** Whether it comes in a deep bowl. */

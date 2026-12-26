@@ -36,6 +36,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import woldan.chloris.core.Flora;
 import woldan.chloris.core.PlantRules;
 import woldan.chloris.platform.ChlorisVersionBridge;
+import woldan.chloris.platform.GardenTab;
 import woldan.chloris.platform.PlantBlock;
 import woldan.chloris.registry.ChlorisSounds;
 import woldan.chloris.registry.ChlorisTags;
@@ -115,6 +116,7 @@ public final class SnapBloomBlock extends PlantBlock {
                 if (!gifts.isEmpty()) {
                     PlantEffects.give(player, gifts.get(server.getRandom().nextInt(gifts.size())));
                 }
+                GardenTab.done(player, "snapbloom");
                 PlantEffects.play(level, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, 1.0F, 0.7F);
                 level.setBlock(pos, state.setValue(STAGE, 0), 2);
             }

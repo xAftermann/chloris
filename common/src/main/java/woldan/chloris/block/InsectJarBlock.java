@@ -24,6 +24,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import woldan.chloris.core.Insect;
 import woldan.chloris.item.InsectItem;
+import woldan.chloris.platform.GardenTab;
 import woldan.chloris.platform.HandBlock;
 import woldan.chloris.registry.ChlorisItems;
 import woldan.chloris.registry.ChlorisSounds;
@@ -64,6 +65,7 @@ public final class InsectJarBlock extends HandBlock {
                 level.setBlock(pos, state.setValue(INSECT, item.insect.ordinal() + 1), 3);
                 PlantEffects.take(player, stack);
                 PlantEffects.play(level, pos, ChlorisSounds.JAR_CLOSE.get(), 0.8F, 1.0F);
+                GardenTab.done(player, "jar");
             }
             return true;
         } else if (insect > 0 && stack.isEmpty() && hand == InteractionHand.MAIN_HAND) {

@@ -1,0 +1,176 @@
+{
+  "parent": "chloris:garden/insect",
+  "display": {
+    "icon": {
+      "id": "chloris:luna_moth"
+    },
+    "title": {
+      "translate": "advancements.chloris.fieldnotes.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.fieldnotes.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "fly": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:fly"
+            ]
+          }
+        ]
+      }
+    },
+    "monarch_butterfly": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:monarch_butterfly"
+            ]
+          }
+        ]
+      }
+    },
+    "blue_morpho": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:blue_morpho"
+            ]
+          }
+        ]
+      }
+    },
+    "swallowtail": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:swallowtail"
+            ]
+          }
+        ]
+      }
+    },
+    "cabbage_white": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:cabbage_white"
+            ]
+          }
+        ]
+      }
+    },
+    "brimstone_butterfly": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:brimstone_butterfly"
+            ]
+          }
+        ]
+      }
+    },
+    "peacock_butterfly": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:peacock_butterfly"
+            ]
+          }
+        ]
+      }
+    },
+    "red_admiral": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:red_admiral"
+            ]
+          }
+        ]
+      }
+    },
+    "malachite_butterfly": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:malachite_butterfly"
+            ]
+          }
+        ]
+      }
+    },
+    "sunset_butterfly": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:sunset_butterfly"
+            ]
+          }
+        ]
+      }
+    },
+    "luna_moth": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:luna_moth"
+            ]
+          }
+        ]
+      }
+    },
+    "ember_moth": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:ember_moth"
+            ]
+          }
+        ]
+      }
+    },
+    "starry_moth": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:starry_moth"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

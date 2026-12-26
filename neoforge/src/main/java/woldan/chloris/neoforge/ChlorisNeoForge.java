@@ -31,6 +31,7 @@ public final class ChlorisNeoForge {
         bus.addListener(ChlorisNeoForge::attributes);
         if (Chloris.platform().isClient()) {
             ChlorisClient.start();
+            NeoForgeClient.settings();
             bus.addListener(NeoForgeClient::renderers);
         }
     }

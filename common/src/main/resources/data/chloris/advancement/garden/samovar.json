@@ -1,0 +1,20 @@
+{
+  "parent": "chloris:garden/sofra",
+  "display": {
+    "icon": {
+      "id": "chloris:samovar"
+    },
+    "title": {
+      "translate": "advancements.chloris.samovar.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.samovar.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

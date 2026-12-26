@@ -1,0 +1,29 @@
+{
+  "parent": "chloris:garden/hybrids",
+  "display": {
+    "icon": {
+      "id": "chloris:solaris_orchid"
+    },
+    "title": {
+      "translate": "advancements.chloris.solaris.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.solaris.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "chloris:solaris_orchid"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

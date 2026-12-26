@@ -1,0 +1,20 @@
+{
+  "parent": "chloris:garden/sofra",
+  "display": {
+    "icon": {
+      "id": "chloris:cezve"
+    },
+    "title": {
+      "translate": "advancements.chloris.cezve.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.cezve.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "chloris:garden/earthworm",
+  "display": {
+    "icon": {
+      "id": "minecraft:farmland"
+    },
+    "title": {
+      "translate": "advancements.chloris.wormsoil.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.wormsoil.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

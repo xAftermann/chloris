@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "chloris:bluebell"
+    },
+    "title": {
+      "translate": "advancements.chloris.root.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.root.description"
+    },
+    "frame": "task",
+    "background": "minecraft:block/moss_block",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "here": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

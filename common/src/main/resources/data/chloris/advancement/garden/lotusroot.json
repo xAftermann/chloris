@@ -1,0 +1,28 @@
+{
+  "parent": "chloris:garden/crop",
+  "display": {
+    "icon": {
+      "id": "chloris:lotus_root"
+    },
+    "title": {
+      "translate": "advancements.chloris.lotusroot.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.lotusroot.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "planted": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "chloris:lotus_root_crop"
+          }
+        ]
+      }
+    }
+  }
+}

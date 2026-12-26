@@ -56,7 +56,7 @@ class KitchenRulesTest {
     /** Lentils want a spoon, menemen wants bread and nobody takes a fork to a simit. */
     @Test
     void theCutleryFits() {
-        Map<Dish, Serving> wanted = new java.util.EnumMap<>(Map.of(Dish.LENTIL_SOUP, Serving.SPOON, Dish.MENEMEN, Serving.BREAD, Dish.MANTI, Serving.FORK, Dish.BULGUR_PILAF, Serving.SPOON,
+        Map<Dish, Serving> wanted = new java.util.EnumMap<>(Map.of(Dish.LENTIL_SOUP, Serving.SPOON, Dish.MENEMEN, Serving.PAN, Dish.MANTI, Serving.SPOON, Dish.BULGUR_PILAF, Serving.SPOON,
                 Dish.STUFFED_PEPPERS, Serving.FORK, Dish.LAHMACUN, Serving.HAND, Dish.SIMIT, Serving.HAND, Dish.KUNEFE, Serving.FORK,
                 Dish.TURKISH_TEA, Serving.GLASS, Dish.TURKISH_COFFEE, Serving.CUP));
         wanted.put(Dish.AYRAN, Serving.COPPER);

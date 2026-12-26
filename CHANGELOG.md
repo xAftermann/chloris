@@ -4,6 +4,40 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 
 Bir sürümün bölümü olduğu gibi GitHub, Modrinth ve CurseForge sürüm notu olur. Önce İngilizce, altında Türkçe yazılır.
 
+## 0.4.0
+
+- The whole table is drawn anew. Plates and bowls carry real Iznik patterns with tulips and carnations, on white or on cobalt glaze
+- The slim waisted tea glass is really round and you can see through it, with a gold line around its brim. With a shader pack only its lines and lights are drawn
+- Every dish has its own shape: künefe with cheese that pulls strings, baklava in layers, menemen in a copper pan, manti in yogurt, stuffed peppers, a rolled lahmacun, a twisted simit with sesame, soups, tarts, pancakes and more
+- Food of the game and of other mods is smooth instead of made of blocks, a bitten apple is white inside and leaves the marks of teeth
+- Bread lies beside the plate, two cubes of sugar beside the tea and a piece of lokum beside the coffee
+- Sofra, samovar and cezve are round: an engraved tray on an inlaid stand, a samovar with tap, handles and a porcelain teapot
+- Plates no longer hang over the edge of the sofra
+- Menemen is eaten from the pan with bread, manti with a spoon
+- Other players are seen with real plates, forks and glasses too: they carry the dish on their hand and hold it before the chest while they eat. So do you in the outside view
+- An advancement tab with 36 entries leads through flowers, hybrids, insects, the garden and the kitchen
+- Items tell what they are for: which two flowers give a hybrid, where a plant grows wild, what the earthworm does, what a meal gives
+- Look at samovar, cezve, stone oven, sofra or Giant Snap Bloom and the next step stands above the hotbar
+- A settings screen in the options of the game, and behind the config button of the mod list on Forge and NeoForge. Every setting can be changed there
+- Fixed: `table.sharedBlessing` was missing in `chloris_common.json`, and `ambience.particleDensity` had no effect on pollen and on the steam of the table
+
+**Türkçe**
+
+- Bütün sofra yeniden çizildi. Tabak ve kâselerde beyaz ya da kobalt üstüne lale ve karanfilli gerçek çini desenleri var
+- İnce belli bardak gerçekten yuvarlak ve içi görünüyor, ağzında altın çizgi var. Shader açıkken yalnızca çizgileri ve parıltısı çizilir
+- Her yemeğin kendi şekli var: peyniri uzayan künefe, kat kat baklava, bakır sahanda menemen, yoğurtlu mantı, biber dolması, dürüm lahmacun, burgulu susamlı simit, çorbalar, turtalar, pankek ve diğerleri
+- Oyunun ve başka modların yemekleri de küp küp değil, pürüzsüz. Isırılan elmanın içi beyaz, diş izi kalır
+- Tabağın yanında ekmek, çayın yanında iki küp şeker, kahvenin yanında lokum durur
+- Sofra, semaver ve cezve yuvarlak: oymalı sini ve sedef kakmalı ayak, musluklu, kulplu, üstünde porselen demlikli semaver
+- Tabaklar artık sofradan taşmıyor
+- Menemen sahandan ekmekle, mantı kaşıkla yenir
+- Öteki oyuncular da gerçek tabak, çatal ve bardakla görünüyor: tabağı elinde taşıyor, yerken göğsünün önünde tutuyor. Dışarıdan bakınca sen de öyle
+- 36 gelişimlik yeni sekme çiçekler, melezler, böcekler, bahçe ve mutfak boyunca yol gösteriyor
+- Eşyalar ne işe yaradığını söylüyor: hangi iki çiçek melez verir, bitki doğada nerede yetişir, solucan ne yapar, yemek ne kazandırır
+- Semavere, cezveye, taş fırına, sofraya ya da Dev Kapan Çiçeği'ne bakınca sıradaki adım eşya çubuğunun üstünde yazıyor
+- Oyunun seçeneklerinde ayar ekranı var, Forge ve NeoForge'da mod listesindeki ayar düğmesi de onu açar. Bütün ayarlar orada
+- Düzeltildi: `table.sharedBlessing` ayarı `chloris_common.json` içinde yoktu, `ambience.particleDensity` polene ve sofranın buharına etki etmiyordu
+
 ## 0.3.1
 
 - Food is a solid dish in the hand too, not only while you eat: the bowl, plate, tea glass or bread you hold is the one that comes to the middle

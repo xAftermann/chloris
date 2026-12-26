@@ -1,0 +1,20 @@
+{
+  "parent": "chloris:garden/oven",
+  "display": {
+    "icon": {
+      "id": "chloris:simit"
+    },
+    "title": {
+      "translate": "advancements.chloris.baked.title"
+    },
+    "description": {
+      "translate": "advancements.chloris.baked.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

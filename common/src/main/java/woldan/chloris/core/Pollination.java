@@ -20,25 +20,36 @@ public final class Pollination {
     public static final int CROWD = 6;
     public static final int CROWD_REACH = 4;
 
+    /** Two parents and what insects may make of them. */
+    private static final Flora[][] PAIRS = {
+            {Flora.BLACK_ROSE, Flora.BLUEBELL, Flora.ROYAL_INDIGO_ROSE},
+            {Flora.GHOST_ORCHID, Flora.SUN_MARIGOLD, Flora.SOLARIS_ORCHID},
+            {Flora.BLUE_HYDRANGEA, Flora.PINK_HYDRANGEA, Flora.PRISM_HYDRANGEA},
+            {Flora.GOLDEN_LOTUS, Flora.PINK_WATER_LILY, Flora.GILDED_LOTUS}};
+
     private Pollination() {
     }
 
     /** The child of two flowers in either order, null when they do not fit. */
     public static Flora hybrid(Flora one, Flora other) {
-        if (pair(one, other, Flora.BLACK_ROSE, Flora.BLUEBELL)) {
-            return Flora.ROYAL_INDIGO_ROSE;
-        } else if (pair(one, other, Flora.GHOST_ORCHID, Flora.SUN_MARIGOLD)) {
-            return Flora.SOLARIS_ORCHID;
-        } else if (pair(one, other, Flora.BLUE_HYDRANGEA, Flora.PINK_HYDRANGEA)) {
-            return Flora.PRISM_HYDRANGEA;
-        } else if (pair(one, other, Flora.GOLDEN_LOTUS, Flora.PINK_WATER_LILY)) {
-            return Flora.GILDED_LOTUS;
+        for (Flora[] pair : PAIRS) {
+            if (one == pair[0] && other == pair[1] || one == pair[1] && other == pair[0]) {
+                return pair[2];
+            }
         }
         return null;
     }
 
-    private static boolean pair(Flora one, Flora other, Flora first, Flora second) {
-        return one == first && other == second || one == second && other == first;
+    /** The two parents and the child a flower has to do with, as parent or as child. Null for all others. */
+    public static Flora[] family(Flora flora) {
+        for (Flora[] pair : PAIRS) {
+            for (Flora member : pair) {
+                if (member == flora) {
+                    return pair.clone();
+                }
+            }
+        }
+        return null;
     }
 
     /** Common flowers sow themselves. Glowing, carnivorous, climbing and hybrid plants have to be found or bred. */
