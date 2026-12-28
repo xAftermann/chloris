@@ -209,13 +209,14 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 - Deneme oyunu gizli masaüstünde açılır. Fare kancası `chloris.mixins.json` içine elle yazılmalıdır, yoksa oyun kullanıcının faresini tutar (bir kez oldu, hemen bırakıldı).
 - Bulunan eski hatalar: `table.sharedBlessing` ayar dosyasına hiç yazılmıyordu, `ambience.particleDensity` polene ve buhara etki etmiyordu.
 - Çalışma ağacı `ChlorisGuide` birleştirildi ve kaldırıldı. Gizli deneme araçları `build/guide` içinde duruyor (git dışında), yolları o ağaca göre yazılı.
-- 0.4.0 derlendi ve denendi, commit edilmedi, yayınlanmadı (kullanıcı onayı bekleniyor).
+- 0.4.0 kullanıcının isteğiyle aynı gün gönderildi: GitHub (`826d15a`, `v0.4.0`), Modrinth ve CurseForge 31'er dosya (tarayıcı sekmesi uyuyunca CurseForge sırası 28'de durdu, son üçü 2026-12-28'de gitti), iki sayfada metin ve 8 galeri resmi. Yükleme iki oturuma bölündü.
+- CurseForge sayfa metni artık biçimli (WYSIWYG) kipte açılır, Markdown yazı olduğu gibi kalır. Metin HTML'e çevrilip düzenleyiciye verilir. Resim seçici birkaç resmi birden alır, başlıklar sonra tek tek yazılır, ilk yenilemede eski ad görünebilir.
 
 ## Soğuk başlangıç
 
 1. `CHLORIS_STATE.md` ve bu dosya okunur, sonra `common/src/main/java/woldan/chloris/registry/ChlorisRegistry.java` ve `platform/ChlorisVersionBridge.java`.
 2. Araçlar: Python 3.10+, JDK 25 ve 17, internet. `gradlew test`, `python tools/buildmod.py fabric-1.21.11`, `python tools/smoke.py fabric-1.21.11`.
 3. Yeni sürüm farkı önce `ChlorisVersionBridge` içine girer. Her değişiklikten sonra `python tools/buildmod.py --check`.
-4. Altı aşama da bitti. 0.1.0, 0.1.1, 0.2.0, 0.3.0 ve 0.3.1 gönderildi, mağaza onayı bekleniyor. Yeni sürüm `CHLORIS_STATE.md` içindeki Yayın adımlarıyla, kullanıcının isteğiyle çıkar. İstekteki "Planter Box" hiçbir yerde tanımlanmadığı için yapılmadı. Neptune Shader 1.3.0 eşlemeyi içerir, 0.3.0 ile gelen 9 ekin shader deposunun çalışma ağacında duruyor, sonraki sürümüyle çıkar (`tools/shadercompat.py`).
+4. Altı aşama da bitti. 0.1.0, 0.1.1, 0.2.0, 0.3.0, 0.3.1 ve 0.4.0 gönderildi, mağaza onayı bekleniyor. Yeni sürüm `CHLORIS_STATE.md` içindeki Yayın adımlarıyla, kullanıcının isteğiyle çıkar. İstekteki "Planter Box" hiçbir yerde tanımlanmadığı için yapılmadı. Neptune Shader 1.3.0 eşlemeyi içerir, 0.3.0 ile gelen 9 ekin shader deposunun çalışma ağacında duruyor, sonraki sürümüyle çıkar (`tools/shadercompat.py`).
 5. Her sürümden önce bütün hedefler derlenir, `validate_chloris_assets.py`, `checkmod.py`, `smoke.py` ve `smoke.py --probe` çalışır, iki dosya güncellenir.
 6. Commit ve push yalnızca kullanıcı isteyince, yalnızca xAftermann adıyla, başka bir ad veya imza eklenmeden.
