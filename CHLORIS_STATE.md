@@ -4,6 +4,7 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 
 Bu dosya şu anki gerçeği anlatır. Neden böyle olduğu ve nasıl devam edileceği `HANDOFF_LOG.md` içindedir.
 
+- **Hazır, gönderilmedi:** 0.4.1, Fabric ve Quilt 1.21 - 1.21.11 çökmesini düzeltir (kayıtlı dünya yeniden açılıp yeni araziye gidilince `Index -1`). 0.1.0 - 0.4.0 arası bütün Fabric ve Quilt dosyaları etkilenir. `dist` içinde yalnızca 16 Fabric ve Quilt jar'ı var, commit yok, yayın kullanıcının kararını bekler
 - **Sürüm:** 0.4.0 (sofranın yeni görünüşü, dışarıdan görünen tabaklar, gelişimler, eşya açıklamaları, ayar ekranı) 2026-12-26'da GitHub'a (`v0.4.0` etiketi ve sürüm sayfasıyla) ve 31'er dosyayla Modrinth ile CurseForge'a gitti (CurseForge'un son üç Quilt dosyası 2026-12-28'de). İki sayfanın metni yenilendi ve galerisine 8 yeni resim eklendi: 31 jar, `checkmod.py`, 31 sunucu ve 15 `--probe` temiz, istemci Fabric 1.20.1, 1.21.1, 1.21.11, Quilt 1.21.1, NeoForge 1.21.11 ve Forge 1.20.1 üzerinde görüldü. 0.3.1 (elde de 3 boyutlu tabak) 2026-12-24'te GitHub'a (ilk etiket ve sürüm sayfası `v0.3.1`) ve 31'er dosyayla Modrinth ile CurseForge'a gitti. 0.3.0 (Türk mutfağı ve gerçek sofra) 2026-12-24'te GitHub'a ve 31'er dosyayla Modrinth ile CurseForge'a gitti, iki sayfanın metni de yenilendi. 0.2.0 (Türk sofrası) 2026-12-23'te GitHub'a ve 31'er dosyayla Modrinth ile CurseForge'a gitti. 0.1.1 (Fabric API gerekmez) 2026-12-23'te GitHub'a, 16 Fabric ve Quilt dosyasıyla Modrinth ve CurseForge'a gitti. İki mağazada 171'er dosya var. CurseForge projesi 2026-12-28'de onaylandı, son üç dosyası incelemede. Modrinth hâlâ "Under review", girişsiz açılmaz, onaydan sonra liste dışı
 - **Biten aşama:** 6 / 6, plan tamamlandı
 - **Sıradaki:** mağaza onayları, sonra yeni sürüm (Yayın bölümü), kullanıcının kararını bekler. Sonraki sürümlere kalanlar: JEI, 26.x ve gerçek çok oyunculu deneme
@@ -33,7 +34,7 @@ Bu dosya şu anki gerçeği anlatır. Neden böyle olduğu ve nasıl devam edile
 | `common/src/main/java/woldan/chloris/client` | yalnızca istemci: `EatingEngine` (ısırık anı, kırıntı, su, buhar, ses), `EatingHand` (el, kol ve bakış), `MealTable` (sofra ne zaman görünür, hangi yiyecek), `MealScene` (tabak, çatal, bardak ve kolların yeri, oyunu tanımaz), `OutsideMeal` (öteki oyuncuların elindeki tabak), `GuideLines` (eşya adının altındaki satırlar), `KitchenHint` (mutfakta sıradaki adım), `LaidTableRenderer` (yerdeki sofranın tabakları), `UpdateNotice` (yeni sürüm satırı) |
 | `common/src/main/java/woldan/chloris/compat` | `Neighbors`: NeptuneAudio ve NeptuneWater var mı, shader paketi açık mı |
 | `common/src/main/resources` | `generate_chloris_assets.py` üretir, elle değiştirilmez |
-| `fabric`, `neoforge`, `forge` | giriş sınıfı, platform sınıfı, yükleyicinin bilgi dosyası. `fabric` ayrıca `FabricPack` (jar'daki dosyalar), `FabricBiomes` (yabani bitkiler) ve 9 mixin |
+| `fabric`, `neoforge`, `forge` | giriş sınıfı, platform sınıfı, yükleyicinin bilgi dosyası. `fabric` ayrıca `FabricPack` (jar'daki dosyalar), `FabricBiomes` (yabani bitkiler) ve 10 mixin |
 | `quilt` | yalnızca `quilt.mod.json`, kod Fabric'inkidir |
 | `compat/neptune_shader` | bitkilerin shader numaraları, üretilir |
 | `tools` | aşağıdaki tablo |
@@ -237,8 +238,18 @@ Yiyen oyuncuya tokluk, etki ve geri kalan kap sunucuda verilir. Oyunun ve başka
 15. Bir hedef `buildmod`, `checkmod` ve `smoke` üçünden de geçmeden bitmiş sayılmaz
 16. Yayın aracı `--publish` olmadan hiçbir şey göndermez, anahtar hiçbir dosyaya ve günlüğe yazılmaz
 17. Yiyecek tarifi yemekten sonra kalan kadar fincan, şişe ve kâse ister, üretici bunu denetler
+18. Fabric'te biyoma özellik eklenince her boyutun özellik sırası yeniden kurulur (`FabricBiomes.sort`). 1.21'den beri oyun kayıtlı dünyayı açarken sırayı sunucudan önce kurup saklar
 
 ## Doğrulama
+
+2026-12-29, 0.4.1 (yeniden açılan dünyada çökme):
+
+- 16 Fabric ve Quilt jar'ı derlendi, `checkmod.py` temiz, sunucu 16 / 16. 15 NeoForge ve Forge jar'ı da derlendi, sunucu 15 / 15, `--probe` 15 / 15 (forge-1.20.3 ilk turda kelebek sayımında düştü, iki yinelemede temiz). Birim testleri 266, varlık denetçisi temiz
+- Hata düzeltmesiz kodla Fabric 1.21.1 (yalnızca Chloris) ve 1.21.11'de yeniden üretildi
+- Düzeltmeyle yeni dünya kurma, kapatma, yeniden açma ve uzağa gitme, normal ve düz dünyada: Fabric 1.21.1, 1.21.4, 1.21.5, 1.21.11 temiz, dördünde de yeni arazide yabani bitki var
+- NeptuneWorld 0.3.0 ile Fabric 1.21.1: oyuncunun dünyasının kopyasında 3, yeni kurulup yeniden açılan dünyada 2 temiz tur
+- NeoForge ve Forge 1.21.1 (0.4.0 jar'ı, NeptuneWorld ile): yeniden açılışta çökme yok, bitkiler var
+- Denenmedi: istemcide Quilt, 1.21.8, 1.21.10 (kod aynı) ve 1.20.x'te yeniden açma
 
 2026-12-26, 0.4.0 (yol gösterme ve dışarıdan görünüş, çalışma ağacı `ChlorisGuide` içinde):
 

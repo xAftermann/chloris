@@ -4,6 +4,16 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 
 Bir sürümün bölümü olduğu gibi GitHub, Modrinth ve CurseForge sürüm notu olur. Önce İngilizce, altında Türkçe yazılır.
 
+## 0.4.1
+
+- Fixed: on Fabric and Quilt a saved world could stop with `Index -1 out of bounds` as soon as new land was made after opening it again. New worlds were safe until they were opened a second time, and nothing in the world was damaged
+- Wild plants grow in flat worlds that are opened again too
+
+**Türkçe**
+
+- Düzeltildi: Fabric ve Quilt'te kayıtlı bir dünya yeniden açılıp yeni araziye gidilince oyun `Index -1 out of bounds` hatasıyla duruyordu. Yeni dünya ikinci açılışa kadar sorunsuzdu, dünyaların içindeki hiçbir şey bozulmadı
+- Yeniden açılan düz dünyalarda da yabani bitkiler yetişiyor
+
 ## 0.4.0
 
 - The whole table is drawn anew. Plates and bowls carry real Iznik patterns with tulips and carnations, on white or on cobalt glaze

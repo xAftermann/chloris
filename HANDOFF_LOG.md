@@ -212,6 +212,17 @@ Chloris, woldan wno91x xafterman xaeonn. Copyright 2026. All rights reserved.
 - 0.4.0 kullanıcının isteğiyle aynı gün gönderildi: GitHub (`826d15a`, `v0.4.0`), Modrinth ve CurseForge 31'er dosya (tarayıcı sekmesi uyuyunca CurseForge sırası 28'de durdu, son üçü 2026-12-28'de gitti), iki sayfada metin ve 8 galeri resmi. Yükleme iki oturuma bölündü.
 - CurseForge sayfa metni artık biçimli (WYSIWYG) kipte açılır, Markdown yazı olduğu gibi kalır. Metin HTML'e çevrilip düzenleyiciye verilir. Resim seçici birkaç resmi birden alır, başlıklar sonra tek tek yazılır, ilk yenilemede eski ad görünebilir.
 
+## 2026-12-29, yeniden açılan dünyada çökme (0.4.1)
+- 2026-12-29: 0.4.1 (fabric-1.21-1.21.1) kullanıcı onayıyla oyun klasörüne kondu, önceki 0.3.1 `build/eski` içinde. Commit ve yayın yok.
+
+- Belirti: `Biome decoration`, `Index -1 out of bounds`, `ChunkGenerator.applyBiomeDecoration`. NeptuneWorld ile birlikteyken bulundu, ama Chloris tek başına da çöküyor (0.4.0, yalnızca Chloris ile yeni kurulan dünya ikinci açılışta).
+- Sebep: 1.21'den beri `WorldOpenFlows.openWorldLoadLevelStem` her boyutta `ChunkGenerator.validate()` çağırır, özellik sırası o anda kurulup saklanır. Chloris bitkiyi `MinecraftServer` kurulurken, yani sonra ekliyordu. Bitki sırada yok, numarası -1.
+- Yeni dünya ilk açılışta sağlamdır, orada bu denetim yalnızca veri paketi değişince yapılır. İstemcisiz sunucuda denetim yok, orada çökmez. 1.20 - 1.20.4 oyununda `validate()` çağrısı yok.
+- Çözüm: bitkiler eklendikten sonra her boyutun sırası yeniden kurulur. Düz dünya biyomun kendi kopyasını sakladığı için onun kopyası da yenilenir.
+- NeoForge ve Forge 1.21 ve sonrası aynı sırayı kendileri yeniler (`refreshFeaturesPerStep`), kod orada değişmedi.
+- Eski denemeler bunu görmedi, çünkü hepsi yeni dünya kuruyordu. Yayından önce bir dünya kapatılıp yeniden açılmalı ve uzağa gidilmeli.
+- Deneme sürücüsünde fare kancası yine unutuldu ve kullanıcının faresi kilitlendi. `hidden.py` "another program took the mouse" derse önce kendi istemcimizden şüphelenilir, körlemesine yinelenmez.
+
 ## Soğuk başlangıç
 
 1. `CHLORIS_STATE.md` ve bu dosya okunur, sonra `common/src/main/java/woldan/chloris/registry/ChlorisRegistry.java` ve `platform/ChlorisVersionBridge.java`.
